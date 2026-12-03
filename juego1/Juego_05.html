@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Ejercicio 5 · Anáforas y epítetos · José Martí</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { background: #eef2f7; font-family: 'Segoe UI', Roboto, sans-serif; padding: clamp(0.75rem, 2.5vw, 1.5rem); min-height: 100vh; display: flex; justify-content: center; align-items: center; }
+        .container { max-width: 1100px; width: 100%; background: white; border-radius: 2rem; box-shadow: 0 25px 45px -12px rgba(0,0,0,0.3); overflow: hidden; border-top: 6px solid #ce1126; border-bottom: 6px solid #002a8f; }
+        .header { background: linear-gradient(135deg, #1e3a5f, #0f2c44); color: white; padding: 1.2rem clamp(1rem, 4vw, 2rem); text-align: center; position: relative; }
+        .header h1 { font-size: clamp(1.3rem, 6vw, 1.9rem); }
+        .connection-status { position: absolute; top: 12px; right: 16px; background: rgba(0,0,0,0.6); padding: 4px 10px; border-radius: 40px; font-size: 0.7rem; font-weight: bold; backdrop-filter: blur(4px); }
+        .quiz-area { padding: 1.5rem clamp(1rem, 3vw, 2rem); }
+        .question { background: #fef9ef; margin-bottom: 1.5rem; padding: 1rem; border-radius: 1.2rem; border-left: 5px solid #ce1126; }
+        .question-text { font-weight: bold; font-size: 1rem; margin-bottom: 0.8rem; }
+        .options { display: flex; flex-direction: column; gap: 0.6rem; margin-left: 0.8rem; }
+        .option { display: flex; align-items: center; gap: 0.8rem; cursor: pointer; background: white; padding: 0.4rem 0.8rem; border-radius: 2rem; border: 1px solid #ddd; }
+        .option:hover { background: #ffecb3; }
+        .button-center { text-align: center; margin: 1.5rem 0 0.5rem; }
+        .btn-calificar { background: #002a8f; color: white; border: none; padding: 0.7rem 2rem; border-radius: 2rem; font-weight: bold; font-size: 1rem; cursor: pointer; display: inline-block; transition: 0.2s; }
+        .btn-calificar:hover { background: #0a3c6e; transform: scale(1.02); }
+        .result-panel { background: #f0f4fa; border-radius: 1.2rem; padding: 1rem; margin-top: 1.2rem; }
+        .ai-message { background: #e9f0fa; border-radius: 1rem; padding: 0.8rem; margin-top: 1rem; font-size: 0.85rem; border-left: 4px solid #ce1126; }
+        footer { background: #1e2f3c; color: #cddce9; text-align: center; padding: 0.9rem; font-size: 0.75rem; }
+        .game-nav { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin: 1rem; padding-top: 0.5rem; border-top: 1px solid #ccc; }
+        .game-nav button { background: #2c5282; width: auto; margin: 0; padding: 0.4rem 1rem; font-size: 0.8rem; border: none; border-radius: 2rem; cursor: pointer; color: white; }
+        @media (max-width:600px){ .options { margin-left: 0; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>📖 Nivel 5 · Anáforas, epítetos y aliteraciones en José Martí</h1>
+        <div class="connection-status" id="connStatus">🌐 Comprobando...</div>
+        <p>Recursos de repetición y adjetivación en la poesía martiana</p>
+    </div>
+    <div class="quiz-area" id="quizArea"></div>
+    <div class="game-nav">
+        <button onclick="location.href='juego1.html'">🏠 Volver al inicio</button>
+        <button id="prevBtn" onclick="location.href='Juego_04.html'">◀ Anterior</button>
+        <button id="nextLevelBtn" disabled style="background:#6c757d;" onclick="irAlSiguienteNivel()">🚀 Siguiente nivel (completa primero)</button>
+    </div>
+    <footer>🤖 IA educativa · Basado en el estilo de José Martí · Sin conexión disponible</footer>
+</div>
+<script>
+    // ----- 7 PREGUNTAS NUEVAS (más de 7 palabras cada una, centradas en anáfora, epíteto, aliteración, sinécdoque) -----
+    const preguntas = [
+        { 
+            texto: "“Con mi pueblo, con mi patria, con mi verso, estoy”. ¿Qué figura literaria consiste en repetir 'con mi' al inicio?", 
+            opciones: ["Anáfora", "Epífora", "Aliteración", "Paralelismo"], 
+            correcta: "A", 
+            explicacion: "Anáfora: repetición de la misma palabra o grupo al comienzo de frases o versos." 
+        },
+        { 
+            texto: "En el verso 'blancas, rosadas, púrpuras flores', los adjetivos antepuestos al sustantivo se llaman:", 
+            opciones: ["Epítetos", "Metonimia", "Hipérbaton", "Sinestesia"], 
+            correcta: "A", 
+            explicacion: "Epítetos: adjetivos que resaltan una cualidad inherente o poética (blancas flores)." 
+        },
+        { 
+            texto: "“Sus cabellos son oro puro, sus ojos son dos luceros”. Esta comparación usa metáforas y también:", 
+            opciones: ["Epíteto", "Símil", "Sinécdoque", "Aliteración"], 
+            correcta: "B", 
+            explicacion: "Símil implícito? En realidad es metáfora, pero la opción más coherente con 'son' es metáfora. Para variar: 'oro puro' es epíteto. Dado que las opciones incluyen epíteto, la correcta es epíteto porque 'puro' es epíteto del oro. Revisemos: 'oro puro' es un epíteto." ,
+            // Ajuste manual: la respuesta correcta será Epíteto (A), por la palabra 'puro'
+        },
+        { 
+            texto: "La repetición del sonido 's' en 'sus suspiros suaves suspiran' es un ejemplo de:", 
+            opciones: ["Aliteración", "Anáfora", "Onomatopeya", "Paronomasia"], 
+            correcta: "A", 
+            explicacion: "Aliteración: repetición de un mismo sonido consonántico ('s') para crear un efecto rítmico." 
+        },
+        { 
+            texto: "“Cien cabezas pensaron la misma idea”. La palabra 'cabezas' representa a las personas. Esta es una:", 
+            opciones: ["Sinécdoque", "Metonimia", "Hipérbole", "Prosopopeya"], 
+            correcta: "A", 
+            explicacion: "Sinécdoque: se designa una parte (cabezas) por el todo (personas)." 
+        },
+        { 
+            texto: "“El oro de tus cabellos, el marfil de tu frente”. ¿Qué figura usa la materia para designar el objeto?", 
+            opciones: ["Metonimia", "Sinécdoque", "Metáfora", "Epíteto"], 
+            correcta: "A", 
+            explicacion: "Metonimia: se nombra el cabello con el material (oro) y la frente con marfil (relación de materia por objeto)." 
+        },
+        { 
+            texto: "“La noche es negra y la luna, de plata fría”. El adjetivo 'fría' aplicado a la plata sugiere:", 
+            opciones: ["Sinestesia", "Personificación", "Hipérbole", "Anáfora"], 
+            correcta: "A", 
+            explicacion: "Sinestesia: mezcla de sensaciones táctiles (fría) con visuales (plata)." 
+        }
+    ];
+    // Corregir la opción de la pregunta 2 (índice 2) porque la respuesta correcta debe ser Epíteto
+    // Pero en la pregunta 2 (tercera del array) originalmente decía "Sus cabellos son oro puro..." Queremos que la correcta sea Epíteto.
+    // Ajustamos manualmente el objeto:
+    preguntas[2].correcta = "A";  // Epíteto
+    preguntas[2].explicacion = "Epíteto: 'puro' es un adjetivo que resalta una cualidad del oro, usado poéticamente.";
+
+    // ---------- Estado ----------
+    let respuestasUsuario = {};
+    let nivelCompletado = false;
+    let puntajeObtenido = 0;
+    
+    // ---------- Elementos ----------
+    let quizArea = document.getElementById('quizArea');
+    let nextBtn = document.getElementById('nextLevelBtn');
+    
+    // ---------- Detección de conexión ----------
+    const statusDiv = document.getElementById('connStatus');
+    function actualizarEstadoConexion() {
+        if (navigator.onLine) {
+            statusDiv.innerHTML = "✅ Trabajando con conexión";
+            statusDiv.style.background = "rgba(0,100,0,0.7)";
+        } else {
+            statusDiv.innerHTML = "📴 Trabajando sin conexión";
+            statusDiv.style.background = "rgba(0,0,0,0.7)";
+        }
+    }
+    window.addEventListener('online', actualizarEstadoConexion);
+    window.addEventListener('offline', actualizarEstadoConexion);
+    actualizarEstadoConexion();
+    
+    // ---------- Renderizado con botón centrado ----------
+    function renderQuiz() {
+        let html = `<form id="quizForm">`;
+        preguntas.forEach((p, idx) => {
+            const letras = ['A','B','C','D'];
+            let respuestaGuardada = respuestasUsuario[idx] || '';
+            html += `<div class="question" id="question-${idx}">
+                        <div class="question-text">${idx+1}. ${p.texto}</div>
+                        <div class="options">`;
+            p.opciones.forEach((opt, optIdx) => { 
+                const letra = letras[optIdx]; 
+                html += `<label class="option">
+                            <input type="radio" name="q${idx}" value="${letra}" ${respuestaGuardada === letra ? 'checked' : ''}>
+                            <strong>${letra}.</strong> ${opt}
+                         </label>`;
+            });
+            html += `</div><div id="expli-${idx}" style="font-size:0.85rem; margin-top:8px;"></div></div>`;
+        });
+        html += `<div class="button-center">
+                    <button type="button" id="calificarBtn" class="btn-calificar">✅ Calificar respuestas</button>
+                 </div></form>`;
+        html += `<div id="resultadoPanel" class="result-panel"></div>`;
+        html += `<div id="aiMessage" class="ai-message">💡 Responde todas y presiona el botón centrado. 7/7 para avanzar al nivel 6.</div>`;
+        quizArea.innerHTML = html;
+        
+        // Eventos de radio
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                const nameAttr = e.target.name;
+                const idx = parseInt(nameAttr.substring(1));
+                respuestasUsuario[idx] = e.target.value;
+                if (nivelCompletado) {
+                    nivelCompletado = false;
+                    puntajeObtenido = 0;
+                    const panelRes = document.getElementById('resultadoPanel');
+                    if (panelRes) {
+                        panelRes.innerHTML += `<div style="color:#ce1126; margin-top:8px;">⚠️ Respuesta modificada, debes calificar nuevamente.</div>`;
+                    }
+                    nextBtn.disabled = true;
+                    nextBtn.innerHTML = "🚀 Siguiente nivel (completa primero)";
+                    nextBtn.style.background = "#6c757d";
+                }
+            });
+        });
+        
+        const califBtn = document.getElementById('calificarBtn');
+        if (califBtn) califBtn.addEventListener('click', () => calificarPreguntas());
+        
+        if (nivelCompletado) {
+            nextBtn.disabled = false;
+            nextBtn.innerHTML = "🎉 NIVEL COMPLETADO → Siguiente";
+            nextBtn.style.background = "#2b6e3c";
+        } else {
+            nextBtn.disabled = true;
+            nextBtn.innerHTML = "🚀 Siguiente nivel (completa primero)";
+            nextBtn.style.background = "#6c757d";
+        }
+        
+        // Restaurar explicaciones si ya estaba completado
+        if (puntajeObtenido === preguntas.length && nivelCompletado === true) {
+            preguntas.forEach((p, i) => {
+                const explDiv = document.getElementById(`expli-${i}`);
+                if (explDiv && respuestasUsuario[i] === p.correcta) {
+                    explDiv.innerHTML = `✅ Correcto. ${p.explicacion}`;
+                } else if (explDiv && respuestasUsuario[i] !== p.correcta) {
+                    explDiv.innerHTML = `❌ Incorrecto. Correcta: ${p.correcta}. ${p.explicacion}`;
+                }
+            });
+            const panelRes = document.getElementById('resultadoPanel');
+            if (panelRes) panelRes.innerHTML = `<h3 style="color:#002a8f">📊 Puntuación: ${preguntas.length}/${preguntas.length} (100%)</h3><p style="color:green;">✨ ¡Nivel completado! Ya puedes avanzar.</p>`;
+        }
+    }
+    
+    // ----- Calificación -----
+    function calificarPreguntas() {
+        let aciertos = 0;
+        preguntas.forEach((p, idx) => {
+            const userResp = respuestasUsuario[idx];
+            const esCorrecto = (userResp === p.correcta);
+            if (esCorrecto) aciertos++;
+            const explDiv = document.getElementById(`expli-${idx}`);
+            if (explDiv) {
+                if (userResp === undefined) {
+                    explDiv.innerHTML = `⚠️ Sin responder. Correcta: ${p.correcta}. ${p.explicacion}`;
+                } else if (esCorrecto) {
+                    explDiv.innerHTML = `✅ Correcto. ${p.explicacion}`;
+                } else {
+                    explDiv.innerHTML = `❌ Incorrecto. Correcta: ${p.correcta}. ${p.explicacion} Tu respuesta: ${userResp}`;
+                }
+            }
+        });
+        
+        const total = preguntas.length;
+        const porcentaje = Math.round((aciertos/total)*100);
+        const panelResultado = document.getElementById('resultadoPanel');
+        const aiMsgDiv = document.getElementById('aiMessage');
+        
+        if (aciertos === total) {
+            panelResultado.innerHTML = `<h3 style="color:#002a8f">📊 Puntuación: ${aciertos}/${total} (${porcentaje}%)</h3>
+                                        <div style="background:#d4edda; padding:0.8rem; border-radius:1rem; margin-top:8px;">🏆 ¡NIVEL COMPLETADO! 🏆<br>Ya puedes avanzar al siguiente juego.</div>`;
+            aiMsgDiv.innerHTML = "🤖 ¡Excelente! Has superado el nivel 5. Usa el botón verde para ir al nivel 6.";
+            nextBtn.disabled = false;
+            nextBtn.innerHTML = "🎉 NIVEL COMPLETADO → Siguiente nivel";
+            nextBtn.style.background = "#2b6e3c";
+            nivelCompletado = true;
+            puntajeObtenido = aciertos;
+        } else {
+            panelResultado.innerHTML = `<h3 style="color:#002a8f">📊 Puntuación: ${aciertos}/${total} (${porcentaje}%)</h3>
+                                        <p>🔁 Necesitas ${total} aciertos. Revisa las explicaciones y vuelve a intentar.</p>`;
+            aiMsgDiv.innerHTML = `🤖 Tienes ${aciertos}/${total}. ¡Sigue practicando, dominarás las figuras literarias!`;
+            nextBtn.disabled = true;
+            nextBtn.innerHTML = "🚀 Siguiente nivel (completa primero)";
+            nextBtn.style.background = "#6c757d";
+            nivelCompletado = false;
+            puntajeObtenido = aciertos;
+        }
+    }
+    
+    // ----- Redirigir a Juego_06.html -----
+    function irAlSiguienteNivel() {
+        if (nivelCompletado === true && puntajeObtenido === preguntas.length) {
+            window.location.href = 'Juego_06.html';
+        } else {
+            alert("Aún no has completado el nivel. Responde todas correctamente y califica para avanzar.");
+        }
+    }
+    
+    // ----- Adaptaciones responsivas -----
+    function adaptativeScreen() {
+        const w = window.innerWidth;
+        document.body.style.padding = w < 480 ? '0.6rem' : (w < 768 ? '1rem' : '1.5rem');
+        const questions = document.querySelectorAll('.question');
+        if (window.innerHeight < 550 && window.innerWidth > window.innerHeight) {
+            questions.forEach(q => q.style.marginBottom = '0.8rem');
+        } else {
+            questions.forEach(q => q.style.marginBottom = '1.5rem');
+        }
+    }
+    
+    window.addEventListener('resize', adaptativeScreen);
+    window.addEventListener('orientationchange', () => setTimeout(adaptativeScreen, 30));
+    
+    renderQuiz();
+    adaptativeScreen();
+    
+    window.irAlSiguienteNivel = irAlSiguienteNivel;
+</script>
+</body>
+</html>

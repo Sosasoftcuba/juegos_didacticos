@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Ejercicio 2 路 Figuras literarias 路 Jos茅 Mart铆</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { background: #eef2f7; font-family: 'Segoe UI', Roboto, sans-serif; padding: clamp(0.75rem, 2.5vw, 1.5rem); min-height: 100vh; display: flex; justify-content: center; align-items: center; }
+        .container { max-width: 1100px; width: 100%; background: white; border-radius: 2rem; box-shadow: 0 25px 45px -12px rgba(0,0,0,0.3); overflow: hidden; border-top: 6px solid #ce1126; border-bottom: 6px solid #002a8f; }
+        .header { background: linear-gradient(135deg, #1e3a5f, #0f2c44); color: white; padding: 1.2rem clamp(1rem, 4vw, 2rem); text-align: center; position: relative; }
+        .header h1 { font-size: clamp(1.3rem, 6vw, 1.9rem); }
+        .connection-status { position: absolute; top: 12px; right: 16px; background: rgba(0,0,0,0.6); padding: 4px 10px; border-radius: 40px; font-size: 0.7rem; font-weight: bold; backdrop-filter: blur(4px); }
+        .quiz-area { padding: 1.5rem clamp(1rem, 3vw, 2rem); }
+        .question { background: #fef9ef; margin-bottom: 1.5rem; padding: 1rem; border-radius: 1.2rem; border-left: 5px solid #ce1126; }
+        .question-text { font-weight: bold; font-size: 1rem; margin-bottom: 0.8rem; }
+        .options { display: flex; flex-direction: column; gap: 0.6rem; margin-left: 0.8rem; }
+        .option { display: flex; align-items: center; gap: 0.8rem; cursor: pointer; background: white; padding: 0.4rem 0.8rem; border-radius: 2rem; border: 1px solid #ddd; }
+        .option:hover { background: #ffecb3; }
+        button { background: #002a8f; color: white; border: none; padding: 0.7rem 1.2rem; border-radius: 2rem; font-weight: bold; font-size: 1rem; cursor: pointer; width: 100%; margin-top: 1rem; }
+        .result-panel { background: #f0f4fa; border-radius: 1.2rem; padding: 1rem; margin-top: 1.2rem; }
+        .ai-message { background: #e9f0fa; border-radius: 1rem; padding: 0.8rem; margin-top: 1rem; font-size: 0.85rem; border-left: 4px solid #ce1126; }
+        footer { background: #1e2f3c; color: #cddce9; text-align: center; padding: 0.9rem; font-size: 0.75rem; }
+        .game-nav { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin: 1rem; padding-top: 0.5rem; border-top: 1px solid #ccc; }
+        .game-nav button { background: #2c5282; width: auto; margin: 0; padding: 0.4rem 1rem; font-size: 0.8rem; }
+        .next-level-btn { background: #2b6e3c; transition: 0.2s; }
+        .disabled-nav { opacity: 0.5; pointer-events: none; }
+        @media (max-width:600px){ .options { margin-left: 0; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>馃摉 Nivel 2 路 S铆miles y met谩foras en Jos茅 Mart铆</h1>
+        <div class="connection-status" id="connStatus">馃寪 Comprobando...</div>
+        <p>Descubre la belleza literaria del Ap贸stol cubano</p>
+    </div>
+    <div class="quiz-area" id="quizArea"></div>
+    <div class="game-nav">
+        <button onclick="location.href='juego1.html'">馃彔 Volver al inicio</button>
+        <button id="prevBtn" onclick="location.href='Juego_01.html'">鈼� Anterior</button>
+        <button id="nextLevelBtn" disabled style="background:#6c757d;" onclick="irAlSiguienteNivel()">馃殌 Siguiente nivel (completa primero)</button>
+    </div>
+    <footer>馃 IA educativa 路 Fragmentos basados en el estilo martiano 路 Sin conexi贸n disponible</footer>
+</div>
+<script>
+    // ----- PREGUNTAS NUEVAS (nivel 2, todas con al menos 7 palabras y tem谩tica martiana) -----
+    const preguntas = [
+        { 
+            texto: "En 鈥淢is versos son como una espada enjoyada鈥? la palabra 鈥渃omo鈥?indica que predomina la figura de:", 
+            opciones: ["Met谩fora", "Personificaci贸n", "S铆mil o comparaci贸n", "Hip茅rbole"], 
+            correcta: "C", 
+            explicacion: "S铆mil porque utiliza el nexo 'como' para comparar los versos con una espada enjoyada." 
+        },
+        { 
+            texto: "鈥淓l alma del hombre vuela m谩s alto que las nubes鈥? 驴Qu茅 recurso literario resalta?", 
+            opciones: ["Hip茅rbole", "Personificaci贸n", "Met谩fora", "Ant铆tesis"], 
+            correcta: "A", 
+            explicacion: "Hip茅rbole: exageraci贸n al decir que el alma vuela m谩s alto que las nubes, enfatizando la grandeza espiritual." 
+        },
+        { 
+            texto: "En el poema 'Dos patrias', Mart铆 escribe: 'De mi tierra quiero dos cosas: la palma y la estrella'. 驴Qu茅 representan?", 
+            opciones: ["Un 谩rbol y un astro", "La libertad y la gu铆a espiritual", "La naturaleza y el cielo", "S铆mbolos patrios comunes"], 
+            correcta: "B", 
+            explicacion: "Met谩fora: la palma simboliza la libertad y la estrella representa la gu铆a espiritual o el ideal." 
+        },
+        { 
+            texto: "鈥淟os r铆os cantan alborozados cuando llega la primavera鈥? La figura literaria es:", 
+            opciones: ["Met谩fora", "Personificaci贸n", "Sinestesia", "Aliteraci贸n"], 
+            correcta: "B", 
+            explicacion: "Personificaci贸n: los r铆os no cantan, se les atribuye una acci贸n humana (cantar alborozados)." 
+        },
+        { 
+            texto: "鈥淓l verso es un p谩jaro celeste que anida en el coraz贸n鈥? 驴Qu茅 figura domina?", 
+            opciones: ["Met谩fora", "S铆mil", "Metonimia", "Ep铆teto"], 
+            correcta: "A", 
+            explicacion: "Met谩fora pura: el verso es identificado con un p谩jaro celeste que anida en el coraz贸n." 
+        },
+        { 
+            texto: "鈥溌h, qu茅 dulce rumor, qu茅 susurro de oro!鈥? la expresi贸n 'susurro de oro' combina sonido y color, es decir:", 
+            opciones: ["Sinestesia", "Onomatopeya", "Hip茅rbaton", "Paradoja"], 
+            correcta: "A", 
+            explicacion: "Sinestesia: mezcla el sentido auditivo (susurro) con el visual (oro)." 
+        },
+        { 
+            texto: "鈥淧atria es humanidad, es la casa de todos鈥? Esta definici贸n apela a una figura extensiva llamada:", 
+            opciones: ["Metonimia", "Sin茅cdoque", "Alegor铆a", "Ep铆teto"], 
+            correcta: "C", 
+            explicacion: "Alegor铆a: Patria representa un concepto abstracto m谩s amplio (humanidad, casa com煤n)." 
+        }
+    ];
+
+    // ---------- Variables de estado ----------
+    let respuestasUsuario = {};
+    let nivelCompletado = false;
+    let puntajeObtenido = 0;
+    
+    // ---------- Elementos del DOM ----------
+    let quizArea = document.getElementById('quizArea');
+    let nextBtn = document.getElementById('nextLevelBtn');
+    
+    // ---------- Detecci贸n de conexi贸n (online / offline) ----------
+    const statusDiv = document.getElementById('connStatus');
+    function actualizarEstadoConexion() {
+        if (navigator.onLine) {
+            statusDiv.innerHTML = "鉁?Trabajando con conexi贸n";
+            statusDiv.style.background = "rgba(0,100,0,0.7)";
+        } else {
+            statusDiv.innerHTML = "馃摯 Trabajando sin conexi贸n";
+            statusDiv.style.background = "rgba(0,0,0,0.7)";
+        }
+    }
+    window.addEventListener('online', actualizarEstadoConexion);
+    window.addEventListener('offline', actualizarEstadoConexion);
+    actualizarEstadoConexion();
+    
+    // ---------- Renderizar todas las preguntas ----------
+    function renderQuiz() {
+        let html = `<form id="quizForm">`;
+        preguntas.forEach((p, idx) => {
+            const letras = ['A','B','C','D'];
+            let respuestaGuardada = respuestasUsuario[idx] || '';
+            html += `<div class="question" id="question-${idx}">
+                        <div class="question-text">${idx+1}. ${p.texto}</div>
+                        <div class="options">`;
+            p.opciones.forEach((opt, optIdx) => { 
+                const letra = letras[optIdx]; 
+                html += `<label class="option">
+                            <input type="radio" name="q${idx}" value="${letra}" ${respuestaGuardada === letra ? 'checked' : ''}>
+                            <strong>${letra}.</strong> ${opt}
+                         </label>`;
+            });
+            html += `</div><div id="expli-${idx}" style="font-size:0.85rem; margin-top:8px;"></div></div>`;
+        });
+        html += `<button type="button" id="calificarBtn">鉁?Calificar respuestas</button></form>`;
+        html += `<div id="resultadoPanel" class="result-panel"></div>`;
+        html += `<div id="aiMessage" class="ai-message">馃挕 Responde todas y presiona "Calificar". Necesitas 7/7 para desbloquear el siguiente nivel.</div>`;
+        quizArea.innerHTML = html;
+        
+        // Eventos para radio buttons
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                const nameAttr = e.target.name;
+                const idx = parseInt(nameAttr.substring(1));
+                respuestasUsuario[idx] = e.target.value;
+                if (nivelCompletado) {
+                    nivelCompletado = false;
+                    puntajeObtenido = 0;
+                    const panelRes = document.getElementById('resultadoPanel');
+                    if (panelRes) {
+                        panelRes.innerHTML += `<div style="color:#ce1126; margin-top:8px;">鈿狅笍 Cambiaste una respuesta, el nivel ya no est谩 completo. Vuelve a calificar.</div>`;
+                    }
+                    nextBtn.disabled = true;
+                    nextBtn.innerHTML = "馃殌 Siguiente nivel (completa primero)";
+                    nextBtn.style.background = "#6c757d";
+                }
+            });
+        });
+        
+        const califBtn = document.getElementById('calificarBtn');
+        if (califBtn) califBtn.addEventListener('click', () => calificarPreguntas());
+        
+        // Estado del bot贸n siguiente
+        if (nivelCompletado) {
+            nextBtn.disabled = false;
+            nextBtn.innerHTML = "馃帀 NIVEL COMPLETADO 鈫?Siguiente";
+            nextBtn.style.background = "#2b6e3c";
+        } else {
+            nextBtn.disabled = true;
+            nextBtn.innerHTML = "馃殌 Siguiente nivel (completa primero)";
+            nextBtn.style.background = "#6c757d";
+        }
+        
+        // Restaurar explicaciones si ya se hab铆a calificado antes
+        if (puntajeObtenido === preguntas.length && nivelCompletado === true) {
+            preguntas.forEach((p, i) => {
+                const explDiv = document.getElementById(`expli-${i}`);
+                if (explDiv && respuestasUsuario[i] === p.correcta) {
+                    explDiv.innerHTML = `鉁?Correcto. ${p.explicacion}`;
+                } else if (explDiv && respuestasUsuario[i] !== p.correcta) {
+                    explDiv.innerHTML = `鉂?Incorrecto. Correcta: ${p.correcta}. ${p.explicacion}`;
+                }
+            });
+            const panelRes = document.getElementById('resultadoPanel');
+            if (panelRes) panelRes.innerHTML = `<h3 style="color:#002a8f">馃搳 Puntuaci贸n: ${preguntas.length}/${preguntas.length} (100%)</h3><p style="color:green;">鉁?隆Nivel completado! Puedes avanzar.</p>`;
+        }
+    }
+    
+    // ----- Funci贸n principal de calificaci贸n -----
+    function calificarPreguntas() {
+        let aciertos = 0;
+        preguntas.forEach((p, idx) => {
+            const userResp = respuestasUsuario[idx];
+            const esCorrecto = (userResp === p.correcta);
+            if (esCorrecto) aciertos++;
+            const explDiv = document.getElementById(`expli-${idx}`);
+            if (explDiv) {
+                if (userResp === undefined) {
+                    explDiv.innerHTML = `鈿狅笍 Sin responder. Correcta: ${p.correcta}. ${p.explicacion}`;
+                } else if (esCorrecto) {
+                    explDiv.innerHTML = `鉁?Correcto. ${p.explicacion}`;
+                } else {
+                    explDiv.innerHTML = `鉂?Incorrecto. Correcta: ${p.correcta}. ${p.explicacion} Tu respuesta: ${userResp}`;
+                }
+            }
+        });
+        
+        const total = preguntas.length;
+        const porcentaje = Math.round((aciertos/total)*100);
+        const panelResultado = document.getElementById('resultadoPanel');
+        const aiMsgDiv = document.getElementById('aiMessage');
+        
+        if (aciertos === total) {
+            panelResultado.innerHTML = `<h3 style="color:#002a8f">馃搳 Puntuaci贸n: ${aciertos}/${total} (${porcentaje}%)</h3>
+                                        <div style="background:#d4edda; padding:0.8rem; border-radius:1rem; margin-top:8px;">馃弳 隆NIVEL COMPLETADO! 馃弳<br>Ya puedes avanzar al siguiente juego.</div>`;
+            aiMsgDiv.innerHTML = "馃 隆Magn铆fico! Has identificado todas las figuras literarias. Nivel 2 superado. Usa el bot贸n verde para continuar.";
+            nextBtn.disabled = false;
+            nextBtn.innerHTML = "馃帀 NIVEL COMPLETADO 鈫?Siguiente nivel";
+            nextBtn.style.background = "#2b6e3c";
+            nivelCompletado = true;
+            puntajeObtenido = aciertos;
+        } else {
+            panelResultado.innerHTML = `<h3 style="color:#002a8f">馃搳 Puntuaci贸n: ${aciertos}/${total} (${porcentaje}%)</h3>
+                                        <p>馃攣 Necesitas ${total} aciertos para desbloquear el siguiente nivel. 隆Sigue practicando!</p>`;
+            aiMsgDiv.innerHTML = `馃 Obtuviste ${aciertos}/${total}. Revisa las explicaciones y vuelve a intentarlo. Cada intento te acerca m谩s al dominio martiano.`;
+            nextBtn.disabled = true;
+            nextBtn.innerHTML = "馃殌 Siguiente nivel (completa primero)";
+            nextBtn.style.background = "#6c757d";
+            nivelCompletado = false;
+            puntajeObtenido = aciertos;
+        }
+    }
+    
+    // ----- Redirigir al siguiente nivel (Juego_03.html) -----
+    function irAlSiguienteNivel() {
+        if (nivelCompletado === true && puntajeObtenido === preguntas.length) {
+            window.location.href = 'Juego_03.html';
+        } else {
+            alert("Debes responder correctamente todas las preguntas y calificar para desbloquear el siguiente nivel.");
+        }
+    }
+    
+    // ----- Funciones adaptativas (responsive) -----
+    function adaptativeScreen() {
+        const w = window.innerWidth;
+        document.body.style.padding = w < 480 ? '0.6rem' : (w < 768 ? '1rem' : '1.5rem');
+        const questions = document.querySelectorAll('.question');
+        if (window.innerHeight < 550 && window.innerWidth > window.innerHeight) {
+            questions.forEach(q => q.style.marginBottom = '0.8rem');
+        } else {
+            questions.forEach(q => q.style.marginBottom = '1.5rem');
+        }
+    }
+    
+    window.addEventListener('resize', adaptativeScreen);
+    window.addEventListener('orientationchange', () => setTimeout(adaptativeScreen, 30));
+    
+    // Inicializaci贸n
+    renderQuiz();
+    adaptativeScreen();
+    
+    window.irAlSiguienteNivel = irAlSiguienteNivel;
+</script>
+</body>
+</html>

@@ -1,1 +1,110 @@
+# Sistema de Juegos Didácticos con IA · Escuelas Pedagógicas
 
+> Plataforma educativa interactiva con 20 juegos didácticos y un glosario,
+> diseñada para escuelas pedagógicas cubanas. Cubre Lengua Española e
+> Historia de Cuba mediante mecánicas de quiz, flashcards, sopas de letras,
+> líneas del tiempo, debates simulados y narrativa interactiva con IA.
+> El sistema es 100% cliente (HTML/CSS/JS vanilla) y guarda el progreso del
+> alumno en `localStorage` del navegador. No requiere backend ni frameworks.
+
+## Contexto pedagógico
+- Público objetivo: estudiantes de escuelas pedagógicas (futuros docentes).
+- Asignaturas cubiertas:
+  - Lengua Española: figuras literarias, gramática, ortografía, autores y
+    movimientos literarios cubanos, poesía cubana.
+  - Historia de Cuba: personajes históricos, guerras de independencia,
+    símbolos patrios, conceptos históricos, educación e independencia.
+- Niveles adaptativos por juego: Fácil, Normal y Difícil (con distinto
+  número de preguntas cada uno).
+- Enfoque metodológico: aprendizaje colaborativo, simulación de IA como
+  apoyo al aprendizaje, debate guiado y refuerzo de identidad nacional.
+
+## Estructura del sitio
+
+raíz/
+├── index.html          → menú principal (cuadrícula de los 20 juegos)
+├── glosario.html       → glosario único de términos literarios e históricos
+├── 404.html            → página de error personalizada
+├── llms.txt            → este archivo de contexto para modelos de lenguaje
+└── juegoN/             → N = 1 … 20
+    ├── index.html      → redirector (meta refresh + JS) hacia juegoN.html
+    └── juegoN.html     → juego real (autocontenido)
+
+- El menú principal (`/index.html`) enlaza **directamente** a
+  `./juegoN/juegoN.html` para evitar redirecciones innecesarias.
+- Cada `juegoN/index.html` existe solo para que el acceso directo a la
+  carpeta (`/juegoN/`) funcione: redirige automáticamente a `juegoN.html`.
+- Convención de nombres: `juego1.html` … `juego20.html` (sin cero a la
+  izquierda, sin guiones bajos).
+- Cada juego es autocontenido dentro de su carpeta (HTML + CSS + JS embebidos
+  o en archivos locales de esa misma carpeta).
+
+## Lista de juegos (rutas completas)
+
+| #  | Título                                              | Tipo                    | Ruta de entrada              |
+|----|-----------------------------------------------------|-------------------------|------------------------------|
+| 1  | Figuras literarias en José Martí                    | Quiz                    | ./juego1/juego1.html         |
+| 2  | Sopa de letras: Movimientos literarios              | Sopa de letras          | ./juego2/juego2.html         |
+| 3  | Flashcards de gramática                             | Flashcards V/F          | ./juego3/juego3.html         |
+| 4  | Encuentro de monitores pedagógicos                  | Debate simulado         | ./juego4/juego4.html         |
+| 5  | Línea del tiempo de la poesía cubana                | Línea del tiempo        | ./juego5/juego5.html         |
+| 6  | Ortografía contextualizada                          | Quiz de completar       | ./juego6/juego6.html         |
+| 7  | Sopa de letras: Autores cubanos                     | Sopa de letras          | ./juego7/juego7.html         |
+| 8  | Flashcards de recursos expresivos                   | Flashcards + quiz       | ./juego8/juego8.html         |
+| 9  | Juego narrativo con IA                              | Narrativa interactiva   | ./juego9/juego9.html         |
+| 10 | Debate simulado: Identidad nacional                 | Debate simulado         | ./juego10/juego10.html       |
+| 11 | Quiz cronológico de Historia de Cuba                | Quiz cronológico        | ./juego11/juego11.html       |
+| 12 | Línea del tiempo: Guerras de Independencia          | Arrastrar y soltar      | ./juego12/juego12.html       |
+| 13 | Flashcards: Personajes históricos                   | Flashcards              | ./juego13/juego13.html       |
+| 14 | Línea del tiempo de la poesía cubana (II)           | Línea del tiempo        | ./juego14/juego14.html       |
+| 15 | Sopa de letras: Conceptos históricos                | Sopa de letras          | ./juego15/juego15.html       |
+| 16 | Debate: Educación e independencia                   | Debate simulado         | ./juego16/juego16.html       |
+| 17 | Símbolos patrios de Cuba                            | Sopa + V/F              | ./juego17/juego17.html       |
+| 18 | Cabildo abierto virtual                             | Simulación política     | ./juego18/juego18.html       |
+| 19 | Narrativa histórica interactiva                     | Escenarios "¿Y si…?"    | ./juego19/juego19.html       |
+| 20 | Debate: Educación para la independencia             | Debate simulado         | ./juego20/juego20.html       |
+
+## Páginas auxiliares
+
+- `./glosario.html` — Glosario único de términos literarios e históricos
+  utilizados en los 20 juegos. Página autocontenida, sin subsecciones ni
+  rutas hijas.
+- `./404.html` — Página de error personalizada con la identidad visual del
+  proyecto y enlace de retorno al menú principal.
+
+## Convenciones técnicas
+
+- **Stack:** HTML5 + CSS3 + JavaScript vanilla. Sin frameworks, sin
+  dependencias externas, sin backend.
+- **Persistencia:** `localStorage` del navegador. Prefijos de claves
+  reservados al proyecto: `juego`, `jd_`, `ped_`. La acción "Reiniciar
+  progreso" del menú principal solo elimina claves con esos prefijos.
+- **Diseño:** responsive (móvil, tablet, escritorio, landscape). Uso de
+  `clamp()`, CSS Grid y media queries.
+- **Paleta visual oficial:**
+  - Blanco: `#ffffff`
+  - Negro/grafito: `#0f172a`
+  - Azul cielo (acento principal): `#0ea5e9`
+  - Variantes de apoyo: `--sky-50` … `--sky-700`, `--ink-100` … `--ink-900`
+- **Accesibilidad:** atributos `aria-label`, foco visible (`:focus-visible`),
+  respeto a `prefers-reduced-motion`, contraste adecuado, tamaños táctiles
+  mínimos y `touch-action: manipulation`.
+- **Idioma:** todo el contenido en español (es-CU).
+
+## Flujo de navegación esperado
+
+1. El alumno entra a `/index.html`.
+2. Ve la cuadrícula con los 20 juegos y sus tres niveles.
+3. Al pulsar una tarjeta, va directamente a `./juegoN/juegoN.html`.
+4. Si alguien accede manualmente a `/juegoN/`, el `index.html` de esa
+   carpeta lo redirige a `juegoN.html`.
+5. El glosario y el 404 son accesibles desde cualquier página mediante el
+   pie de página o enlaces directos.
+
+## Autoría y contacto
+
+- MSc. Claudia María de los Santos
+- Proyecto Sectorial · Simulación de Inteligencia Artificial como apoyo
+  al aprendizaje
+- Foros: https://www.facebook.com/sosasoftcuba.cu
+- País: Cuba (🇨🇺)

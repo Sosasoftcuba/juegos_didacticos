@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Ejercicio 1 · Quiz de figuras literarias · José Martí</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { background: #eef2f7; font-family: 'Segoe UI', Roboto, sans-serif; padding: clamp(0.75rem, 2.5vw, 1.5rem); min-height: 100vh; display: flex; justify-content: center; align-items: center; }
+        .container { max-width: 1100px; width: 100%; background: white; border-radius: 2rem; box-shadow: 0 25px 45px -12px rgba(0,0,0,0.3); overflow: hidden; border-top: 6px solid #ce1126; border-bottom: 6px solid #002a8f; }
+        .header { background: linear-gradient(135deg, #1e3a5f, #0f2c44); color: white; padding: 1.2rem clamp(1rem, 4vw, 2rem); text-align: center; position: relative; }
+        .header h1 { font-size: clamp(1.3rem, 6vw, 1.9rem); }
+        .connection-status { position: absolute; top: 12px; right: 16px; background: rgba(0,0,0,0.6); padding: 4px 10px; border-radius: 40px; font-size: 0.7rem; font-weight: bold; backdrop-filter: blur(4px); }
+        .quiz-area { padding: 1.5rem clamp(1rem, 3vw, 2rem); }
+        .question { background: #fef9ef; margin-bottom: 1.5rem; padding: 1rem; border-radius: 1.2rem; border-left: 5px solid #ce1126; }
+        .question-text { font-weight: bold; font-size: 1rem; margin-bottom: 0.8rem; }
+        .options { display: flex; flex-direction: column; gap: 0.6rem; margin-left: 0.8rem; }
+        .option { display: flex; align-items: center; gap: 0.8rem; cursor: pointer; background: white; padding: 0.4rem 0.8rem; border-radius: 2rem; border: 1px solid #ddd; }
+        .option:hover { background: #ffecb3; }
+        button { background: #002a8f; color: white; border: none; padding: 0.7rem 1.2rem; border-radius: 2rem; font-weight: bold; font-size: 1rem; cursor: pointer; width: 100%; margin-top: 1rem; }
+        .result-panel { background: #f0f4fa; border-radius: 1.2rem; padding: 1rem; margin-top: 1.2rem; }
+        .ai-message { background: #e9f0fa; border-radius: 1rem; padding: 0.8rem; margin-top: 1rem; font-size: 0.85rem; border-left: 4px solid #ce1126; }
+        footer { background: #1e2f3c; color: #cddce9; text-align: center; padding: 0.9rem; font-size: 0.75rem; }
+        .game-nav { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin: 1rem; padding-top: 0.5rem; border-top: 1px solid #ccc; }
+        .game-nav button { background: #2c5282; width: auto; margin: 0; padding: 0.4rem 1rem; font-size: 0.8rem; }
+        .next-level-btn { background: #2b6e3c; transition: 0.2s; }
+        .next-level-btn:hover { background: #1e562c; }
+        .disabled-nav { opacity: 0.5; pointer-events: none; }
+        @media (max-width:600px){ .options { margin-left: 0; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>📖 Nivel 1 · Figuras literarias en José Martí</h1>
+        <div class="connection-status" id="connStatus">🌐 Comprobando...</div>
+        <p>Metáforas, personificaciones y símiles en la obra del Apóstol</p>
+    </div>
+    <div class="quiz-area" id="quizArea"></div>
+    <div class="game-nav">
+        <button onclick="location.href='juego1.html'">🏠 Volver al inicio</button>
+        <button id="prevBtn" onclick="location.href='Juego_00.html'">◀ Anterior</button>
+        <button id="nextLevelBtn" disabled style="background:#6c757d;" onclick="irAlSiguienteNivel()">🚀 Siguiente nivel (completa primero)</button>
+    </div>
+    <footer>🤖 IA educativa · Fragmentos verosímiles de la obra martiana · Sin conexión disponible</footer>
+</div>
+<script>
+    // ----- PREGUNTAS (todas relacionadas con José Martí y figuras literarias) -----
+    const preguntas = [
+        { 
+            texto: "En el verso 'Cultivo una rosa blanca' (de Versos Sencillos), la 'rosa blanca' es una metáfora de:", 
+            opciones: ["La amistad sincera y pura", "La independencia cubana", "El amor romántico", "La inocencia infantil"], 
+            correcta: "A", 
+            explicacion: "Metáfora clásica martiana: la rosa blanca simboliza la amistad sincera y desinteresada que se ofrece tanto al amigo como al enemigo." 
+        },
+        { 
+            texto: "“El sol, cual bravo atleta, salta de una vez sobre los montes”. ¿Qué figura literaria predomina?", 
+            opciones: ["Metáfora", "Personificación", "Hipérbole", "Símil o comparación"], 
+            correcta: "D", 
+            explicacion: "Aunque tiene personificación ('salta'), la palabra 'cual' introduce una comparación explícita: el sol es como un atleta." 
+        },
+        { 
+            texto: "“Los hombres son estrellas que alumbran caminos”. Esta expresión es una:", 
+            opciones: ["Personificación", "Metáfora pura", "Comparación", "Hipérbaton"], 
+            correcta: "B", 
+            explicacion: "Metáfora pura: identifica al hombre directamente con estrella (sin nexo comparativo)." 
+        },
+        { 
+            texto: "“La noche tiembla de frío y el viento llora recuerdos”. La principal figura literaria es:", 
+            opciones: ["Metáfora", "Personificación", "Onomatopeya", "Sinestesia"], 
+            correcta: "B", 
+            explicacion: "Personificación: la noche 'tiembla' y el viento 'llora', actitudes humanas." 
+        },
+        { 
+            texto: "“Envío a mi madre versos de luz y pájaros”. ¿Qué recurso predomina en 'versos de luz y pájaros'?", 
+            opciones: ["Sinestesia", "Metáfora", "Aliteración", "Hipérbole"], 
+            correcta: "A", 
+            explicacion: "Sinestesia: mezcla sensorial (luz – visión, pájaros – oído, además de lo emotivo)." 
+        },
+        { 
+            texto: "“La palabra es un ave que vuela de pecho en pecho”. Esta frase contiene:", 
+            opciones: ["Metáfora", "Personificación", "Paradoja", "Metonimia"], 
+            correcta: "A", 
+            explicacion: "Metáfora: la palabra es comparada con un ave que vuela, transmitiendo emociones entre personas." 
+        },
+        { 
+            texto: "“El mar cansado besa la orilla”. La personificación se manifiesta en:", 
+            opciones: ["El mar cansado", "besa la orilla", "Ambas", "Ninguna"], 
+            correcta: "C", 
+            explicacion: "Ambas: atribuir cansancio (humano) y la acción de besar al mar." 
+        }
+    ];
+
+    // ---------- Variables de estado ----------
+    let respuestasUsuario = {};
+    let nivelCompletado = false;     // true solo si todas las respuestas son correctas
+    let puntajeObtenido = 0;
+    
+    // ---------- Elementos del DOM ----------
+    let quizArea = document.getElementById('quizArea');
+    let nextBtn = document.getElementById('nextLevelBtn');
+    
+    // ---------- Detección de conexión (online / offline) ----------
+    const statusDiv = document.getElementById('connStatus');
+    function actualizarEstadoConexion() {
+        if (navigator.onLine) {
+            statusDiv.innerHTML = "✅ Trabajando con conexión";
+            statusDiv.style.background = "rgba(0,100,0,0.7)";
+        } else {
+            statusDiv.innerHTML = "📴 Trabajando sin conexión";
+            statusDiv.style.background = "rgba(0,0,0,0.7)";
+        }
+    }
+    // Eventos para cambios de red
+    window.addEventListener('online', actualizarEstadoConexion);
+    window.addEventListener('offline', actualizarEstadoConexion);
+    // detectar al cargar
+    actualizarEstadoConexion();
+    
+    // ---------- Renderizar todas las preguntas ----------
+    function renderQuiz() {
+        let html = `<form id="quizForm">`;
+        preguntas.forEach((p, idx) => {
+            const letras = ['A','B','C','D'];
+            // recuperar respuesta previa (si existe)
+            let respuestaGuardada = respuestasUsuario[idx] || '';
+            html += `<div class="question" id="question-${idx}">
+                        <div class="question-text">${idx+1}. ${p.texto}</div>
+                        <div class="options">`;
+            p.opciones.forEach((opt, optIdx) => { 
+                const letra = letras[optIdx]; 
+                html += `<label class="option">
+                            <input type="radio" name="q${idx}" value="${letra}" ${respuestaGuardada === letra ? 'checked' : ''}>
+                            <strong>${letra}.</strong> ${opt}
+                         </label>`;
+            });
+            html += `</div><div id="expli-${idx}" style="font-size:0.85rem; margin-top:8px;"></div></div>`;
+        });
+        html += `<button type="button" id="calificarBtn">✅ Calificar respuestas</button></form>`;
+        html += `<div id="resultadoPanel" class="result-panel"></div>`;
+        html += `<div id="aiMessage" class="ai-message">💡 Responde todas las preguntas y presiona "Calificar". Obtén 7/7 para desbloquear el siguiente nivel.</div>`;
+        quizArea.innerHTML = html;
+        
+        // Vincular eventos a los radios (guardar respuesta automáticamente)
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                const nameAttr = e.target.name; // ej: q0
+                const idx = parseInt(nameAttr.substring(1));
+                respuestasUsuario[idx] = e.target.value;
+                // Si ya estaba completado y se modifica una respuesta, resetear estado completado
+                if (nivelCompletado) {
+                    nivelCompletado = false;
+                    puntajeObtenido = 0;
+                    // Ocultar mensaje de siguiente nivel si existía
+                    const panelResultado = document.getElementById('resultadoPanel');
+                    if (panelResultado) {
+                        panelResultado.innerHTML += `<div style="color:#ce1126; margin-top:8px;">⚠️ Has cambiado una respuesta, el nivel ya no está completo. Vuelve a calificar.</div>`;
+                    }
+                    nextBtn.disabled = true;
+                    nextBtn.innerHTML = "🚀 Siguiente nivel (completa primero)";
+                    nextBtn.style.background = "#6c757d";
+                }
+            });
+        });
+        
+        // Botón calificar
+        const califBtn = document.getElementById('calificarBtn');
+        if (califBtn) califBtn.addEventListener('click', () => calificarPreguntas());
+        
+        // Si ya existía un nivel completado antes de renderizar (por ejemplo tras recarga manual), sincronizar botón.
+        if (nivelCompletado) {
+            nextBtn.disabled = false;
+            nextBtn.innerHTML = "🎉 NIVEL COMPLETADO → Siguiente";
+            nextBtn.style.background = "#2b6e3c";
+        } else {
+            nextBtn.disabled = true;
+            nextBtn.innerHTML = "🚀 Siguiente nivel (completa primero)";
+            nextBtn.style.background = "#6c757d";
+        }
+        
+        // Mostrar explicaciones anteriores si ya se había calificado (guardamos puntajeObtenido, pero limpiamos explicaciones tras modificar respuestas)
+        if (puntajeObtenido === preguntas.length && nivelCompletado === true) {
+            // reconstruir explicaciones visuales (verificar)
+            preguntas.forEach((p, i) => {
+                const explDiv = document.getElementById(`expli-${i}`);
+                if (explDiv && respuestasUsuario[i] === p.correcta) {
+                    explDiv.innerHTML = `✅ Correcto. ${p.explicacion}`;
+                } else if (explDiv && respuestasUsuario[i] !== p.correcta) {
+                    explDiv.innerHTML = `❌ Incorrecto. Correcta: ${p.correcta}. ${p.explicacion}`;
+                }
+            });
+            const panelRes = document.getElementById('resultadoPanel');
+            if (panelRes) panelRes.innerHTML = `<h3 style="color:#002a8f">📊 Puntuación: ${preguntas.length}/${preguntas.length} (100%)</h3><p style="color:green;">✨ ¡Nivel completado! Puedes avanzar.</p>`;
+        }
+    }
+    
+    // ----- Función de calificación (solo verifica y actualiza mensajes) -----
+    function calificarPreguntas() {
+        let aciertos = 0;
+        // Recorrer todas las preguntas y verificar respuestas
+        preguntas.forEach((p, idx) => {
+            const userResp = respuestasUsuario[idx];
+            const esCorrecto = (userResp === p.correcta);
+            if (esCorrecto) aciertos++;
+            const explDiv = document.getElementById(`expli-${idx}`);
+            if (explDiv) {
+                if (userResp === undefined) {
+                    explDiv.innerHTML = `⚠️ Sin respuesta. Correcta: ${p.correcta}. ${p.explicacion}`;
+                } else if (esCorrecto) {
+                    explDiv.innerHTML = `✅ Correcto. ${p.explicacion}`;
+                } else {
+                    explDiv.innerHTML = `❌ Incorrecto. Correcta: ${p.correcta}. ${p.explicacion} Tu respuesta: ${userResp}`;
+                }
+            }
+        });
+        
+        const total = preguntas.length;
+        const porcentaje = Math.round((aciertos/total)*100);
+        const panelResultado = document.getElementById('resultadoPanel');
+        const aiMsgDiv = document.getElementById('aiMessage');
+        
+        let mensajeIA = "";
+        let nivelCompletoAhora = false;
+        
+        if (aciertos === total) {
+            mensajeIA = "🤖 ¡Excelente! Has dominado todas las figuras literarias. Nivel completado. Usa el botón verde para seguir.";
+            nivelCompletoAhora = true;
+            panelResultado.innerHTML = `<h3 style="color:#002a8f">📊 Puntuación: ${aciertos}/${total} (${porcentaje}%)</h3>
+                                        <div style="background:#d4edda; padding:0.8rem; border-radius:1rem; margin-top:8px;">🏆 ¡NIVEL COMPLETADO! 🏆<br>Ya puedes avanzar al siguiente juego.</div>`;
+            // Habilitar botón siguiente
+            nextBtn.disabled = false;
+            nextBtn.innerHTML = "🎉 NIVEL COMPLETADO → Siguiente nivel";
+            nextBtn.style.background = "#2b6e3c";
+            nivelCompletado = true;
+            puntajeObtenido = aciertos;
+        } else {
+            mensajeIA = `🤖 Has obtenido ${aciertos}/${total}. Revisa las explicaciones y vuelve a intentarlo. ¡Ánimo, cada intento te acerca al dominio!`;
+            panelResultado.innerHTML = `<h3 style="color:#002a8f">📊 Puntuación: ${aciertos}/${total} (${porcentaje}%)</h3>
+                                        <p>🔁 Para desbloquear el siguiente nivel necesitas ${total} aciertos. Sigue practicando.</p>`;
+            if (nivelCompletado === true) {
+                // si antes estaba completado y ahora no porque cambió respuestas, reseteamos bandera
+                nivelCompletado = false;
+                puntajeObtenido = aciertos;
+            }
+            nextBtn.disabled = true;
+            nextBtn.innerHTML = "🚀 Siguiente nivel (completa primero)";
+            nextBtn.style.background = "#6c757d";
+            nivelCompletado = false;
+            puntajeObtenido = aciertos;
+        }
+        aiMsgDiv.innerHTML = mensajeIA;
+        
+        // Guardar estado extra por si se recarga parcialmente (opcional, pero no hay backend)
+        // Guardar en sessionStorage para que no se pierda al navegar? mejor no mezclar.
+    }
+    
+    // ----- Función para ir al siguiente nivel (Juego_02.html) -----
+    function irAlSiguienteNivel() {
+        if (nivelCompletado === true && puntajeObtenido === preguntas.length) {
+            // Redirige a la página siguiente: Juego_02.html
+            window.location.href = 'Juego_02.html';
+        } else {
+            alert("Aún no has completado el nivel. Necesitas responder correctamente todas las preguntas y calificar.");
+        }
+    }
+    
+    // -----  Ajustes visuales adaptativos (responsive) -----
+    function adaptativeScreen() {
+        const w = window.innerWidth;
+        document.body.style.padding = w < 480 ? '0.6rem' : (w < 768 ? '1rem' : '1.5rem');
+        const questions = document.querySelectorAll('.question');
+        if (window.innerHeight < 550 && window.innerWidth > window.innerHeight) {
+            questions.forEach(q => q.style.marginBottom = '0.8rem');
+        } else {
+            questions.forEach(q => q.style.marginBottom = '1.5rem');
+        }
+    }
+    
+    // -----  Inicialización y eventos de resize/orientation -----
+    window.addEventListener('resize', adaptativeScreen);
+    window.addEventListener('orientationchange', () => setTimeout(adaptativeScreen, 30));
+    
+    // Cargar el quiz y estado inicial
+    renderQuiz();
+    adaptativeScreen();
+    
+    // Manejar deshabilitación del botón anterior si no existe página previa (Juego_00.html podría no existir, pero mantenemos funcionalidad)
+    // No eliminamos el botón, solo dejamos que intente navegar. Para mejor experiencia se puede evaluar existencia pero no es crítico.
+    document.getElementById('prevBtn')?.addEventListener('click', (e) => {
+        // Si no existe el archivo anterior igual se manejará error 404; pero en una serie completa existirá desde Juego_01 hasta Juego_10.
+        // El usuario puede crearlos. No bloqueamos.
+    });
+    
+    // Exponer función global para el onclick del botón siguiente (usado en el html)
+    window.irAlSiguienteNivel = irAlSiguienteNivel;
+</script>
+</body>
+</html>

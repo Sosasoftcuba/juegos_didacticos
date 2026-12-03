@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Ejercicio 3 · Alegorías y símiles · José Martí</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { background: #eef2f7; font-family: 'Segoe UI', Roboto, sans-serif; padding: clamp(0.75rem, 2.5vw, 1.5rem); min-height: 100vh; display: flex; justify-content: center; align-items: center; }
+        .container { max-width: 1100px; width: 100%; background: white; border-radius: 2rem; box-shadow: 0 25px 45px -12px rgba(0,0,0,0.3); overflow: hidden; border-top: 6px solid #ce1126; border-bottom: 6px solid #002a8f; }
+        .header { background: linear-gradient(135deg, #1e3a5f, #0f2c44); color: white; padding: 1.2rem clamp(1rem, 4vw, 2rem); text-align: center; position: relative; }
+        .header h1 { font-size: clamp(1.3rem, 6vw, 1.9rem); }
+        .connection-status { position: absolute; top: 12px; right: 16px; background: rgba(0,0,0,0.6); padding: 4px 10px; border-radius: 40px; font-size: 0.7rem; font-weight: bold; backdrop-filter: blur(4px); }
+        .quiz-area { padding: 1.5rem clamp(1rem, 3vw, 2rem); }
+        .question { background: #fef9ef; margin-bottom: 1.5rem; padding: 1rem; border-radius: 1.2rem; border-left: 5px solid #ce1126; }
+        .question-text { font-weight: bold; font-size: 1rem; margin-bottom: 0.8rem; }
+        .options { display: flex; flex-direction: column; gap: 0.6rem; margin-left: 0.8rem; }
+        .option { display: flex; align-items: center; gap: 0.8rem; cursor: pointer; background: white; padding: 0.4rem 0.8rem; border-radius: 2rem; border: 1px solid #ddd; }
+        .option:hover { background: #ffecb3; }
+        button { background: #002a8f; color: white; border: none; padding: 0.7rem 1.2rem; border-radius: 2rem; font-weight: bold; font-size: 1rem; cursor: pointer; width: 100%; margin-top: 1rem; }
+        .result-panel { background: #f0f4fa; border-radius: 1.2rem; padding: 1rem; margin-top: 1.2rem; }
+        .ai-message { background: #e9f0fa; border-radius: 1rem; padding: 0.8rem; margin-top: 1rem; font-size: 0.85rem; border-left: 4px solid #ce1126; }
+        footer { background: #1e2f3c; color: #cddce9; text-align: center; padding: 0.9rem; font-size: 0.75rem; }
+        .game-nav { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin: 1rem; padding-top: 0.5rem; border-top: 1px solid #ccc; }
+        .game-nav button { background: #2c5282; width: auto; margin: 0; padding: 0.4rem 1rem; font-size: 0.8rem; }
+        .next-level-btn { background: #2b6e3c; transition: 0.2s; }
+        @media (max-width:600px){ .options { margin-left: 0; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>📖 Nivel 3 · Alegorías y comparaciones en José Martí</h1>
+        <div class="connection-status" id="connStatus">🌐 Comprobando...</div>
+        <p>Explora la profundidad poética del Apóstol cubano</p>
+    </div>
+    <div class="quiz-area" id="quizArea"></div>
+    <div class="game-nav">
+        <button onclick="location.href='juego1.html'">🏠 Volver al inicio</button>
+        <button id="prevBtn" onclick="location.href='Juego_02.html'">◀ Anterior</button>
+        <button id="nextLevelBtn" disabled style="background:#6c757d;" onclick="irAlSiguienteNivel()">🚀 Siguiente nivel (completa primero)</button>
+    </div>
+    <footer>🤖 IA educativa · Inspirado en Versos Sencillos y otros textos martianos · Sin conexión disponible</footer>
+</div>
+<script>
+    // ----- PREGUNTAS NUEVAS (nivel 3, todas con al menos 7 palabras, figuras literarias) -----
+    const preguntas = [
+        { 
+            texto: "“El sol es un gran clavel encendido”. ¿Qué figura literaria predomina en esta frase?", 
+            opciones: ["Símil", "Metáfora", "Personificación", "Hipérbole"], 
+            correcta: "B", 
+            explicacion: "Metáfora: identifica directamente el sol con un clavel encendido, sin nexo comparativo." 
+        },
+        { 
+            texto: "“La patria es un árbol que da sombra a todos”. Esta es una alegoría porque:", 
+            opciones: ["Compara patria con árbol mediante 'como'", "Extiende la metáfora en un concepto de protección", "Exagera el tamaño del árbol", "Es un verso sin rima"], 
+            correcta: "B", 
+            explicacion: "Alegoría: desarrollo de la metáfora del árbol para representar a la patria como entidad protectora." 
+        },
+        { 
+            texto: "“El viento susurra secretos ancestrales al caminante”. ¿Qué recurso literario sobresale?", 
+            opciones: ["Metonimia", "Personificación", "Sinestesia", "Aliteración"], 
+            correcta: "B", 
+            explicacion: "Personificación: al viento se le atribuye la acción de susurrar, propia de los seres humanos." 
+        },
+        { 
+            texto: "“Tengo un amigo que es como un roble fuerte: firme ante las tormentas”. La palabra 'como' indica:", 
+            opciones: ["Metáfora pura", "Símil o comparación", "Hipérbole", "Epíteto"], 
+            correcta: "B", 
+            explicacion: "Símil: utiliza el nexo 'como' para establecer una comparación explícita entre el amigo y el roble." 
+        },
+        { 
+            texto: "“En mi pecho anida un colibrí de esperanza”. La unión de 'colibrí' y 'esperanza' es una:", 
+            opciones: ["Metáfora", "Personificación", "Sinécdoque", "Alegoría breve"], 
+            correcta: "A", 
+            explicacion: "Metáfora: la esperanza es representada como un colibrí que anida en el pecho." 
+        },
+        { 
+            texto: "“Los montes visten sus picos de nieve eterna”. ¿Qué figura atribuye cualidades humanas a los montes?", 
+            opciones: ["Prosopopeya (personificación)", "Metáfora", "Hipérbaton", "Paradoja"], 
+            correcta: "A", 
+            explicacion: "Personificación porque 'visten' es una acción humana, aplicada a los montes." 
+        },
+        { 
+            texto: "“Los suspiros se escapan como gaviotas del pecho”. Esta frase contiene un símil que compara:", 
+            opciones: ["Suspiros con gaviotas", "Pecho con el mar", "Escape con vuelo", "Gaviotas con libertad"], 
+            correcta: "A", 
+            explicacion: "Símil: los suspiros se comparan con gaviotas que vuelan del pecho mediante el nexo 'como'." 
+        }
+    ];
+
+    // ---------- Estado ----------
+    let respuestasUsuario = {};
+    let nivelCompletado = false;
+    let puntajeObtenido = 0;
+    
+    // ---------- Elementos ----------
+    let quizArea = document.getElementById('quizArea');
+    let nextBtn = document.getElementById('nextLevelBtn');
+    
+    // ---------- Detección de conexión ----------
+    const statusDiv = document.getElementById('connStatus');
+    function actualizarEstadoConexion() {
+        if (navigator.onLine) {
+            statusDiv.innerHTML = "✅ Trabajando con conexión";
+            statusDiv.style.background = "rgba(0,100,0,0.7)";
+        } else {
+            statusDiv.innerHTML = "📴 Trabajando sin conexión";
+            statusDiv.style.background = "rgba(0,0,0,0.7)";
+        }
+    }
+    window.addEventListener('online', actualizarEstadoConexion);
+    window.addEventListener('offline', actualizarEstadoConexion);
+    actualizarEstadoConexion();
+    
+    // ---------- Renderizar el quiz ----------
+    function renderQuiz() {
+        let html = `<form id="quizForm">`;
+        preguntas.forEach((p, idx) => {
+            const letras = ['A','B','C','D'];
+            let respuestaGuardada = respuestasUsuario[idx] || '';
+            html += `<div class="question" id="question-${idx}">
+                        <div class="question-text">${idx+1}. ${p.texto}</div>
+                        <div class="options">`;
+            p.opciones.forEach((opt, optIdx) => { 
+                const letra = letras[optIdx]; 
+                html += `<label class="option">
+                            <input type="radio" name="q${idx}" value="${letra}" ${respuestaGuardada === letra ? 'checked' : ''}>
+                            <strong>${letra}.</strong> ${opt}
+                         </label>`;
+            });
+            html += `</div><div id="expli-${idx}" style="font-size:0.85rem; margin-top:8px;"></div></div>`;
+        });
+        html += `<button type="button" id="calificarBtn">✅ Calificar respuestas</button></form>`;
+        html += `<div id="resultadoPanel" class="result-panel"></div>`;
+        html += `<div id="aiMessage" class="ai-message">💡 Responde todas y haz clic en Calificar. Requiere 7/7 para desbloquear el siguiente nivel.</div>`;
+        quizArea.innerHTML = html;
+        
+        // Eventos para los radio buttons (guardar respuestas)
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                const nameAttr = e.target.name;
+                const idx = parseInt(nameAttr.substring(1));
+                respuestasUsuario[idx] = e.target.value;
+                // Si estaba completado y se modifica, desbloquear el botón
+                if (nivelCompletado) {
+                    nivelCompletado = false;
+                    puntajeObtenido = 0;
+                    const panelRes = document.getElementById('resultadoPanel');
+                    if (panelRes) {
+                        panelRes.innerHTML += `<div style="color:#ce1126; margin-top:8px;">⚠️ Modificaste una respuesta. Vuelve a calificar.</div>`;
+                    }
+                    nextBtn.disabled = true;
+                    nextBtn.innerHTML = "🚀 Siguiente nivel (completa primero)";
+                    nextBtn.style.background = "#6c757d";
+                }
+            });
+        });
+        
+        const califBtn = document.getElementById('calificarBtn');
+        if (califBtn) califBtn.addEventListener('click', () => calificarPreguntas());
+        
+        // Refrescar estado del botón
+        if (nivelCompletado) {
+            nextBtn.disabled = false;
+            nextBtn.innerHTML = "🎉 NIVEL COMPLETADO → Siguiente";
+            nextBtn.style.background = "#2b6e3c";
+        } else {
+            nextBtn.disabled = true;
+            nextBtn.innerHTML = "🚀 Siguiente nivel (completa primero)";
+            nextBtn.style.background = "#6c757d";
+        }
+        
+        // Si ya estaba completado antes de renderizar, restaurar explicaciones
+        if (puntajeObtenido === preguntas.length && nivelCompletado === true) {
+            preguntas.forEach((p, i) => {
+                const explDiv = document.getElementById(`expli-${i}`);
+                if (explDiv && respuestasUsuario[i] === p.correcta) {
+                    explDiv.innerHTML = `✅ Correcto. ${p.explicacion}`;
+                } else if (explDiv && respuestasUsuario[i] !== p.correcta) {
+                    explDiv.innerHTML = `❌ Incorrecto. Correcta: ${p.correcta}. ${p.explicacion}`;
+                }
+            });
+            const panelRes = document.getElementById('resultadoPanel');
+            if (panelRes) panelRes.innerHTML = `<h3 style="color:#002a8f">📊 Puntuación: ${preguntas.length}/${preguntas.length} (100%)</h3><p style="color:green;">✨ ¡Nivel completado! Puedes avanzar.</p>`;
+        }
+    }
+    
+    // ----- Calificación y verificación de nivel -----
+    function calificarPreguntas() {
+        let aciertos = 0;
+        preguntas.forEach((p, idx) => {
+            const userResp = respuestasUsuario[idx];
+            const esCorrecto = (userResp === p.correcta);
+            if (esCorrecto) aciertos++;
+            const explDiv = document.getElementById(`expli-${idx}`);
+            if (explDiv) {
+                if (userResp === undefined) {
+                    explDiv.innerHTML = `⚠️ Sin respuesta. Correcta: ${p.correcta}. ${p.explicacion}`;
+                } else if (esCorrecto) {
+                    explDiv.innerHTML = `✅ Correcto. ${p.explicacion}`;
+                } else {
+                    explDiv.innerHTML = `❌ Incorrecto. Correcta: ${p.correcta}. ${p.explicacion} Tu respuesta: ${userResp}`;
+                }
+            }
+        });
+        
+        const total = preguntas.length;
+        const porcentaje = Math.round((aciertos/total)*100);
+        const panelResultado = document.getElementById('resultadoPanel');
+        const aiMsgDiv = document.getElementById('aiMessage');
+        
+        if (aciertos === total) {
+            panelResultado.innerHTML = `<h3 style="color:#002a8f">📊 Puntuación: ${aciertos}/${total} (${porcentaje}%)</h3>
+                                        <div style="background:#d4edda; padding:0.8rem; border-radius:1rem; margin-top:8px;">🏆 ¡NIVEL COMPLETADO! 🏆<br>Ya puedes avanzar al siguiente juego.</div>`;
+            aiMsgDiv.innerHTML = "🤖 ¡Perfecto! Has identificado correctamente todas las figuras literarias de este nivel. Presiona el botón verde para continuar.";
+            nextBtn.disabled = false;
+            nextBtn.innerHTML = "🎉 NIVEL COMPLETADO → Siguiente nivel";
+            nextBtn.style.background = "#2b6e3c";
+            nivelCompletado = true;
+            puntajeObtenido = aciertos;
+        } else {
+            panelResultado.innerHTML = `<h3 style="color:#002a8f">📊 Puntuación: ${aciertos}/${total} (${porcentaje}%)</h3>
+                                        <p>🔁 Necesitas ${total} aciertos para desbloquear el siguiente nivel. ¡Revisa las explicaciones y vuelve a intentarlo!</p>`;
+            aiMsgDiv.innerHTML = `🤖 Obtuviste ${aciertos}/${total}. Anímate, cada intento refuerza tu conocimiento sobre José Martí.`;
+            nextBtn.disabled = true;
+            nextBtn.innerHTML = "🚀 Siguiente nivel (completa primero)";
+            nextBtn.style.background = "#6c757d";
+            nivelCompletado = false;
+            puntajeObtenido = aciertos;
+        }
+    }
+    
+    // ----- Redirigir a Juego_04.html -----
+    function irAlSiguienteNivel() {
+        if (nivelCompletado === true && puntajeObtenido === preguntas.length) {
+            window.location.href = 'Juego_04.html';
+        } else {
+            alert("Para avanzar, debes responder correctamente todas las preguntas y hacer clic en Calificar.");
+        }
+    }
+    
+    // ----- Ajustes responsivos -----
+    function adaptativeScreen() {
+        const w = window.innerWidth;
+        document.body.style.padding = w < 480 ? '0.6rem' : (w < 768 ? '1rem' : '1.5rem');
+        const questions = document.querySelectorAll('.question');
+        if (window.innerHeight < 550 && window.innerWidth > window.innerHeight) {
+            questions.forEach(q => q.style.marginBottom = '0.8rem');
+        } else {
+            questions.forEach(q => q.style.marginBottom = '1.5rem');
+        }
+    }
+    
+    window.addEventListener('resize', adaptativeScreen);
+    window.addEventListener('orientationchange', () => setTimeout(adaptativeScreen, 30));
+    
+    // Inicializar
+    renderQuiz();
+    adaptativeScreen();
+    
+    window.irAlSiguienteNivel = irAlSiguienteNivel;
+</script>
+</body>
+</html>

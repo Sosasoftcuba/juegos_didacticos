@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Ejercicio 10 路 Repaso final 路 Jos茅 Mart铆</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        body { background: #eef2f7; font-family: 'Segoe UI', Roboto, sans-serif; padding: clamp(0.75rem, 2.5vw, 1.5rem); min-height: 100vh; display: flex; justify-content: center; align-items: center; }
+        .container { max-width: 1100px; width: 100%; background: white; border-radius: 2rem; box-shadow: 0 25px 45px -12px rgba(0,0,0,0.3); overflow: hidden; border-top: 6px solid #ce1126; border-bottom: 6px solid #002a8f; }
+        .header { background: linear-gradient(135deg, #1e3a5f, #0f2c44); color: white; padding: 1.2rem clamp(1rem, 4vw, 2rem); text-align: center; position: relative; }
+        .header h1 { font-size: clamp(1.3rem, 6vw, 1.9rem); }
+        .connection-status { position: absolute; top: 12px; right: 16px; background: rgba(0,0,0,0.6); padding: 4px 10px; border-radius: 40px; font-size: 0.7rem; font-weight: bold; backdrop-filter: blur(4px); }
+        .quiz-area { padding: 1.5rem clamp(1rem, 3vw, 2rem); }
+        .question { background: #fef9ef; margin-bottom: 1.5rem; padding: 1rem; border-radius: 1.2rem; border-left: 5px solid #ce1126; }
+        .question-text { font-weight: bold; font-size: 1rem; margin-bottom: 0.8rem; }
+        .options { display: flex; flex-direction: column; gap: 0.6rem; margin-left: 0.8rem; }
+        .option { display: flex; align-items: center; gap: 0.8rem; cursor: pointer; background: white; padding: 0.4rem 0.8rem; border-radius: 2rem; border: 1px solid #ddd; }
+        .option:hover { background: #ffecb3; }
+        .button-center { text-align: center; margin: 1.5rem 0 0.5rem; }
+        .btn-calificar { background: #002a8f; color: white; border: none; padding: 0.7rem 2rem; border-radius: 2rem; font-weight: bold; font-size: 1rem; cursor: pointer; display: inline-block; transition: 0.2s; }
+        .btn-calificar:hover { background: #0a3c6e; transform: scale(1.02); }
+        .result-panel { background: #f0f4fa; border-radius: 1.2rem; padding: 1rem; margin-top: 1.2rem; }
+        .ai-message { background: #e9f0fa; border-radius: 1rem; padding: 0.8rem; margin-top: 1rem; font-size: 0.85rem; border-left: 4px solid #ce1126; }
+        .completion-buttons { display: flex; gap: 1rem; justify-content: center; margin-top: 1rem; flex-wrap: wrap; }
+        .btn-replay { background: #2b6e3c; color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 2rem; font-weight: bold; font-size: 1rem; cursor: pointer; transition: 0.2s; text-decoration: none; display: inline-block; }
+        .btn-replay:hover { background: #1e562c; transform: scale(1.02); }
+        .btn-exit-final { background: #8b2c2c; color: white; border: none; padding: 0.8rem 1.5rem; border-radius: 2rem; font-weight: bold; font-size: 1rem; cursor: pointer; transition: 0.2s; }
+        .btn-exit-final:hover { background: #6e2020; transform: scale(1.02); }
+        footer { background: #1e2f3c; color: #cddce9; text-align: center; padding: 0.9rem; font-size: 0.75rem; }
+        .game-nav { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin: 1rem; padding-top: 0.5rem; border-top: 1px solid #ccc; }
+        .game-nav button { background: #2c5282; width: auto; margin: 0; padding: 0.4rem 1rem; font-size: 0.8rem; border: none; border-radius: 2rem; cursor: pointer; color: white; }
+        @media (max-width:600px){ .options { margin-left: 0; } }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>馃摉 Nivel 10 路 Repaso final de figuras literarias</h1>
+        <div class="connection-status" id="connStatus">馃寪 Comprobando...</div>
+        <p>Reto definitivo: identifica cada recurso en versos martianos</p>
+    </div>
+    <div class="quiz-area" id="quizArea"></div>
+    <div class="game-nav">
+        <button onclick="location.href='juego1.html'">馃彔 Volver al inicio</button>
+        <button id="prevBtn" onclick="location.href='Juego_09.html'">鈼� Anterior</button>
+        <!-- No hay bot贸n "siguiente nivel" porque es el 煤ltimo. En su lugar, aparecer谩n botones especiales al completar -->
+    </div>
+    <footer>馃 IA educativa 路 Completa el nivel para desbloquear la celebraci贸n final</footer>
+</div>
+<script>
+    // ----- 7 PREGUNTAS DE REPASO GENERAL (todas con m谩s de 7 palabras) -----
+    const preguntas = [
+        { 
+            texto: "鈥淟a tarde sonr铆e con colores de oro鈥? 驴Qu茅 figura atribuye una acci贸n humana a la tarde?", 
+            opciones: ["Personificaci贸n", "Met谩fora", "S铆mil", "Sinestesia"], 
+            correcta: "A", 
+            explicacion: "Personificaci贸n: la tarde 'sonr铆e', cualidad humana." 
+        },
+        { 
+            texto: "鈥淪us ojos son dos luceros que alumbran mi sendero鈥? La identificaci贸n de ojos con luceros es una:", 
+            opciones: ["Met谩fora", "Comparaci贸n", "Hip茅rbole", "Alegor铆a"], 
+            correcta: "A", 
+            explicacion: "Met谩fora pura: 'son' establece identificaci贸n directa." 
+        },
+        { 
+            texto: "鈥淐orri贸 tan r谩pido como el viento, m谩s veloz que un rayo鈥? Las exageraciones sobre la velocidad son:", 
+            opciones: ["Hip茅rbole", "S铆mil", "Met谩fora", "As铆ndeton"], 
+            correcta: "A", 
+            explicacion: "Hip茅rbole: exageraci贸n ('como el viento', 'm谩s veloz que un rayo')." 
+        },
+        { 
+            texto: "鈥溌h, Libertad, tus alas nos cobijan!鈥? La invocaci贸n directa a un concepto abstracto es:", 
+            opciones: ["Ap贸strofe", "Prosopopeya", "Metonimia", "An谩fora"], 
+            correcta: "A", 
+            explicacion: "Ap贸strofe: dirigirse con vehemencia a un ser inanimado o abstracto." 
+        },
+        { 
+            texto: "鈥淓l cielo llora l谩grimas de cristal鈥? Adem谩s de personificar al cielo, la palabra 'cristal' representa la lluvia. Esto 煤ltimo es:", 
+            opciones: ["Metonimia", "Sin茅cdoque", "Met谩fora", "Ep铆teto"], 
+            correcta: "A", 
+            explicacion: "Metonimia: se nombra la materia (cristal) por el objeto (gotas de lluvia)." 
+        },
+        { 
+            texto: "鈥淰erde, blanca, roja, la bandera flamea鈥? Los adjetivos antepuestos al sustantivo (aunque omitido) son:", 
+            opciones: ["Ep铆tetos", "Hip茅rbatos", "An谩foras", "Elipsis"], 
+            correcta: "A", 
+            explicacion: "Ep铆tetos: adjetivos que resaltan cualidades inherentes (colores de la bandera)." 
+        },
+        { 
+            texto: "鈥淓n el campo, la flor; en el monte, el ave; en el pecho, el amor鈥? La repetici贸n de la estructura 'en el ... , el ...' es un ejemplo de:", 
+            opciones: ["Paralelismo", "An谩fora", "As铆ndeton", "Polis铆ndeton"], 
+            correcta: "A", 
+            explicacion: "Paralelismo: repetici贸n de una misma estructura sint谩ctica." 
+        }
+    ];
+
+    let respuestasUsuario = {};
+    let nivelCompletado = false;
+    let puntajeObtenido = 0;
+    let botonesExtraMostrados = false;   // para no duplicar botones
+    
+    let quizArea = document.getElementById('quizArea');
+    
+    // Detecci贸n de conexi贸n
+    const statusDiv = document.getElementById('connStatus');
+    function actualizarEstadoConexion() {
+        if (navigator.onLine) {
+            statusDiv.innerHTML = "鉁?Trabajando con conexi贸n";
+            statusDiv.style.background = "rgba(0,100,0,0.7)";
+        } else {
+            statusDiv.innerHTML = "馃摯 Trabajando sin conexi贸n";
+            statusDiv.style.background = "rgba(0,0,0,0.7)";
+        }
+    }
+    window.addEventListener('online', actualizarEstadoConexion);
+    window.addEventListener('offline', actualizarEstadoConexion);
+    actualizarEstadoConexion();
+    
+    function renderQuiz() {
+        let html = `<form id="quizForm">`;
+        preguntas.forEach((p, idx) => {
+            const letras = ['A','B','C','D'];
+            let respuestaGuardada = respuestasUsuario[idx] || '';
+            html += `<div class="question" id="question-${idx}">
+                        <div class="question-text">${idx+1}. ${p.texto}</div>
+                        <div class="options">`;
+            p.opciones.forEach((opt, optIdx) => { 
+                const letra = letras[optIdx]; 
+                html += `<label class="option">
+                            <input type="radio" name="q${idx}" value="${letra}" ${respuestaGuardada === letra ? 'checked' : ''}>
+                            <strong>${letra}.</strong> ${opt}
+                         </label>`;
+            });
+            html += `</div><div id="expli-${idx}" style="font-size:0.85rem; margin-top:8px;"></div></div>`;
+        });
+        html += `<div class="button-center">
+                    <button type="button" id="calificarBtn" class="btn-calificar">鉁?Calificar respuestas</button>
+                 </div></form>`;
+        html += `<div id="resultadoPanel" class="result-panel"></div>`;
+        html += `<div id="aiMessage" class="ai-message">馃挕 Responde todas y presiona Calificar. 隆7/7 para completar el juego!</div>`;
+        quizArea.innerHTML = html;
+        
+        // Eventos de radio
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', (e) => {
+                const nameAttr = e.target.name;
+                const idx = parseInt(nameAttr.substring(1));
+                respuestasUsuario[idx] = e.target.value;
+                if (nivelCompletado) {
+                    nivelCompletado = false;
+                    puntajeObtenido = 0;
+                    botonesExtraMostrados = false;
+                    const panelRes = document.getElementById('resultadoPanel');
+                    if (panelRes) {
+                        panelRes.innerHTML += `<div style="color:#ce1126; margin-top:8px;">鈿狅笍 Modificaste una respuesta, el nivel ya no est谩 completo. Vuelve a calificar.</div>`;
+                    }
+                    // Eliminar botones de finalizaci贸n si existen
+                    const extraDiv = document.getElementById('completionExtra');
+                    if (extraDiv) extraDiv.remove();
+                }
+            });
+        });
+        
+        document.getElementById('calificarBtn')?.addEventListener('click', () => calificarPreguntas());
+        
+        // Si ya estaba completado antes de renderizar, restaurar explicaciones y mostrar botones
+        if (puntajeObtenido === preguntas.length && nivelCompletado === true) {
+            preguntas.forEach((p, i) => {
+                const explDiv = document.getElementById(`expli-${i}`);
+                if (explDiv && respuestasUsuario[i] === p.correcta) {
+                    explDiv.innerHTML = `鉁?Correcto. ${p.explicacion}`;
+                } else if (explDiv && respuestasUsuario[i] !== p.correcta) {
+                    explDiv.innerHTML = `鉂?Incorrecto. Correcta: ${p.correcta}. ${p.explicacion}`;
+                }
+            });
+            const panelRes = document.getElementById('resultadoPanel');
+            if (panelRes) panelRes.innerHTML = `<h3 style="color:#002a8f">馃搳 Puntuaci贸n: ${preguntas.length}/${preguntas.length} (100%)</h3><p style="color:green;">鉁?隆Juego completado! Disfruta de tus premios.</p>`;
+            mostrarBotonesCompletado();
+        }
+    }
+    
+    function mostrarBotonesCompletado() {
+        if (botonesExtraMostrados) return;
+        const panelResultado = document.getElementById('resultadoPanel');
+        if (!panelResultado) return;
+        // Evitar duplicados
+        if (document.getElementById('completionExtra')) return;
+        
+        const divExtra = document.createElement('div');
+        divExtra.id = 'completionExtra';
+        divExtra.className = 'completion-buttons';
+        divExtra.innerHTML = `
+            <button id="btnReplay" class="btn-replay">馃攧 Jugar de nuevo</button>
+            <button id="btnTerminar" class="btn-exit-final">馃弫 Terminar</button>
+        `;
+        panelResultado.appendChild(divExtra);
+        
+        document.getElementById('btnReplay')?.addEventListener('click', () => {
+            window.location.href = 'Juego_01.html';
+        });
+        document.getElementById('btnTerminar')?.addEventListener('click', () => {
+            window.location.href = 'juego1.html';
+        });
+        botonesExtraMostrados = true;
+    }
+    
+    function calificarPreguntas() {
+        let aciertos = 0;
+        preguntas.forEach((p, idx) => {
+            const userResp = respuestasUsuario[idx];
+            const esCorrecto = (userResp === p.correcta);
+            if (esCorrecto) aciertos++;
+            const explDiv = document.getElementById(`expli-${idx}`);
+            if (explDiv) {
+                if (userResp === undefined) {
+                    explDiv.innerHTML = `鈿狅笍 Sin responder. Correcta: ${p.correcta}. ${p.explicacion}`;
+                } else if (esCorrecto) {
+                    explDiv.innerHTML = `鉁?Correcto. ${p.explicacion}`;
+                } else {
+                    explDiv.innerHTML = `鉂?Incorrecto. Correcta: ${p.correcta}. ${p.explicacion} Tu respuesta: ${userResp}`;
+                }
+            }
+        });
+        
+        const total = preguntas.length;
+        const porcentaje = Math.round((aciertos/total)*100);
+        const panelResultado = document.getElementById('resultadoPanel');
+        const aiMsgDiv = document.getElementById('aiMessage');
+        
+        if (aciertos === total) {
+            panelResultado.innerHTML = `<h3 style="color:#002a8f">馃搳 Puntuaci贸n: ${aciertos}/${total} (${porcentaje}%)</h3>
+                                        <div style="background:#d4edda; padding:0.8rem; border-radius:1rem; margin-top:8px;">馃弳 隆JUEGO COMPLETADO! 馃弳<br>Has superado todos los niveles. Felicidades.</div>`;
+            aiMsgDiv.innerHTML = "馃 隆Magn铆fico! Conoces a profundidad las figuras literarias en Jos茅 Mart铆. Usa los botones especiales para jugar de nuevo o salir.";
+            nivelCompletado = true;
+            puntajeObtenido = aciertos;
+            mostrarBotonesCompletado();
+        } else {
+            panelResultado.innerHTML = `<h3 style="color:#002a8f">馃搳 Puntuaci贸n: ${aciertos}/${total} (${porcentaje}%)</h3>
+                                        <p>馃攣 Necesitas ${total} aciertos para completar el juego. Revisa las explicaciones y vuelve a intentarlo.</p>`;
+            aiMsgDiv.innerHTML = `馃 Obtuviste ${aciertos}/${total}. 隆Sigue practicando, ya casi logras el 100%!`;
+            nivelCompletado = false;
+            puntajeObtenido = aciertos;
+            // Eliminar botones extra si existen
+            const extraDiv = document.getElementById('completionExtra');
+            if (extraDiv) extraDiv.remove();
+            botonesExtraMostrados = false;
+        }
+    }
+    
+    function adaptativeScreen() {
+        const w = window.innerWidth;
+        document.body.style.padding = w < 480 ? '0.6rem' : (w < 768 ? '1rem' : '1.5rem');
+        const questions = document.querySelectorAll('.question');
+        if (window.innerHeight < 550 && window.innerWidth > window.innerHeight) {
+            questions.forEach(q => q.style.marginBottom = '0.8rem');
+        } else {
+            questions.forEach(q => q.style.marginBottom = '1.5rem');
+        }
+    }
+    
+    window.addEventListener('resize', adaptativeScreen);
+    window.addEventListener('orientationchange', () => setTimeout(adaptativeScreen, 30));
+    
+    renderQuiz();
+    adaptativeScreen();
+</script>
+</body>
+</html>

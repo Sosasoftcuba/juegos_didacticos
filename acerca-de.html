@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="theme-color" content="#08182a">
+    <meta name="description" content="Contacto · Sistema de Juegos Didácticos con IA.">
+    <title>Contacto · Sistema de Juegos Didácticos con IA</title>
+    <style>
+        /* ========== RESET Y VARIABLES ========== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --sky-50:  #f0f9ff;
+            --sky-100: #e0f2fe;
+            --sky-200: #bae6fd;
+            --sky-300: #7dd3fc;
+            --sky-400: #38bdf8;
+            --sky-500: #0ea5e9;
+            --sky-600: #0284c7;
+            --sky-700: #0369a1;
+            --ink-900: #0f172a;
+            --ink-700: #334155;
+            --ink-500: #64748b;
+            --ink-300: #cbd5e1;
+            --ink-100: #f1f5f9;
+            --white:   #ffffff;
+            --navy-900: #040d18;
+            --navy-800: #08182a;
+            --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.35);
+            --shadow-lg: 0 18px 40px -12px rgba(0, 0, 0, 0.65);
+            --radius: 1.25rem;
+        }
+
+        body {
+            background:
+                radial-gradient(circle at 15% 0%, #0e2b47 0%, transparent 45%),
+                radial-gradient(circle at 85% 100%, #082238 0%, transparent 40%),
+                linear-gradient(180deg, var(--navy-800) 0%, var(--navy-900) 100%);
+            background-attachment: fixed;
+            color: var(--ink-100);
+            font-family: 'Inter', 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            padding: clamp(0.75rem, 3vw, 1.5rem);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .master-container { max-width: 900px; margin: 0 auto; }
+
+        /* CABECERA */
+        .header {
+            position: relative;
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--sky-200);
+            margin-bottom: 1.5rem;
+        }
+        .header-head {
+            position: relative;
+            background: linear-gradient(135deg, var(--sky-100) 0%, var(--sky-50) 100%);
+            border-bottom: 1px solid var(--sky-200);
+            padding: 2rem;
+            text-align: center;
+        }
+        .header-head::before {
+            content: ''; position: absolute; top: -80px; right: -80px; width: 260px; height: 260px;
+            background: radial-gradient(circle, var(--sky-200) 0%, transparent 70%); opacity: 0.7;
+        }
+        .header-head h1 { font-size: clamp(1.6rem, 5vw, 2.4rem); font-weight: 800; color: var(--ink-900); position: relative; z-index: 1; }
+        .header-head h1 span { color: var(--sky-600); }
+
+        /* FORMULARIO */
+        .form-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 2rem;
+            box-shadow: var(--shadow-md);
+            color: var(--ink-700);
+        }
+        .form-card h2 { color: var(--ink-900); margin-bottom: 1.5rem; font-size: 1.4rem; text-align: center; }
+        
+        .form-group { margin-bottom: 1.2rem; }
+        .form-group label { display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.9rem; color: var(--ink-900); }
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1.5px solid var(--ink-300);
+            border-radius: 0.5rem;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            color: var(--ink-700);
+            background: var(--white);
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--sky-500);
+            box-shadow: 0 0 0 3px var(--sky-100);
+        }
+        .form-group textarea { resize: vertical; min-height: 120px; }
+
+        .btn-submit {
+            display: block; width: 100%;
+            background: var(--sky-500);
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 0.5rem;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.2s;
+            margin-top: 1rem;
+        }
+        .btn-submit:hover { background: var(--sky-600); transform: translateY(-2px); }
+        .btn-submit:active { transform: scale(0.98); }
+
+        .contact-info { margin-top: 2rem; padding-top: 1.5rem; border-top: 2px dashed var(--sky-200); text-align: center; font-size: 0.9rem; color: var(--ink-500); }
+        .contact-info p { margin-bottom: 0.5rem; }
+        .contact-info a { color: var(--sky-600); text-decoration: none; font-weight: 600; }
+        .contact-info a:hover { text-decoration: underline; }
+
+        /* BOTÓN VOLVER */
+        .back-button { text-align: center; margin-top: 2rem; }
+        .back-button a {
+            display: inline-block; background: rgba(255,255,255,0.1); color: var(--sky-100);
+            padding: 0.8rem 2rem; border-radius: 999px; text-decoration: none; font-weight: 600;
+            transition: background 0.2s;
+        }
+        .back-button a:hover { background: rgba(255,255,255,0.2); }
+
+        footer { text-align: center; padding: 1.5rem; color: var(--sky-200); font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 2rem; }
+    </style>
+</head>
+<body>
+<div class="master-container">
+    <header class="header">
+        <div class="header-head">
+            <h1>Contacto <span>Sistema de Juegos Didácticos</span></h1>
+        </div>
+    </header>
+
+    <div class="form-card">
+        <h2>¿Tienes alguna duda o sugerencia?</h2>
+        <p style="text-align: center; margin-bottom: 1.5rem; font-size: 0.95rem;">Escríbenos y te responderemos a la brevedad posible. Tu opinión nos ayuda a mejorar.</p>
+        
+        <form action="#" method="POST" onsubmit="event.preventDefault(); alert('✅ Mensaje enviado. Gracias por escribirnos. (Este es un formulario de demostración, aún no está conectado a un servidor).');">
+            <div class="form-group">
+                <label for="nombre">Nombre completo</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+            </div>
+            <div class="form-group">
+                <label for="email">Correo electrónico</label>
+                <input type="email" id="email" name="email" placeholder="tu@correo.com" required>
+            </div>
+            <div class="form-group">
+                <label for="asunto">Asunto</label>
+                <select id="asunto" name="asunto" required>
+                    <option value="">Selecciona un tema...</option>
+                    <option value="soporte">Soporte técnico</option>
+                    <option value="sugerencia">Sugerencia de contenido</option>
+                    <option value="colaboracion">Colaboración</option>
+                    <option value="otro">Otro</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="mensaje">Mensaje</label>
+                <textarea id="mensaje" name="mensaje" placeholder="Escribe tu mensaje aquí..." required></textarea>
+            </div>
+            <button type="submit" class="btn-submit">Enviar mensaje</button>
+        </form>
+
+        <div class="contact-info">
+            <p>📧 También puedes escribirnos a: <a href="mailto:sosasoftcuba@gmail.com">sosasoftcuba@gmail.com</a></p>
+            <p>🌐 Visita nuestros foros: <a href="https://www.facebook.com/sosasoftcuba.cu" target="_blank" rel="noopener">Foros en Línea</a></p>
+        </div>
+    </div>
+
+    <div class="back-button">
+        <a href="index.html">🏠 Volver al inicio</a>
+    </div>
+
+    <footer>
+        <p>🇨🇺 Proyecto Sectorial · Simulación de Inteligencia Artificial como apoyo al aprendizaje</p>
+    </footer>
+</div>
+</body>
+</html>
