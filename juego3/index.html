@@ -3,97 +3,505 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
-    <title>Ejercicio 3 · Flashcards de gramática · Verdadero o Falso</title>
+    <meta name="theme-color" content="#08182a">
+    <title>Juego 3 · Flashcards de Gramática</title>
+
+    <!-- FAVICON Y LOGO -->
+    <link rel="icon" type="image/png" href="../imagen/favicon.png">
+    <link rel="apple-touch-icon" href="../imagen/logo.png">
+
     <style>
-        * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-        body { background:#eef2f7; font-family:'Segoe UI',Roboto,sans-serif; padding:clamp(0.75rem,3vw,1.5rem); min-height:100vh; display:flex; justify-content:center; align-items:center; }
-        .container { max-width:1100px; width:100%; background:white; border-radius:2rem; box-shadow:0 25px 45px -12px rgba(0,0,0,0.3); overflow:hidden; border-top:6px solid #ce1126; border-bottom:6px solid #002a8f; }
-        .header { background:linear-gradient(135deg,#1e3a5f,#0f2c44); color:white; padding:1.2rem clamp(1rem,4vw,2rem); text-align:center; }
-        .header h1 { font-size:clamp(1.3rem,6vw,1.9rem); }
-        .level-bar { padding:0.8rem clamp(1rem,3vw,2rem); display:flex; gap:0.6rem; flex-wrap:wrap; justify-content:center; background:#f4f7fc; }
-        .level-btn { padding:0.4rem 1rem; font-size:clamp(0.7rem,3.5vw,0.9rem); border:none; border-radius:2rem; cursor:pointer; font-weight:bold; background:#e2e8f0; }
-        .level-btn.active { background:#ce1126; color:white; }
-        .game-area { padding:1.5rem clamp(1rem,3vw,2rem); }
-        .vf-area { display:flex; flex-direction:column; align-items:center; }
-        .card-wrapper { perspective:1200px; width:100%; max-width:700px; margin:0 auto 1.5rem; height:clamp(300px,50vh,450px); cursor:pointer; }
-        .flashcard { position:relative; width:100%; height:100%; transition:transform 0.5s; transform-style:preserve-3d; border-radius:1.5rem; }
-        .flipped { transform:rotateY(180deg); }
-        .front,.back { position:absolute; width:100%; height:100%; backface-visibility:hidden; border-radius:1.5rem; display:flex; flex-direction:column; justify-content:center; align-items:center; padding:1rem; text-align:center; box-shadow:0 8px 20px rgba(0,0,0,0.1); overflow-y:auto; }
-        .front { background:linear-gradient(135deg,#fff,#fef7e0); border:3px solid #ce1126; }
-        .back { background:linear-gradient(135deg,#f0f5ff,#fff); border:3px solid #002a8f; transform:rotateY(180deg); justify-content:space-evenly; }
-        .term { font-size:clamp(1.3rem,6vw,2rem); font-weight:bold; color:#1e3a5f; }
-        .emoji { font-size:clamp(2rem,8vw,3.5rem); }
-        .definition,.example,.statement { width:100%; margin:0.4rem 0; font-size:clamp(0.75rem,3.5vw,1rem); }
-        .statement { font-weight:bold; background:#eef2ff; padding:0.7rem; border-radius:1rem; }
-        .vf-buttons { display:flex; gap:1rem; margin-top:1rem; flex-wrap:wrap; justify-content:center; }
-        .vf-btn { background:#2c5282; padding:0.6rem 1.2rem; border-radius:2rem; font-weight:bold; cursor:pointer; border:none; color:white; }
-        .vf-btn.true { background:#2e8b57; }
-        .vf-btn.false { background:#9b2c1d; }
-        .nav-controls { display:flex; gap:1rem; justify-content:center; margin:1rem 0; flex-wrap:wrap; }
-        button { background:#2c5282; color:white; border:none; padding:0.6rem 1.2rem; border-radius:2rem; font-weight:bold; cursor:pointer; }
-        .counter { background:#1e3a5f; padding:0.4rem 1.2rem; border-radius:2rem; color:white; }
-        .feedback { background:#f0f4fa; border-radius:1.2rem; padding:1rem; margin:1rem 0; }
-        .score { background:#2c5282; color:white; padding:0.3rem 1rem; border-radius:2rem; display:inline-block; }
-        footer { background:#1e2f3c; color:#cddce9; text-align:center; padding:0.9rem; font-size:0.75rem; }
-        .game-nav { display:flex; justify-content:center; gap:1rem; flex-wrap:wrap; margin:1rem; padding-top:0.5rem; border-top:1px solid #ccc; }
-        .game-nav button { background:#2c5282; width:auto; margin:0; padding:0.4rem 1rem; font-size:0.8rem; }
-        @media (max-width:550px){ .card-wrapper { height:clamp(280px,45vh,400px); } }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        :root {
+            --sky-50: #f0f9ff; --sky-100: #e0f2fe; --sky-200: #bae6fd; --sky-300: #7dd3fc;
+            --sky-400: #38bdf8; --sky-500: #0ea5e9; --sky-600: #0284c7; --sky-700: #0369a1;
+            --ink-900: #0f172a; --ink-700: #334155; --ink-500: #64748b; --ink-300: #cbd5e1;
+            --ink-100: #f1f5f9; --white: #ffffff;
+            --navy-900: #040d18; --navy-800: #08182a;
+            --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.35);
+            --shadow-lg: 0 18px 40px -12px rgba(0, 0, 0, 0.65);
+            --shadow-sky: 0 12px 28px -8px rgba(14, 165, 233, 0.55);
+        }
+        body {
+            background: radial-gradient(circle at 15% 0%, #0e2b47 0%, transparent 45%), radial-gradient(circle at 85% 100%, #082238 0%, transparent 40%), linear-gradient(180deg, var(--navy-800) 0%, var(--navy-900) 100%);
+            background-attachment: fixed; color: var(--ink-100); font-family: 'Inter', 'Segoe UI', Roboto, sans-serif; padding: clamp(0.75rem, 3vw, 1.5rem); min-height: 100vh; display: flex; flex-direction: column;
+        }
+        .master-container { max-width: 900px; margin: 0 auto; width: 100%; flex: 1; display: flex; flex-direction: column; }
+
+        /* HEADER */
+        .header { border-radius: 2rem; overflow: hidden; box-shadow: var(--shadow-lg); border: 1px solid var(--sky-200); margin-bottom: 1.5rem; text-align: center; }
+        .header-head { background: linear-gradient(135deg, var(--sky-100) 0%, var(--sky-50) 100%); padding: clamp(1.5rem, 4vw, 2.4rem) clamp(1.25rem, 5vw, 3rem) clamp(1.1rem, 3vw, 1.6rem); position: relative; overflow: hidden; }
+        .header-head h1 { font-size: clamp(1.6rem, 5.5vw, 2.6rem); font-weight: 800; color: var(--ink-900); margin: 0; position: relative; z-index: 1; line-height: 1.15; }
+        .header-head h1 .subtitulo { display: block; font-size: 0.55em; font-weight: 700; color: var(--sky-600); margin-top: 0.25rem; }
+        .header-body { background: var(--white); padding: clamp(0.9rem, 2.5vw, 1.3rem); text-align: center; }
+        .header-body p { font-size: clamp(0.92rem, 3vw, 1.05rem); color: var(--ink-500); margin: 0; }
+
+        /* NAV BAR */
+        .nav-bar { background: var(--white); border-radius: 999px; padding: 0.4rem; box-shadow: var(--shadow-md); margin-bottom: 1.5rem; display: flex; justify-content: center; flex-wrap: wrap; gap: 0.25rem; border: 2px solid #000; }
+        .nav-link { color: var(--ink-700); text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 0.55rem 1.2rem; border-radius: 999px; transition: 0.2s; display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+        .nav-link:hover { background: var(--sky-50); color: var(--sky-700); }
+        .nav-link.active { background: var(--sky-500); color: var(--white); box-shadow: var(--shadow-sky); border: 2px solid #000; }
+
+        /* TOOLBAR */
+        .toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
+        .toolbar-left { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem 1.25rem; }
+        .toolbar-info { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--sky-200); }
+        .toolbar-info strong { color: var(--sky-300); font-weight: 700; }
+        .toolbar-time { display: flex; align-items: center; gap: 0.4rem; font-size: 0.82rem; color: var(--sky-200); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+        /* PANEL PRINCIPAL */
+        .game-panel { background: var(--white); border-radius: 2rem; padding: clamp(1.5rem, 4vw, 2.5rem); box-shadow: var(--shadow-lg); border: 2px solid #000; color: var(--ink-900); }
+        
+        /* BARRA DE NIVELES */
+        .level-bar { padding: 0 0 1.5rem 0; display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: center; }
+        .level-btn { padding: 0.5rem 0.8rem; font-size: 0.8rem; border: 2px solid #000; border-radius: 2rem; cursor: pointer; font-weight: bold; background: #f8fafc; color: var(--ink-700); transition: 0.2s; min-width: 45px; }
+        .level-btn:hover { background: var(--sky-50); }
+        .level-btn.active { background: var(--sky-500); color: white; box-shadow: var(--shadow-md); }
+        .level-btn.locked { opacity: 0.5; cursor: not-allowed; background: #e2e8f0; }
+        .level-btn.easy { border-color: #2b6e3c; }
+        .level-btn.normal { border-color: var(--sky-600); }
+        .level-btn.hard { border-color: #9b2c1d; }
+
+        /* INSTRUCCIONES */
+        .instructions-panel { background: #e9f0fa; border: 2px solid #000; border-radius: 1rem; padding: 1rem; margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--ink-700); line-height: 1.5; text-align: center; font-weight: 500; }
+        .instructions-panel strong { color: var(--sky-700); }
+
+        .vf-area { display: flex; flex-direction: column; align-items: center; }
+        
+        /* TARJETA FLASHCARD */
+        .card-wrapper { perspective: 1200px; width: 100%; max-width: 600px; margin: 0 auto 1.5rem; height: clamp(300px, 45vh, 400px); cursor: pointer; }
+        .flashcard { position: relative; width: 100%; height: 100%; transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1); transform-style: preserve-3d; border-radius: 1.5rem; }
+        .flipped { transform: rotateY(180deg); }
+        .front, .back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 1.5rem; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 1.2rem; text-align: center; box-shadow: var(--shadow-lg); overflow-y: auto; border: 3px solid #000; }
+        .front { background: linear-gradient(135deg, #fff, #f8fafc); }
+        .back { background: linear-gradient(135deg, #f0f5ff, #fff); transform: rotateY(180deg); justify-content: space-evenly; }
+
+        /* "LEE Y DECIDE" COMO H2 AZUL */
+        .instruction {
+            font-size: clamp(1.3rem, 5vw, 1.7rem);
+            font-weight: 800;
+            color: var(--sky-600);
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            font-family: inherit;
+            line-height: 1.2;
+        }
+
+        .emoji { font-size: clamp(2rem, 8vw, 3.5rem); margin-bottom: 0.5rem; }
+        .term { font-size: clamp(1.2rem, 5vw, 1.8rem); font-weight: bold; color: var(--sky-700); margin-bottom: 0.5rem; }
+        .definition, .example { width: 100%; margin: 0.4rem 0; font-size: clamp(0.85rem, 3.5vw, 1rem); text-align: justify; color: var(--ink-700); }
+
+        .statement { font-weight: bold; background: #eef2ff; padding: 1rem; border-radius: 1rem; border: 2px solid #000; font-size: clamp(0.9rem, 4vw, 1.1rem); color: var(--ink-900); text-align: justify; width: 100%; margin-bottom: 1rem; }
+
+        /* Botones Verdadero / Falso */
+        .vf-buttons { display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap; justify-content: center; width: 100%; }
+        .vf-btn { padding: 0.8rem 1.2rem; border-radius: 2rem; font-weight: bold; cursor: pointer; border: 2px solid #000; color: white; font-size: 0.9rem; flex: 1; max-width: 150px; transition: 0.2s; }
+        .vf-btn.true { background: #2e8b57; }
+        .vf-btn.true:hover { background: #1e6b3f; }
+        .vf-btn.false { background: #9b2c1d; }
+        .vf-btn.false:hover { background: #7a2216; }
+        .vf-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+        /* Feedback y Navegación */
+        .feedback { background: #e9f0fa; border: 2px solid #000; border-radius: 1rem; padding: 1rem; margin: 1rem 0; text-align: justify; font-size: 0.9rem; width: 100%; max-width: 600px; min-height: 80px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; font-weight: bold; }
+        .feedback.success { background: #dcfce7; border-color: #2b6e3c; color: #166534; }
+        .feedback.error { background: #fee2e2; border-color: #9b2c1d; color: #991b1b; }
+
+        .nav-controls { display: flex; gap: 1rem; justify-content: center; margin: 1rem 0; flex-wrap: wrap; align-items: center; }
+        .btn-nav-card { background: var(--sky-500); color: white; border: 2px solid #000; padding: 0.6rem 1.2rem; border-radius: 2rem; font-weight: bold; cursor: pointer; font-size: 0.9rem; display: none; }
+        .btn-nav-card:hover { background: var(--sky-600); }
+
+        /* BOTONES INFERIORES */
+        .btn-group { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; align-items: center; }
+        .btn { font-family: inherit; font-weight: 700; font-size: 0.9rem; border: 2px solid #000; border-radius: 60px; padding: 0.7rem 1.2rem; cursor: pointer; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.2s; box-shadow: var(--shadow-md); width: 100%; max-width: 300px; }
+        .btn-nav { background: white; color: var(--sky-700); }
+        .btn-nav:hover { background: var(--sky-50); transform: scale(1.02); }
+
+        /* FOOTER */
+        footer { margin-top: auto; padding: 1.5rem 1rem; text-align: center; color: var(--sky-200); font-size: clamp(0.75rem, 2.8vw, 0.85rem); border-top: 1px solid rgba(125, 211, 252, 0.2); line-height: 1.7; }
+        footer p + p { margin-top: 0.35rem; color: var(--sky-300); font-weight: 600; }
+
+        /* MODALES */
+        .modal-overlay { display: none; position: fixed; inset: 0; background: rgba(4, 13, 24, 0.75); backdrop-filter: blur(4px); z-index: 1000; align-items: center; justify-content: center; padding: 1rem; }
+        .modal-overlay.show { display: flex; animation: fadeIn 0.25s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .modal-box { background: white; border-radius: 1.75rem; padding: 2rem 1.75rem; max-width: 440px; width: 100%; text-align: center; box-shadow: 0 30px 60px -15px rgba(0,0,0,0.7); border: 3px solid var(--sky-500); animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); color: var(--ink-900); }
+        @keyframes popIn { from { transform: scale(0.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .modal-box h2 { font-size: 1.4rem; color: var(--sky-700); margin-bottom: 0.8rem; }
+        .modal-box p { color: var(--ink-700); font-size: 0.95rem; line-height: 1.5; margin-bottom: 1.5rem; text-align: justify; }
+        .modal-btns { display: flex; flex-direction: column; gap: 0.75rem; }
+        .modal-btn { padding: 0.85rem 1.2rem; border-radius: 60px; font-weight: bold; font-size: 0.95rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 2px solid #000; transition: 0.2s; }
+
+        .modal-btn-next { background: var(--sky-500); color: white; }
+        .modal-btn-next:hover { background: var(--sky-600); transform: scale(1.03); }
+        .modal-btn-glosario { background: var(--sky-500); color: white; }
+        .modal-btn-glosario:hover { background: var(--sky-600); transform: scale(1.03); }
+        .modal-btn-menu { background: white; color: var(--ink-700); }
+        .modal-btn-menu:hover { background: var(--ink-100); transform: scale(1.03); }
+
+        .modal-box.modal-exito { border-color: #2b6e3c; }
+        .modal-box.modal-exito h2 { color: #2b6e3c; font-size: 1.6rem; }
+        .modal-box.modal-exito .emoji-grande { font-size: 3rem; display: block; margin-bottom: 0.5rem; }
+
+        @media (max-width: 550px) {
+            .card-wrapper { height: clamp(280px, 40vh, 380px); }
+            .vf-btn { padding: 0.6rem 0.8rem; font-size: 0.8rem; }
+            .feedback { font-size: 0.85rem; }
+            .instruction { font-size: 1.2rem; }
+        }
     </style>
 </head>
 <body>
-<div class="container">
-    <div class="header"><h1>📘 Gramática: Verdadero o Falso · Flashcards</h1><p>Voltea la tarjeta y decide si la afirmación es verdadera o falsa.</p></div>
-    <div class="level-bar" id="levelBar">
-        <button class="level-btn active" data-level="0">🌟 Fácil (20)</button>
-        <button class="level-btn" data-level="1">📘 Normal (40)</button>
-        <button class="level-btn" data-level="2">🔥 Difícil (60)</button>
+<div class="master-container">
+    <header class="header">
+        <div class="header-head">
+            <h1>📘 Flashcards de Gramática
+                <span class="subtitulo">Juego 3</span>
+            </h1>
+        </div>
+        <div class="header-body"><p>🎓 Lee la afirmación, decide si es Verdadera o Falsa, y descubre la respuesta.</p></div>
+    </header>
+
+    <nav class="nav-bar">
+        <a href="../index.html" class="nav-link">🏠 Inicio Portal</a>
+        <a href="../glosario.html" class="nav-link">📚 Glosario</a>
+        <a href="../acerca-de.html" class="nav-link">ℹ️ Acerca de</a>
+        <a href="../contacto.html" class="nav-link">✉️ Contacto</a>
+    </nav>
+
+    <div class="toolbar">
+        <div class="toolbar-left">
+            <div class="toolbar-info">🎮 <strong>Juego 3</strong> · Flashcards</div>
+            <div class="toolbar-time" id="toolbarTime"><span class="time-icon">🕐</span><span id="timeText">Cargando hora...</span></div>
+        </div>
     </div>
-    <div class="game-area"><div class="vf-area"><div class="card-wrapper" id="cardWrapper"><div class="flashcard" id="flashcard"><div class="front"><div class="emoji" id="frontEmoji">📖</div><div class="term" id="frontTerm">Cargando...</div><div class="definition" id="frontDef"></div><div class="example" id="frontEx"></div><div style="font-size:0.75rem;">💡 Haz clic para voltear</div></div><div class="back"><div class="statement" id="statementText"></div><div class="vf-buttons"><button class="vf-btn true" id="trueBtn">✅ Verdadero</button><button class="vf-btn false" id="falseBtn">❌ Falso</button></div></div></div></div><div class="nav-controls"><button id="prevCard">◀ Anterior</button><span class="counter" id="cardCounter">1 / 20</span><button id="nextCard">Siguiente ▶</button></div><div class="feedback" id="vfFeedback">🤖 IA: El anverso contiene la información verdadera. Voltea y juzga.</div><div class="score" id="vfScore">Aciertos: 0 / 0</div></div></div>
-    <div class="game-nav">
-        <button onclick="location.href='index.html'">🏠 Volver al inicio</button>
-        <button onclick="location.href='Juego_02.html'">◀ Anterior</button>
-        <button onclick="location.href='Juego_04.html'">Siguiente ▶</button>
+
+    <div class="game-panel">
+        <div class="level-bar" id="levelBar"></div>
+
+        <div class="instructions-panel">
+            📖 <strong>¿Cómo jugar?</strong> Lee la afirmación de la tarjeta y selecciona si es <strong>Verdadera</strong> o <strong>Falsa</strong>. Al responder, la tarjeta girará para mostrarte la explicación y el concepto gramatical.
+        </div>
+
+        <div class="vf-area">
+            <!-- TARJETA -->
+            <div class="card-wrapper" id="cardWrapper">
+                <div class="flashcard" id="flashcard">
+                    <!-- Anverso (Pregunta) -->
+                    <div class="front">
+                        <h2 class="instruction">Lee y decide</h2>
+                        <div class="statement" id="statementText">Cargando pregunta...</div>
+                        <div class="vf-buttons">
+                            <button class="vf-btn true" id="trueBtn">✅ Verdadero</button>
+                            <button class="vf-btn false" id="falseBtn">❌ Falso</button>
+                        </div>
+                    </div>
+                    <!-- Reverso (Respuesta) -->
+                    <div class="back">
+                        <div class="emoji" id="frontEmoji">📖</div>
+                        <div class="term" id="frontTerm">Término</div>
+                        <div class="definition" id="frontDef">Definición</div>
+                        <div class="example" id="frontEx">Ejemplo</div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CONTROLES -->
+            <div class="nav-controls">
+                <button class="btn-nav-card" id="nextBtn">Siguiente Tarjeta ▶</button>
+            </div>
+            
+            <div class="feedback" id="vfFeedback">
+                🤖 IA: Selecciona Verdadero o Falso para empezar.
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <a href="../index.html" class="btn btn-nav">🏠 Volver al portal</a>
+        </div>
     </div>
-    <footer>🤖 IA educativa · Reglas gramaticales: sustantivos, adjetivos, verbos, etc.</footer>
+
+    <footer>
+        <p>Juegos Didácticos :: Simulación de Inteligencia Artificial como apoyo al aprendizaje</p>
+        <p>MSc. Claudia María de los Santos · Foros en Línea</p>
+    </footer>
 </div>
+
+<!-- MODAL PARA SIGUIENTE NIVEL -->
+<div class="modal-overlay" id="modalNextLevel">
+    <div class="modal-box">
+        <span class="emoji-grande" style="font-size:3rem; display:block; margin-bottom:0.5rem;">✨🎉</span>
+        <h2>¡Nivel Completado!</h2>
+        <p>¡Excelente trabajo! Has dominado estas tarjetas. Prepárate para el siguiente nivel.</p>
+        <div class="modal-btns">
+            <button class="modal-btn modal-btn-next" id="btnNextLevel">➡️ Ir al Siguiente Nivel</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL DE FELICITACIONES FINAL (Nivel 10) -->
+<div class="modal-overlay" id="modalExito">
+    <div class="modal-box modal-exito">
+        <span class="emoji-grande">🏆🎉</span>
+        <h2>¡Felicidades!</h2>
+        <p>¡Has vencido los <strong>10 niveles</strong> de las Flashcards de Gramática! Has demostrado un gran dominio de la lengua. Te invitamos a explorar los demás juegos interactivos.</p>
+        <div class="modal-btns">
+            <a href="../index.html" class="modal-btn modal-btn-exito">🚀 Ir al menú principal</a>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL DE 3 FALLOS -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+        <h2>📚 ¡Necesitas repasar!</h2>
+        <p>Has fallado <strong>3 veces</strong>. Te recomendamos estudiar más el contenido y consultar el <strong>Glosario de términos y conceptos</strong> antes de continuar. Deberás comenzar de nuevo desde el menú inicial.</p>
+        <div class="modal-btns">
+            <a href="../glosario.html" class="modal-btn modal-btn-glosario">📚 Ir al Glosario</a>
+            <a href="../index.html" class="modal-btn modal-btn-menu">🏠 Volver al menú inicial</a>
+        </div>
+    </div>
+</div>
+
 <script>
-    const todasLasTarjetas = [
-        { emoji:"📚", term:"Sustantivo común", definition:"Nombra personas, animales u objetos de forma general.", example:"libro, ciudad", statement:"Los sustantivos comunes siempre se escriben con mayúscula inicial.", isStatementTrue:false },
-        { emoji:"⭐", term:"Sustantivo propio", definition:"Identifica a un ser o lugar específico.", example:"José, La Habana", statement:"Los sustantivos propios se escriben con mayúscula inicial.", isStatementTrue:true },
-        { emoji:"✋", term:"Sustantivo concreto", definition:"Designa elementos que se pueden percibir con los sentidos.", example:"mesa, perfume", statement:"Los sustantivos concretos no se pueden tocar ni ver.", isStatementTrue:false },
-        { emoji:"💭", term:"Sustantivo abstracto", definition:"Nombra ideas, sentimientos o conceptos.", example:"libertad, esperanza", statement:"El amor es un sustantivo abstracto.", isStatementTrue:true },
-        { emoji:"🌳", term:"Sustantivo individual", definition:"Designa un solo ser en singular.", example:"árbol, oveja", statement:"El sustantivo 'bosque' es individual.", isStatementTrue:false },
-        { emoji:"🌲🌲", term:"Sustantivo colectivo", definition:"En singular designa un conjunto.", example:"bosque, rebaño", statement:"'Rebaño' es un sustantivo colectivo.", isStatementTrue:true },
-        { emoji:"🎨", term:"Adjetivo calificativo", definition:"Expresa cualidad del sustantivo.", example:"alto, rojo", statement:"Los adjetivos calificativos pueden ir antes o después del sustantivo.", isStatementTrue:true },
-        { emoji:"🏛️", term:"Adjetivo relacional", definition:"Indica relación o pertenencia.", example:"social, político", statement:"El adjetivo relacional admite grados de comparación.", isStatementTrue:false },
-        { emoji:"👤", term:"Adjetivo posesivo", definition:"Indica posesión.", example:"mi, tu, su", statement:"'Mi', 'tu' y 'su' son adjetivos posesivos.", isStatementTrue:true },
-        { emoji:"👉", term:"Adjetivo demostrativo", definition:"Señala distancia.", example:"este, ese, aquel", statement:"'Este' indica lejanía respecto al hablante.", isStatementTrue:false },
-        { emoji:"❓", term:"Adjetivo indefinido", definition:"Expresa cantidad imprecisa.", example:"algún, varios", statement:"Los indefinidos siempre se colocan después del sustantivo.", isStatementTrue:false },
-        { emoji:"📏", term:"Grado positivo", definition:"Cualidad sin intensidad.", example:"Juan es alto.", statement:"El grado positivo expresa la cualidad en su máximo nivel.", isStatementTrue:false },
-        { emoji:"⚖️", term:"Grado comparativo", definition:"Compara cualidades entre dos elementos.", example:"más alto que", statement:"El comparativo puede ser de superioridad, inferioridad o igualdad.", isStatementTrue:true },
-        { emoji:"🔝", term:"Grado superlativo", definition:"Cualidad en máximo grado.", example:"altísimo", statement:"El superlativo solo se forma con el sufijo '-ísimo'.", isStatementTrue:false },
-        { emoji:"🏃", term:"Verbo", definition:"Expresa acción o estado.", example:"correr, ser", statement:"El verbo es el núcleo del predicado.", isStatementTrue:true },
-        { emoji:"📏", term:"Verbo regular", definition:"Mantiene la raíz invariable.", example:"amar", statement:"El verbo 'tener' es regular.", isStatementTrue:false },
-        { emoji:"🔄", term:"Verbo irregular", definition:"Cambia la raíz o desinencias.", example:"ser", statement:"El verbo 'ir' es irregular.", isStatementTrue:true },
-        { emoji:"✅", term:"Modo indicativo", definition:"Expresa hechos reales.", example:"Yo estudio.", statement:"El modo indicativo expresa deseos o dudas.", isStatementTrue:false },
-        { emoji:"❓", term:"Modo subjuntivo", definition:"Expresa duda o posibilidad.", example:"Espero que estudies.", statement:"El subjuntivo se usa para hechos objetivos.", isStatementTrue:false },
-        { emoji:"📢", term:"Modo imperativo", definition:"Expresa mandato o ruego.", example:"¡Estudia!", statement:"El imperativo tiene formas para todas las personas gramaticales.", isStatementTrue:false }
+    // ==========================================
+    // CONFIGURACIÓN DE LAS TARJETAS (10 NIVELES, 5 TARJETAS POR NIVEL)
+    // ==========================================
+    const nivelesData = [
+        // --- FÁCILES (1 al 5) ---
+        [
+            { emoji:"📚", term:"Sustantivo común", definition:"Nombra personas, animales u objetos de forma general.", example:"libro, ciudad", statement:"Los sustantivos comunes siempre se escriben con mayúscula inicial.", isStatementTrue:false },
+            { emoji:"⭐", term:"Sustantivo propio", definition:"Identifica a un ser o lugar específico.", example:"José, La Habana", statement:"Los sustantivos propios se escriben con mayúscula inicial.", isStatementTrue:true },
+            { emoji:"✋", term:"Sustantivo concreto", definition:"Designa elementos que se pueden percibir con los sentidos.", example:"mesa, perfume", statement:"Los sustantivos concretos no se pueden tocar ni ver.", isStatementTrue:false },
+            { emoji:"💭", term:"Sustantivo abstracto", definition:"Nombra ideas, sentimientos o conceptos.", example:"libertad, esperanza", statement:"El amor es un sustantivo abstracto.", isStatementTrue:true },
+            { emoji:"🌳", term:"Sustantivo individual", definition:"Designa un solo ser en singular.", example:"árbol, oveja", statement:"El sustantivo 'bosque' es individual.", isStatementTrue:false }
+        ],
+        [
+            { emoji:"🌲🌲", term:"Sustantivo colectivo", definition:"En singular designa un conjunto.", example:"bosque, rebaño", statement:"'Rebaño' es un sustantivo colectivo.", isStatementTrue:true },
+            { emoji:"🎨", term:"Adjetivo calificativo", definition:"Expresa cualidad del sustantivo.", example:"alto, rojo", statement:"Los adjetivos calificativos pueden ir antes o después del sustantivo.", isStatementTrue:true },
+            { emoji:"🏛️", term:"Adjetivo relacional", definition:"Indica relación o pertenencia.", example:"social, político", statement:"El adjetivo relacional admite grados de comparación.", isStatementTrue:false },
+            { emoji:"👤", term:"Adjetivo posesivo", definition:"Indica posesión.", example:"mi, tu, su", statement:"'Mi', 'tu' y 'su' son adjetivos posesivos.", isStatementTrue:true },
+            { emoji:"👉", term:"Adjetivo demostrativo", definition:"Señala distancia.", example:"este, ese, aquel", statement:"'Este' indica lejanía respecto al hablante.", isStatementTrue:false }
+        ],
+        [
+            { emoji:"❓", term:"Adjetivo indefinido", definition:"Expresa cantidad imprecisa.", example:"algún, varios", statement:"Los indefinidos siempre se colocan después del sustantivo.", isStatementTrue:false },
+            { emoji:"📏", term:"Grado positivo", definition:"Cualidad sin intensidad.", example:"Juan es alto.", statement:"El grado positivo expresa la cualidad en su máximo nivel.", isStatementTrue:false },
+            { emoji:"⚖️", term:"Grado comparativo", definition:"Compara cualidades entre dos elementos.", example:"más alto que", statement:"El comparativo puede ser de superioridad, inferioridad o igualdad.", isStatementTrue:true },
+            { emoji:"🔝", term:"Grado superlativo", definition:"Cualidad en máximo grado.", example:"altísimo", statement:"El superlativo solo se forma con el sufijo '-ísimo'.", isStatementTrue:false },
+            { emoji:"🏃", term:"Verbo", definition:"Expresa acción o estado.", example:"correr, ser", statement:"El verbo es el núcleo del predicado.", isStatementTrue:true }
+        ],
+        [
+            { emoji:"📏", term:"Verbo regular", definition:"Mantiene la raíz invariable.", example:"amar", statement:"El verbo 'tener' es regular.", isStatementTrue:false },
+            { emoji:"🔄", term:"Verbo irregular", definition:"Cambia la raíz o desinencias.", example:"ser", statement:"El verbo 'ir' es irregular.", isStatementTrue:true },
+            { emoji:"✅", term:"Modo indicativo", definition:"Expresa hechos reales.", example:"Yo estudio.", statement:"El modo indicativo expresa deseos o dudas.", isStatementTrue:false },
+            { emoji:"❓", term:"Modo subjuntivo", definition:"Expresa duda o posibilidad.", example:"Espero que estudies.", statement:"El subjuntivo se usa para hechos objetivos.", isStatementTrue:false },
+            { emoji:"📢", term:"Modo imperativo", definition:"Expresa mandato o ruego.", example:"¡Estudia!", statement:"El imperativo tiene formas para todas las personas gramaticales.", isStatementTrue:false }
+        ],
+        [
+            { emoji:"⏳", term:"Pretérito perfecto", definition:"Acción terminada.", example:"He comido.", statement:"El pretérito perfecto indica una acción ya terminada.", isStatementTrue:true },
+            { emoji:"⏱️", term:"Pretérito imperfecto", definition:"Acción habitual o inacabada.", example:"Jugaba.", statement:"El imperfecto indica acciones terminadas.", isStatementTrue:false },
+            { emoji:"📅", term:"Futuro simple", definition:"Acción venidera.", example:"Cantaré.", statement:"El futuro simple expresa acciones pasadas.", isStatementTrue:false },
+            { emoji:"🔙", term:"Condicional simple", definition:"Acción hipotética.", example:"Iría.", statement:"El condicional simple expresa acción condicionada.", isStatementTrue:true },
+            { emoji:"🔤", term:"Preposición", definition:"Une palabras.", example:"a, de, con", statement:"Las preposiciones son palabras invariables.", isStatementTrue:true }
+        ],
+        // --- NORMALES (6 al 9) ---
+        [
+            { emoji:"🔗", term:"Conjunción", definition:"Une oraciones o palabras.", example:"y, pero", statement:"Las conjunciones no tienen significado propio.", isStatementTrue:true },
+            { emoji:"🤝", term:"Adverbio", definition:"Modifica verbo, adjetivo u otro adverbio.", example:"rápidamente", statement:"Los adverbios pueden modificar sustantivos.", isStatementTrue:false },
+            { emoji:"👤", term:"Pronombre", definition:"Sustituye al sustantivo.", example:"él, ella", statement:"El pronombre puede funcionar como núcleo del sujeto.", isStatementTrue:true },
+            { emoji:"👥", term:"Pronombre personal", definition:"Designa personas o cosas.", example:"yo, tú", statement:"'Yo' es un pronombre personal.", isStatementTrue:true },
+            { emoji:"🙋", term:"Pronombre demostrativo", definition:"Señala distancia.", example:"este, ese", statement:"El pronombre demostrativo puede funcionar como sujeto.", isStatementTrue:true }
+        ],
+        [
+            { emoji:"📖", term:"Oración simple", definition:"Un solo verbo conjugado.", example:"Juan corre.", statement:"La oración simple tiene dos o más verbos.", isStatementTrue:false },
+            { emoji:"🔗", term:"Oración compuesta", definition:"Dos o más verbos conjugados.", example:"Juan corre y Pedro salta.", statement:"La oración compuesta tiene un solo verbo.", isStatementTrue:false },
+            { emoji:"📝", term:"Sujeto", definition:"Quien realiza la acción.", example:"El niño (sujeto).", statement:"El sujeto siempre aparece al inicio de la oración.", isStatementTrue:false },
+            { emoji:"🎯", term:"Predicado", definition:"Lo que se dice del sujeto.", example:"corre rápido.", statement:"El predicado siempre tiene un verbo conjugado.", isStatementTrue:true },
+            { emoji:"📚", term:"Sujeto tácito", definition:"No aparece escrito pero se sobreentiende.", example:"(Nosotros) comemos.", statement:"El sujeto tácito no puede identificarse.", isStatementTrue:false }
+        ],
+        [
+            { emoji:"⚡", term:"Verbo transitivo", definition:"Necesita complemento directo.", example:"Compré un libro.", statement:"El verbo transitivo no necesita complemento.", isStatementTrue:false },
+            { emoji:"🚫", term:"Verbo intransitivo", definition:"No necesita complemento directo.", example:"Él duerme.", statement:"El verbo intransitivo no requiere complemento directo.", isStatementTrue:true },
+            { emoji:"🔄", term:"Voz activa", definition:"El sujeto realiza la acción.", example:"El niño come.", statement:"En la voz activa, el sujeto recibe la acción.", isStatementTrue:false },
+            { emoji:"🔙", term:"Voz pasiva", definition:"El sujeto recibe la acción.", example:"El libro fue leído.", statement:"En la voz pasiva, el sujeto es quien realiza la acción.", isStatementTrue:false },
+            { emoji:"📝", term:"Complemento directo", definition:"Recibe la acción del verbo.", example:"Compré una casa.", statement:"El complemento directo responde a la pregunta '¿qué?'.", isStatementTrue:true }
+        ],
+        [
+            { emoji:"🎯", term:"Complemento indirecto", definition:"Recibe el beneficio o daño.", example:"Di el libro a Juan.", statement:"El complemento indirecto responde a la pregunta '¿para quién?'.", isStatementTrue:true },
+            { emoji:"📍", term:"Complemento circunstancial", definition:"Indica lugar, tiempo, modo, etc.", example:"Corrí en el parque.", statement:"El complemento circunstancial es siempre un sustantivo.", isStatementTrue:false },
+            { emoji:"🗣️", term:"Acento prosódico", definition:"Mayor intensidad de voz.", example:"canción", statement:"El acento prosódico siempre lleva tilde.", isStatementTrue:false },
+            { emoji:"✍️", term:"Acento ortográfico", definition:"Tilde escrita.", example:"árbol", statement:"El acento ortográfico es la tilde que se escribe.", isStatementTrue:true },
+            { emoji:"📖", term:"Palabra aguda", definition:"Acento en la última sílaba.", example:"camión", statement:"Las palabras agudas llevan tilde si terminan en vocal, n o s.", isStatementTrue:true }
+        ],
+        // --- DIFÍCIL (10) ---
+        [
+            { emoji:"📖", term:"Palabra llana", definition:"Acento en la penúltima sílaba.", example:"mesa", statement:"Las palabras llanas siempre llevan tilde.", isStatementTrue:false },
+            { emoji:"🔍", term:"Palabra esdrújula", definition:"Acento en la antepenúltima sílaba.", example:"pájaro", statement:"Las palabras esdrújulas siempre llevan tilde.", isStatementTrue:true },
+            { emoji:"🔤", term:"Diptongo", definition:"Unión de dos vocales en una sílaba.", example:"aire", statement:"El diptongo siempre lleva tilde.", isStatementTrue:false },
+            { emoji:"🔠", term:"Hiato", definition:"Separación de dos vocales en sílabas distintas.", example:"poeta", statement:"El hiato separa las vocales en sílabas distintas.", isStatementTrue:true },
+            { emoji:"🔄", term:"Tilde diacrítica", definition:"Distingue funciones gramaticales.", example:"él / el", statement:"La tilde diacrítica se usa para diferenciar significados.", isStatementTrue:true }
+        ]
     ];
-    const nivelesData = { 0:{ cards:todasLasTarjetas.slice(0,20) }, 1:{ cards:todasLasTarjetas.slice(0,40) }, 2:{ cards:todasLasTarjetas.slice(0,60) } };
-    let currentLevel=0, currentSet=[], currentIndex=0, isFlipped=false, score=0, answered=false, totalCards=0;
-    const cardWrapper=document.getElementById('cardWrapper'), flashcard=document.getElementById('flashcard'), frontEmoji=document.getElementById('frontEmoji'), frontTerm=document.getElementById('frontTerm'), frontDef=document.getElementById('frontDef'), frontEx=document.getElementById('frontEx'), statementText=document.getElementById('statementText'), trueBtn=document.getElementById('trueBtn'), falseBtn=document.getElementById('falseBtn'), vfFeedback=document.getElementById('vfFeedback'), vfScoreSpan=document.getElementById('vfScore'), cardCounterSpan=document.getElementById('cardCounter'), prevBtn=document.getElementById('prevCard'), nextBtn=document.getElementById('nextCard');
-    function updateCardUI(){ const card=currentSet[currentIndex]; frontEmoji.textContent=card.emoji; frontTerm.textContent=card.term; frontDef.innerHTML=`<strong>📖 Definición:</strong> ${card.definition}`; frontEx.innerHTML=`<strong>✍️ Ejemplo:</strong> ${card.example}`; statementText.innerHTML=`🔍 "${card.statement}"`; cardCounterSpan.innerText=`${currentIndex+1} / ${totalCards}`; if(isFlipped){ flashcard.classList.remove('flipped'); isFlipped=false; } answered=false; vfFeedback.innerHTML="Voltea la tarjeta y decide."; trueBtn.disabled=false; falseBtn.disabled=false; }
-    function flipCard(){ if(!isFlipped && !answered){ flashcard.classList.add('flipped'); isFlipped=true; } else if(isFlipped && !answered){ vfFeedback.innerHTML="Responde primero."; } }
-    function checkAnswer(selectedBool){ if(!isFlipped){ vfFeedback.innerHTML="Primero voltea la tarjeta."; return; } if(answered){ vfFeedback.innerHTML="Ya respondiste."; return; } const correct=currentSet[currentIndex].isStatementTrue; const isCorrect=(selectedBool===correct); if(isCorrect){ score++; vfFeedback.innerHTML=`✅ Correcto. La afirmación era ${correct?"VERDADERA":"FALSA"}.`; } else { vfFeedback.innerHTML=`❌ Incorrecto. La afirmación es ${correct?"VERDADERA":"FALSA"}.`; } answered=true; updateScore(); trueBtn.disabled=true; falseBtn.disabled=true; }
-    function updateScore(){ vfScoreSpan.innerText=`Aciertos: ${score} / ${totalCards}`; }
-    function nextCard(){ if(!answered && currentIndex<totalCards-1){ vfFeedback.innerHTML="Responde la actual primero."; return; } if(currentIndex<totalCards-1){ currentIndex++; updateCardUI(); } else { if(!answered && currentIndex===totalCards-1) vfFeedback.innerHTML="Responde la última."; else vfFeedback.innerHTML=`🎉 Completaste el nivel.`; } }
-    function prevCard(){ if(currentIndex>0){ currentIndex--; updateCardUI(); } else vfFeedback.innerHTML="Primera tarjeta."; }
-    function resetLevel(level){ currentLevel=level; currentSet=nivelesData[level].cards; totalCards=currentSet.length; currentIndex=0; score=0; answered=false; isFlipped=false; if(flashcard.classList.contains('flipped')) flashcard.classList.remove('flipped'); updateCardUI(); updateScore(); vfFeedback.innerHTML=`🤖 Nivel cargado.`; trueBtn.disabled=false; falseBtn.disabled=false; }
-    function setLevel(level){ resetLevel(level); document.querySelectorAll('.level-btn').forEach(btn=>{ if(parseInt(btn.dataset.level)===level) btn.classList.add('active'); else btn.classList.remove('active'); }); adaptativeScreen(); }
-    trueBtn.addEventListener('click',()=>checkAnswer(true)); falseBtn.addEventListener('click',()=>checkAnswer(false)); cardWrapper.addEventListener('click',flipCard); prevBtn.addEventListener('click',prevCard); nextBtn.addEventListener('click',nextCard); document.querySelectorAll('.level-btn').forEach(btn=>btn.addEventListener('click',()=>setLevel(parseInt(btn.dataset.level))));
-    function adaptativeScreen(){ const w=window.innerWidth, h=window.innerHeight; document.body.style.padding = w<480?'0.6rem':(w<768?'1rem':'1.5rem'); const cw=document.querySelector('.card-wrapper'); if(cw) cw.style.height = (h<550 && w>h)?'min(250px,42vh)':(w<400?'clamp(240px,50vh,380px)':''); }
-    window.addEventListener('resize',adaptativeScreen); window.addEventListener('orientationchange',()=>setTimeout(adaptativeScreen,30));
-    setLevel(0); adaptativeScreen();
+
+    let currentLevel = 0;
+    let currentCards = [];
+    let currentIndex = 0;
+    let intentosFallidos = 0;
+    let aciertosNivel = 0;
+    const totalTarjetasPorNivel = 5;
+
+    const levelBar = document.getElementById('levelBar');
+    const flashcard = document.getElementById('flashcard');
+    const statementText = document.getElementById('statementText');
+    const trueBtn = document.getElementById('trueBtn');
+    const falseBtn = document.getElementById('falseBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const vfFeedback = document.getElementById('vfFeedback');
+    const frontEmoji = document.getElementById('frontEmoji');
+    const frontTerm = document.getElementById('frontTerm');
+    const frontDef = document.getElementById('frontDef');
+    const frontEx = document.getElementById('frontEx');
+
+    const modalNextLevel = document.getElementById('modalNextLevel');
+    const btnNextLevel = document.getElementById('btnNextLevel');
+    const modalExito = document.getElementById('modalExito');
+    const modalOverlay = document.getElementById('modalOverlay');
+
+    // Generar botones de niveles dinámicamente
+    nivelesData.forEach((nivel, index) => {
+        const btn = document.createElement('button');
+        btn.className = `level-btn ${index === 0 ? 'easy active' : (index < 5 ? 'easy locked' : (index < 9 ? 'normal locked' : 'hard locked'))}`;
+        btn.dataset.level = index;
+        btn.innerText = index + 1;
+        if(index !== 0) btn.disabled = true;
+        btn.addEventListener('click', () => {
+            if(!btn.classList.contains('locked')) setLevel(index);
+        });
+        levelBar.appendChild(btn);
+    });
+    const levelBtns = document.querySelectorAll('.level-btn');
+
+    function initLevel(level) {
+        currentLevel = level;
+        currentCards = [...nivelesData[level]];
+        currentIndex = 0;
+        intentosFallidos = 0;
+        aciertosNivel = 0;
+        nextBtn.style.display = 'none';
+        loadCard();
+    }
+
+    function loadCard() {
+        if (aciertosNivel >= totalTarjetasPorNivel) {
+            showWinModal();
+            return;
+        }
+
+        const card = currentCards[currentIndex];
+        statementText.innerText = `"${card.statement}"`;
+        frontEmoji.innerText = card.emoji;
+        frontTerm.innerText = card.term;
+        frontDef.innerHTML = `<strong>📖 Definición:</strong> ${card.definition}`;
+        frontEx.innerHTML = `<strong>✍️ Ejemplo:</strong> ${card.example}`;
+
+        if(flashcard.classList.contains('flipped')) flashcard.classList.remove('flipped');
+        trueBtn.disabled = false;
+        falseBtn.disabled = false;
+        nextBtn.style.display = 'none';
+        vfFeedback.className = 'feedback';
+        vfFeedback.innerHTML = "🤖 IA: Selecciona Verdadero o Falso.";
+    }
+
+    function checkAnswer(isTrueSelected) {
+        const card = currentCards[currentIndex];
+        const isCorrect = (isTrueSelected === card.isStatementTrue);
+
+        flashcard.classList.add('flipped');
+        trueBtn.disabled = true;
+        falseBtn.disabled = true;
+
+        if (isCorrect) {
+            aciertosNivel++;
+            vfFeedback.className = 'feedback success';
+            vfFeedback.innerHTML = `✅ ¡Felicidades! Has acertado. La afirmación era ${card.isStatementTrue ? 'VERDADERA' : 'FALSA'}.`;
+            nextBtn.style.display = 'block';
+            currentIndex++;
+            if (currentIndex >= totalTarjetasPorNivel) {
+                nextBtn.innerText = 'Finalizar Nivel 🎉';
+            } else {
+                nextBtn.innerText = 'Siguiente Tarjeta ▶';
+            }
+        } else {
+            intentosFallidos++;
+            vfFeedback.className = 'feedback error';
+            vfFeedback.innerHTML = `❌ Error. La afirmación era ${card.isStatementTrue ? 'VERDADERA' : 'FALSA'}. Cambiando pregunta...`;
+            
+            if (intentosFallidos >= 3) {
+                setTimeout(() => modalOverlay.classList.add('show'), 1500);
+                return;
+            }
+
+            setTimeout(() => {
+                const mazoOriginal = nivelesData[currentLevel];
+                let nuevaTarjeta;
+                do {
+                    nuevaTarjeta = mazoOriginal[Math.floor(Math.random() * mazoOriginal.length)];
+                } while (nuevaTarjeta.statement === card.statement);
+                
+                currentCards[currentIndex] = nuevaTarjeta;
+                loadCard();
+            }, 2000);
+        }
+    }
+
+    nextBtn.addEventListener('click', () => {
+        if (currentIndex >= totalTarjetasPorNivel) {
+            if (currentLevel < nivelesData.length - 1) {
+                modalNextLevel.classList.add('show');
+                levelBtns[currentLevel + 1].classList.remove('locked');
+                levelBtns[currentLevel + 1].disabled = false;
+            } else {
+                modalExito.classList.add('show');
+            }
+        } else {
+            loadCard();
+        }
+    });
+
+    btnNextLevel.addEventListener('click', () => {
+        modalNextLevel.classList.remove('show');
+        setLevel(currentLevel + 1);
+    });
+
+    trueBtn.addEventListener('click', () => checkAnswer(true));
+    falseBtn.addEventListener('click', () => checkAnswer(false));
+
+    function setLevel(level) {
+        initLevel(level);
+        levelBtns.forEach(btn => {
+            if (parseInt(btn.dataset.level) === level) btn.classList.add('active');
+            else btn.classList.remove('active');
+        });
+    }
+
+    // Reloj
+    (function initClock() {
+        const timeTextEl = document.getElementById('timeText');
+        if (!timeTextEl) return;
+        setInterval(() => {
+            const now = new Date();
+            const f = new Intl.DateTimeFormat('es-VE', {
+                timeZone: 'America/Caracas', weekday: 'long', day: '2-digit', month: 'long', year: 'numeric',
+                hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
+            });
+            const formatted = f.format(now);
+            timeTextEl.innerHTML = 'Hoy es: ' + formatted.charAt(0).toUpperCase() + formatted.slice(1);
+        }, 1000);
+    })();
+
+    // Iniciar
+    setLevel(0);
 </script>
 </body>
 </html>
