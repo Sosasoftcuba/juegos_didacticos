@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="theme-color" content="#08182a">
+    <meta name="description" content="Glosario de términos y conceptos literarios para Escuelas Pedagógicas.">
+    <title>Glosario de Términos · Juegos Didácticos</title>
+
+    <!-- FAVICON Y LOGO -->
+    <link rel="icon" type="image/png" href="imagen/favicon.png">
+    <link rel="apple-touch-icon" href="imagen/logo.png">
+
+    <style>
+        /* ========== RESET Y VARIABLES ========== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            --sky-50:  #f0f9ff;
+            --sky-100: #e0f2fe;
+            --sky-200: #bae6fd;
+            --sky-300: #7dd3fc;
+            --sky-400: #38bdf8;
+            --sky-500: #0ea5e9;
+            --sky-600: #0284c7;
+            --sky-700: #0369a1;
+            --ink-900: #0f172a;
+            --ink-700: #334155;
+            --ink-500: #64748b;
+            --ink-300: #cbd5e1;
+            --ink-100: #f1f5f9;
+            --white:   #ffffff;
+            --navy-900: #040d18;
+            --navy-800: #08182a;
+            --navy-700: #0e2b47;
+            --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.35);
+            --shadow-lg: 0 18px 40px -12px rgba(0, 0, 0, 0.65);
+            --shadow-sky: 0 12px 28px -8px rgba(14, 165, 233, 0.55);
+            --radius: 1.25rem;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background:
+                radial-gradient(circle at 15% 0%, #0e2b47 0%, transparent 45%),
+                radial-gradient(circle at 85% 100%, #082238 0%, transparent 40%),
+                linear-gradient(180deg, var(--navy-800) 0%, var(--navy-900) 100%);
+            background-attachment: fixed;
+            color: var(--ink-100);
+            font-family: 'Inter', 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            padding: clamp(0.75rem, 3vw, 1.5rem);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .master-container {
+            max-width: 1000px; /* Más estrecho que el index para leer mejor */
+            margin: 0 auto;
+        }
+
+        /* ========== CABECERA DEL SITIO ========== */
+        .header {
+            position: relative;
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--sky-200);
+            margin-bottom: 1.5rem;
+        }
+
+        .header-head {
+            position: relative;
+            background: linear-gradient(135deg, var(--sky-100) 0%, var(--sky-50) 100%);
+            border-bottom: 1px solid var(--sky-200);
+            padding: clamp(1.5rem, 4vw, 2.4rem) clamp(1.25rem, 5vw, 3rem) clamp(1.1rem, 3vw, 1.6rem);
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .header-head .header-content { position: relative; z-index: 1; }
+
+        .brand-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--sky-500);
+            color: var(--white);
+            padding: 0.35rem 1rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow-sky);
+            border: 2px solid #000;
+        }
+
+        .brand-badge .dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--white);
+        }
+
+        .header h1 {
+            font-size: clamp(1.6rem, 5.5vw, 2.6rem);
+            font-weight: 800;
+            line-height: 1.15;
+            color: var(--ink-900);
+            margin: 0;
+        }
+
+        .header-body {
+            background: var(--white);
+            padding: clamp(0.9rem, 2.5vw, 1.3rem) clamp(1.25rem, 5vw, 3rem);
+            text-align: center;
+        }
+
+        .header-body p {
+            font-size: clamp(0.92rem, 3vw, 1.05rem);
+            color: var(--ink-500);
+            margin: 0;
+            line-height: 1.55;
+        }
+
+        /* ========== MENÚ DE NAVEGACIÓN ========== */
+        .nav-bar {
+            background: var(--white);
+            border-radius: 999px;
+            padding: 0.4rem;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+            border: 2px solid #000;
+        }
+
+        .nav-link {
+            color: var(--ink-700);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.55rem 1.2rem;
+            border-radius: 999px;
+            transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            background: var(--sky-50);
+            color: var(--sky-700);
+        }
+
+        .nav-link.active {
+            background: var(--sky-500);
+            color: var(--white);
+            box-shadow: var(--shadow-sky);
+            border: 2px solid #000;
+        }
+
+        /* ========== PANEL PRINCIPAL ========== */
+        .content-panel {
+            background: var(--white);
+            border-radius: 2rem;
+            padding: clamp(1.5rem, 4vw, 2.5rem);
+            box-shadow: var(--shadow-lg);
+            border: 2px solid #000;
+            color: var(--ink-900);
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--sky-700);
+            border-bottom: 2px solid #000;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.2rem;
+            margin-top: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .section-title:first-child {
+            margin-top: 0;
+        }
+
+        /* ========== TARJETAS DE TÉRMINOS ========== */
+        .terms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+
+        .term-card {
+            background: #f8fafc;
+            border: 2px solid #000;
+            border-radius: 1rem;
+            padding: 1.2rem;
+            transition: transform 0.2s, background 0.2s;
+            text-align: justify;
+        }
+
+        .term-card:hover {
+            background: var(--sky-50);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .term-word {
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--sky-600);
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .term-def {
+            font-size: 0.9rem;
+            color: var(--ink-700);
+            line-height: 1.6;
+        }
+
+        .term-example {
+            display: block;
+            margin-top: 0.6rem;
+            font-size: 0.85rem;
+            color: var(--ink-500);
+            font-style: italic;
+            background: var(--sky-100);
+            padding: 0.5rem;
+            border-radius: 0.5rem;
+            border-left: 3px solid var(--sky-500);
+        }
+
+        /* ========== BOTÓN VOLVER ========== */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 1rem;
+            border: 2px solid #000;
+            border-radius: 999px;
+            padding: 0.8rem 2rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: 0.2s;
+            box-shadow: var(--shadow-md);
+            background: var(--sky-500);
+            color: var(--white);
+        }
+
+        .btn:hover {
+            background: var(--sky-600);
+            transform: scale(1.02);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            margin-top: 2.5rem;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            color: var(--sky-200);
+            font-size: clamp(0.75rem, 2.8vw, 0.85rem);
+            border-top: 1px solid rgba(125, 211, 252, 0.2);
+            line-height: 1.7;
+        }
+
+        footer a {
+            color: var(--sky-300);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        footer a:hover { color: var(--white); text-decoration: underline; }
+
+        @media (max-width: 600px) {
+            .terms-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="master-container">
+
+    <header class="header">
+        <div class="header-head">
+            <div class="header-content">
+                <span class="brand-badge">
+                    <span class="dot"></span> Biblioteca de Consulta
+                </span>
+                <h1>📚 Glosario de Términos</h1>
+            </div>
+        </div>
+        <div class="header-body">
+            <p>Conceptos clave de Lengua Española, Literatura e Historia de Cuba para apoyar tu aprendizaje.</p>
+        </div>
+    </header>
+
+    <!-- MENÚ DE NAVEGACIÓN SUPERIOR -->
+    <nav class="nav-bar" aria-label="Navegación principal">
+        <a href="index.html" class="nav-link">🏠 Inicio</a>
+        <a href="glosario.html" class="nav-link active">📚 Glosario</a>
+        <a href="acerca-de.html" class="nav-link">ℹ️ Acerca de</a>
+        <a href="contacto.html" class="nav-link">✉️ Contacto</a>
+    </nav>
+
+    <!-- CONTENIDO DEL GLOSARIO -->
+    <main class="content-panel">
+        
+        <!-- SECCIÓN 1 -->
+        <h2 class="section-title">🎭 Figuras Literarias</h2>
+        <div class="terms-grid">
+            <div class="term-card">
+                <span class="term-word">Metáfora</span>
+                <p class="term-def">Identificación de un término real con uno imaginario sin usar nexos comparativos.</p>
+                <span class="term-example">"Tus cabellos son hilos de oro"</span>
+            </div>
+            <div class="term-card">
+                <span class="term-word">Símil o Comparación</span>
+                <p class="term-def">Comparación de dos elementos usando nexos como "como", "parece", "tal".</p>
+                <span class="term-example">"Fuerte como un roble"</span>
+            </div>
+            <div class="term-card">
+                <span class="term-word">Hipérbole</span>
+                <p class="term-def">Exageración desmesurada de una realidad para enfatizar una idea.</p>
+                <span class="term-example">"Te lo dije un millón de veces"</span>
+            </div>
+            <div class="term-card">
+                <span class="term-word">Personificación</span>
+                <p class="term-def">Atribución de cualidades o acciones humanas a seres inanimados o animales.</p>
+                <span class="term-example">"El viento susurra secretos"</span>
+            </div>
+            <div class="term-card">
+                <span class="term-word">Anáfora</span>
+                <p class="term-def">Repetición de una o varias palabras al inicio de frases o versos.</p>
+                <span class="term-example">"Verde viento. Verdes ramas"</span>
+            </div>
+            <div class="term-card">
+                <span class="term-word">Hipérbaton</span>
+                <p class="term-def">Alteración del orden lógico o gramatical de las palabras en la oración.</p>
+                <span class="term-example">"Del monte en la ladera..."</span>
+            </div>
+            <div class="term-card">
+                <span class="term-word">Antítesis</span>
+                <p class="term-def">Contraposición de dos ideas o conceptos opuestos.</p>
+                <span class="term-example">"Es tan corto el amor y tan largo el olvido"</span>
+            </div>
+            <div class="term-card">
+                <span class="term-word">Metonimia</span>
+                <p class="term-def">Designar una cosa con el nombre de otra con la que tiene relación (causa-efecto, materia-objeto).</p>
+                <span class="term-example">"Respetó sus canas" (por la vejez)</span>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 2 -->
+        <h2 class="section-title">📖 Géneros Literarios</h2>
+        <div class="terms-grid">
+            <div class="term-card">
+                <span class="term-word">Lírica</span>
+                <p class="term-def">Género que expresa sentimientos, emociones e ideas del autor. Suele estar escrito en verso.</p>
+                <span class="term-example">Poemas, odas, elegías.</span>
+            </div>
+            <div class="term-card">
+                <span class="term-word">Épica o Narrativa</span>
+                <p class="term-def">Género que cuenta una historia, con personajes y un narrador. Puede ser en verso o prosa.</p>
+                <span class="term-example">Novelas, cuentos, epopeyas.</span>
+            </div>
+            <div class="term-card">
+                <span class="term-word">Dramática</span>
+                <p class="term-def">Género escrito para ser representado en un escenario. Los personajes dialogan directamente.</p>
+                <span class="term-example">Tragedias, comedias, dramas.</span>
+            </div>
+        </div>
+
+        <!-- SECCIÓN 3 -->
+        <h2 class="section-title">✒️ Corrientes Literarias</h2>
+        <div class="terms-grid">
+            <div class="term-card">
+                <span class="term-word">Romanticismo</span>
+                <p class="term-def">Movimiento que exalta los sentimientos, la libertad y el yo individual frente a las reglas.</p>
+                <span class="term-example">Siglo XIX, énfasis en el amor y la muerte.</span>
+            </div>
+            <div class="term-card">
+                <span class="term-word">Modernismo</span>
+                <p class="term-def">Movimiento hispanoamericano que busca la belleza, la musicalidad y el refinamiento estético.</p>
+                <span class="term-example">Rubén Darío y José Martí.</span>
+            </div>
+            <div class="term-card">
+                <span class="term-word">Vanguardismo</span>
+                <p class="term-def">Conjunto de movimientos del siglo XX que rompen con la tradición y experimentan con nuevas formas.</p>
+                <span class="term-example">Surrealismo, Dadaísmo.</span>
+            </div>
+        </div>
+
+        <!-- BOTÓN VOLVER -->
+        <div class="btn-group">
+            <a href="index.html" class="btn">🏠 Volver al Inicio</a>
+        </div>
+    </main>
+
+    <!-- MENÚ DE NAVEGACIÓN INFERIOR -->
+    <nav class="nav-bar" aria-label="Navegación secundaria" style="margin-top: 0; margin-bottom: 0;">
+        <a href="index.html" class="nav-link">🏠 Inicio</a>
+        <a href="glosario.html" class="nav-link active">📚 Glosario</a>
+        <a href="acerca-de.html" class="nav-link">ℹ️ Acerca de</a>
+        <a href="contacto.html" class="nav-link">✉️ Contacto</a>
+    </nav>
+
+    <footer>
+        <p>Juegos Didácticos como apoyo al sistema de enseñanza y aprendizaje. Derechos reservados.</p>
+        <p>MSc. Claudia Peña Hechavarría · <a href="https://www.facebook.com/sosasoftcuba.cu" target="_blank" rel="noopener">Foros en Línea</a></p>
+    </footer>
+</div>
+</body>
+</html>
