@@ -358,14 +358,20 @@
 
         .card-num {
             flex-shrink: 0;
-            width: 42px; height: 42px;
+            width: auto;
+            min-width: 42px;
+            height: 42px;
+            padding: 0 0.7rem;
             border-radius: 12px;
             background: linear-gradient(135deg, var(--sky-400), var(--sky-600));
             color: var(--white);
-            display: grid;
-            place-items: center;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             font-weight: 800;
-            font-size: 1.05rem;
+            font-size: 0.82rem;
+            letter-spacing: 0.02em;
+            white-space: nowrap;
             box-shadow: var(--shadow-sky);
         }
 
@@ -389,33 +395,15 @@
             flex: 1;
         }
 
+        /* ✅ CAMBIO: descripción justificada y con más espacio disponible */
         .card-desc {
-            font-size: 0.86rem;
+            font-size: 0.88rem;
             color: var(--ink-500);
-            line-height: 1.5;
-            margin-bottom: 1rem;
+            line-height: 1.6;
+            margin-bottom: 1.1rem;
             flex: 1;
+            text-align: justify;
         }
-
-        .card-badges {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.4rem;
-            margin-bottom: 0.9rem;
-        }
-
-        .badge {
-            font-size: 0.7rem;
-            font-weight: 700;
-            padding: 0.28rem 0.65rem;
-            border-radius: 999px;
-            letter-spacing: 0.02em;
-            white-space: nowrap;
-        }
-
-        .badge-easy   { background: #dcfce7; color: #166534; }
-        .badge-normal { background: var(--sky-100); color: var(--sky-700); }
-        .badge-hard   { background: #fef3c7; color: #92400e; }
 
         .card-cta {
             display: inline-flex;
@@ -425,6 +413,7 @@
             font-weight: 700;
             color: var(--sky-600);
             transition: gap 0.2s;
+            margin-top: auto;
         }
 
         .game-card:hover .card-cta { gap: 0.6rem; }
@@ -493,9 +482,9 @@
         <div class="header-head">
             <div class="header-content">
                 <span class="brand-badge">
-                    <span class="dot"></span> Plataforma educativa · IA
+                    <span class="dot"></span> Plataforma Educativa
                 </span>
-                <h1>Sistema de Juegos Didácticos <span class="highlight">con IA</span></h1>
+                <h1>Sistema de Juegos Didácticos <span class="highlight"></span></h1>
             </div>
         </div>
         <div class="header-body">
@@ -537,34 +526,34 @@
     </nav>
 
     <footer>
-        <p>🇨🇺 Proyecto Sectorial · Simulación de Inteligencia Artificial como apoyo al aprendizaje</p>
-        <p>MSc. Claudia María de los Santos · <a href="glosario.html">Glosario</a> · <a href="https://www.facebook.com/sosasoftcuba.cu" target="_blank" rel="noopener">Foros en Línea</a></p>
+        <p>Juegos Didácticos como apoyo al sistema de enseñanza y aprendizaje. Derechos reservados.</p>
+        <p>MSc. Claudia Peña Hechavarría · <a href="glosario.html">Glosario</a> · <a href="https://www.facebook.com/sosasoftcuba.cu" target="_blank" rel="noopener">Foros en Línea</a></p>
     </footer>
 </div>
 
 <script>
     // ==================== LISTA DE LOS 20 JUEGOS ====================
     const games = [
-        { num:  1, emoji: "📖", title: "Figuras literarias en José Martí",   desc: "Quiz de metáforas, personificaciones y otros recursos en fragmentos martianos.", levels: { easy: 4,  normal: 6,  hard: 8  }, dir: "juego1"  },
-        { num:  2, emoji: "🔍", title: "Sopa de letras: Mov. literarios",    desc: "Encuentra corrientes literarias desde el Romanticismo hasta el Vanguardismo.", levels: { easy: 5,  normal: 8,  hard: 12 }, dir: "juego2"  },
-        { num:  3, emoji: "🎴", title: "Flashcards de gramática",            desc: "Verdadero o falso sobre sustantivos, adjetivos, verbos y reglas gramaticales.", levels: { easy: 20, normal: 40, hard: 60 }, dir: "juego3"  },
-        { num:  4, emoji: "🗣️", title: "Encuentro de monitores pedagógicos", desc: "30 voces literarias de Cuba · Debate sobre identidad y educación.", levels: { easy: 10, normal: 20, hard: 30 }, dir: "juego4"  },
-        { num:  5, emoji: "📜", title: "Línea del tiempo de la poesía cubana", desc: "Ordena hitos poéticos de Cuba, desde 1608 hasta la actualidad.", levels: { easy: 10, normal: 20, hard: 30 }, dir: "juego5"  },
-        { num:  6, emoji: "✍️", title: "Ortografía contextualizada",         desc: "Ejercicios de tildes, puntuación y mayúsculas en textos literarios.", levels: { easy: 4,  normal: 6,  hard: 8  }, dir: "juego6"  },
-        { num:  7, emoji: "📚", title: "Sopa de letras: Autores cubanos",    desc: "Encuentra a Martí, Guillén, Loynaz y Carpentier.", levels: { easy: 4,  normal: 4,  hard: 4  }, dir: "juego7"  },
-        { num:  8, emoji: "🎭", title: "Flashcards de recursos expresivos",  desc: "Estudia metáfora, personificación, hipérbole, etc. con ejemplos y modo quiz.", levels: { easy: 10, normal: 20, hard: 30 }, dir: "juego8"  },
-        { num:  9, emoji: "📖", title: "Juego narrativo con IA",             desc: "Continúa cuentos iniciados por 30 autores cubanos y recibe retroalimentación.", levels: { easy: 5,  normal: 10, hard: 20 }, dir: "juego9"  },
-        { num: 10, emoji: "🇨🇺", title: "Debate simulado: Identidad nacional", desc: "Personajes históricos dialogan sobre literatura y cultura cubana.", levels: { easy: 6,  normal: 12, hard: 18 }, dir: "juego10" },
-        { num: 11, emoji: "📅", title: "Quiz cronológico de Historia de Cuba", desc: "Ordena eventos históricos desde el Grito de Yara hasta la Revolución.", levels: { easy: 4,  normal: 6,  hard: 8  }, dir: "juego11" },
-        { num: 12, emoji: "⏳", title: "Línea del tiempo: Guerras de Independencia", desc: "Arrastra los eventos a su posición cronológica correcta.", levels: { easy: 5,  normal: 5,  hard: 5  }, dir: "juego12" },
-        { num: 13, emoji: "🃏", title: "Flashcards: Personajes históricos",  desc: "Conoce a José Martí, Céspedes, Maceo, Mariana Grajales y más.", levels: { easy: 4,  normal: 6,  hard: 6  }, dir: "juego13" },
-        { num: 14, emoji: "📜", title: "Línea del tiempo de la poesía cubana (II)", desc: "Versión interactiva con preguntas sobre poetas y obras.", levels: { easy: 10, normal: 20, hard: 30 }, dir: "juego14" },
-        { num: 15, emoji: "🇨🇺", title: "Sopa de letras: Conceptos históricos", desc: "Independencia, república, soberanía, abolición y más.", levels: { easy: 5,  normal: 10, hard: 15 }, dir: "juego15" },
-        { num: 16, emoji: "🏫", title: "Debate: Educación e independencia",  desc: "Céspedes, Martí, Maceo y Mariana Grajales discuten sobre enseñanza.", levels: { easy: 4,  normal: 6,  hard: 6  }, dir: "juego16" },
-        { num: 17, emoji: "🇨🇺", title: "Símbolos patrios de Cuba",         desc: "Sopa de letras + Verdadero/Falso sobre bandera, escudo, himno, flor nacional, etc.", levels: { easy: 5,  normal: 12, hard: 25 }, dir: "juego17" },
-        { num: 18, emoji: "🏛️", title: "Cabildo abierto virtual",           desc: "Simulación política: defiende posturas independentistas con apoyo de IA.", levels: { easy: 4,  normal: 4,  hard: 4  }, dir: "juego18" },
-        { num: 19, emoji: "🔮", title: "Narrativa histórica interactiva",    desc: "Escenarios alternativos de la independencia cubana. ¿Qué hubiera pasado si...?", levels: { easy: 2,  normal: 2,  hard: 2  }, dir: "juego19" },
-        { num: 20, emoji: "🎓", title: "Debate: Educación para la independencia", desc: "Martí, Maceo y Mariana Grajales responden preguntas pedagógicas.", levels: { easy: 3,  normal: 3,  hard: 3  }, dir: "juego20" }
+        { num:  1, emoji: "📖", title: "Figuras literarias en José Martí",   desc: "Quiz de metáforas, personificaciones y otros recursos en fragmentos martianos.", dir: "juego1"  },
+        { num:  2, emoji: "🔍", title: "Sopa de letras: Mov. literarios",    desc: "Encuentra corrientes literarias desde el Romanticismo hasta el Vanguardismo.", dir: "juego2"  },
+        { num:  3, emoji: "🎴", title: "Flashcards de gramática",            desc: "Verdadero o falso sobre sustantivos, adjetivos, verbos y reglas gramaticales.", dir: "juego3"  },
+        { num:  4, emoji: "🗣️", title: "Encuentro de monitores pedagógicos", desc: "30 voces literarias de Cuba · Debate sobre identidad y educación.", dir: "juego4"  },
+        { num:  5, emoji: "📜", title: "Línea del tiempo de la poesía cubana", desc: "Ordena hitos poéticos de Cuba, desde 1608 hasta la actualidad.", dir: "juego5"  },
+        { num:  6, emoji: "✍️", title: "Ortografía contextualizada",         desc: "Ejercicios de tildes, puntuación y mayúsculas en textos literarios.", dir: "juego6"  },
+        { num:  7, emoji: "📚", title: "Sopa de letras: Autores cubanos",    desc: "Encuentra a Martí, Guillén, Loynaz y Carpentier.", dir: "juego7"  },
+        { num:  8, emoji: "🎭", title: "Flashcards de recursos expresivos",  desc: "Estudia metáfora, personificación, hipérbole, etc. con ejemplos y modo quiz.", dir: "juego8"  },
+        { num:  9, emoji: "📖", title: "Juego narrativo con IA",             desc: "Continúa cuentos iniciados por 30 autores cubanos y recibe retroalimentación.", dir: "juego9"  },
+        { num: 10, emoji: "🇨🇺", title: "Debate simulado: Identidad nacional", desc: "Personajes históricos dialogan sobre literatura y cultura cubana.", dir: "juego10" },
+        { num: 11, emoji: "📅", title: "Quiz cronológico de Historia de Cuba", desc: "Ordena eventos históricos desde el Grito de Yara hasta la Revolución.", dir: "juego11" },
+        { num: 12, emoji: "⏳", title: "Línea del tiempo: Guerras de Independencia", desc: "Arrastra los eventos a su posición cronológica correcta.", dir: "juego12" },
+        { num: 13, emoji: "🃏", title: "Flashcards: Personajes históricos",  desc: "Conoce a José Martí, Céspedes, Maceo, Mariana Grajales y más.", dir: "juego13" },
+        { num: 14, emoji: "📜", title: "Línea del tiempo de la poesía cubana (II)", desc: "Versión interactiva con preguntas sobre poetas y obras.", dir: "juego14" },
+        { num: 15, emoji: "🇨🇺", title: "Sopa de letras: Conceptos históricos", desc: "Independencia, república, soberanía, abolición y más.", dir: "juego15" },
+        { num: 16, emoji: "🏫", title: "Debate: Educación e independencia",  desc: "Céspedes, Martí, Maceo y Mariana Grajales discuten sobre enseñanza.", dir: "juego16" },
+        { num: 17, emoji: "🇨🇺", title: "Símbolos patrios de Cuba",         desc: "Sopa de letras + Verdadero/Falso sobre bandera, escudo, himno, flor nacional, etc.", dir: "juego17" },
+        { num: 18, emoji: "🏛️", title: "Cabildo abierto virtual",           desc: "Simulación política: defiende posturas independentistas con apoyo de IA.", dir: "juego18" },
+        { num: 19, emoji: "🔮", title: "Narrativa histórica interactiva",    desc: "Escenarios alternativos de la independencia cubana. ¿Qué hubiera pasado si...?", dir: "juego19" },
+        { num: 20, emoji: "🎓", title: "Debate: Educación para la independencia", desc: "Martí, Maceo y Mariana Grajales responden preguntas pedagógicas.", dir: "juego20" }
     ];
 
     // ========== CONSTRUCCIÓN DE TARJETAS ==========
@@ -581,26 +570,22 @@
 
         games.forEach((game, i) => {
             const card = document.createElement('a');
-            card.href = `./${game.dir}/${game.dir}.html`;
+            card.href = `./${game.dir}/index.html`;
             card.className = 'game-card';
             card.setAttribute('aria-label', `Juego ${game.num}: ${game.title}`);
             card.style.animationDelay = `${Math.min(i * 30, 400)}ms`;
 
+            // ✅ CAMBIO: sin badges de niveles, descripción amplia y justificada
             card.innerHTML = `
                 <div class="card-head">
                     <div class="card-top">
-                        <div class="card-num">${game.num}</div>
+                        <div class="card-num">Juego # ${game.num}</div>
                         <span class="card-emoji" aria-hidden="true">${game.emoji}</span>
                     </div>
                     <h2 class="card-title">${escapeHTML(game.title)}</h2>
                 </div>
                 <div class="card-body">
                     <p class="card-desc">${escapeHTML(game.desc)}</p>
-                    <div class="card-badges">
-                        <span class="badge badge-easy">🌱 Fácil · ${game.levels.easy}</span>
-                        <span class="badge badge-normal">📘 Normal · ${game.levels.normal}</span>
-                        <span class="badge badge-hard">🔥 Difícil · ${game.levels.hard}</span>
-                    </div>
                     <span class="card-cta">
                         Jugar ahora
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -631,7 +616,7 @@
         }
     });
 
-    // ========== RELOJ: HORA LOCAL + SINCRONIZACIÓN SILENCIOSA ==========
+    // ========== RELOJ: FORMATO "Hoy es: [fecha] · [hh:mm:ss AM/PM]" ==========
     (function initClock() {
         const timeTextEl = document.getElementById('timeText');
         if (!timeTextEl) return;
@@ -650,6 +635,7 @@
                     year: 'numeric',
                     hour: '2-digit',
                     minute: '2-digit',
+                    second: '2-digit',
                     hour12: true
                 });
                 const formatted = f.format(date);
@@ -661,14 +647,7 @@
 
         function updateDisplay() {
             const now = new Date(Date.now() + offsetMs);
-            const timeString = formatCaracas(now);
-            let estado = 'Hora Local';
-            let claseColor = 'sync-local';
-            if (isSynced) {
-                estado = 'Hora Internet';
-                claseColor = 'sync-internet';
-            }
-            timeTextEl.innerHTML = `${timeString} <span class="${claseColor}">(${estado})</span>`;
+            timeTextEl.innerHTML = formatCaracas(now);
         }
 
         updateDisplay();

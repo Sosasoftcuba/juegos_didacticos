@@ -3,254 +3,255 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
-    <title>Ejercicio 9 · Sinestesia, quiasmo y epanadiplosis · José Martí</title>
+    <meta name="theme-color" content="#08182a">
+    <title>Juego 9 · Sinestesia, quiasmo y epanadiplosis · José Martí</title>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        body { background: #eef2f7; font-family: 'Segoe UI', Roboto, sans-serif; padding: clamp(0.75rem, 2.5vw, 1.5rem); min-height: 100vh; display: flex; justify-content: center; align-items: center; }
-        .container { max-width: 1100px; width: 100%; background: white; border-radius: 2rem; box-shadow: 0 25px 45px -12px rgba(0,0,0,0.3); overflow: hidden; border-top: 6px solid #ce1126; border-bottom: 6px solid #002a8f; }
-        .header { background: linear-gradient(135deg, #1e3a5f, #0f2c44); color: white; padding: 1.2rem clamp(1rem, 4vw, 2rem); text-align: center; position: relative; }
-        .header h1 { font-size: clamp(1.3rem, 6vw, 1.9rem); }
-        .connection-status { position: absolute; top: 12px; right: 16px; background: rgba(0,0,0,0.6); padding: 4px 10px; border-radius: 40px; font-size: 0.7rem; font-weight: bold; backdrop-filter: blur(4px); }
-        .quiz-area { padding: 1.5rem clamp(1rem, 3vw, 2rem); }
-        .question { background: #fef9ef; margin-bottom: 1.5rem; padding: 1rem; border-radius: 1.2rem; border-left: 5px solid #ce1126; }
-        .question-text { font-weight: bold; font-size: 1rem; margin-bottom: 0.8rem; }
-        .options { display: flex; flex-direction: column; gap: 0.6rem; margin-left: 0.8rem; }
-        .option { display: flex; align-items: center; gap: 0.8rem; cursor: pointer; background: white; padding: 0.4rem 0.8rem; border-radius: 2rem; border: 1px solid #ddd; }
-        .option:hover { background: #ffecb3; }
-        .button-center { text-align: center; margin: 1.5rem 0 0.5rem; }
-        .btn-calificar { background: #002a8f; color: white; border: none; padding: 0.7rem 2rem; border-radius: 2rem; font-weight: bold; font-size: 1rem; cursor: pointer; display: inline-block; transition: 0.2s; }
-        .btn-calificar:hover { background: #0a3c6e; transform: scale(1.02); }
-        .result-panel { background: #f0f4fa; border-radius: 1.2rem; padding: 1rem; margin-top: 1.2rem; }
-        .ai-message { background: #e9f0fa; border-radius: 1rem; padding: 0.8rem; margin-top: 1rem; font-size: 0.85rem; border-left: 4px solid #ce1126; }
-        footer { background: #1e2f3c; color: #cddce9; text-align: center; padding: 0.9rem; font-size: 0.75rem; }
-        .game-nav { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; margin: 1rem; padding-top: 0.5rem; border-top: 1px solid #ccc; }
-        .game-nav button { background: #2c5282; width: auto; margin: 0; padding: 0.4rem 1rem; font-size: 0.8rem; border: none; border-radius: 2rem; cursor: pointer; color: white; }
-        @media (max-width:600px){ .options { margin-left: 0; } }
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        :root {
+            --sky-50: #f0f9ff; --sky-100: #e0f2fe; --sky-200: #bae6fd; --sky-300: #7dd3fc;
+            --sky-400: #38bdf8; --sky-500: #0ea5e9; --sky-600: #0284c7; --sky-700: #0369a1;
+            --ink-900: #0f172a; --ink-700: #334155; --ink-500: #64748b; --ink-300: #cbd5e1;
+            --ink-100: #f1f5f9; --white: #ffffff;
+            --navy-900: #040d18; --navy-800: #08182a;
+            --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.35);
+            --shadow-lg: 0 18px 40px -12px rgba(0, 0, 0, 0.65);
+            --shadow-sky: 0 12px 28px -8px rgba(14, 165, 233, 0.55);
+        }
+        body {
+            background: radial-gradient(circle at 15% 0%, #0e2b47 0%, transparent 45%), radial-gradient(circle at 85% 100%, #082238 0%, transparent 40%), linear-gradient(180deg, var(--navy-800) 0%, var(--navy-900) 100%);
+            background-attachment: fixed; color: var(--ink-100); font-family: 'Inter', 'Segoe UI', Roboto, sans-serif; padding: clamp(0.75rem, 3vw, 1.5rem); min-height: 100vh; display: flex; flex-direction: column;
+        }
+        .master-container { max-width: 900px; margin: 0 auto; width: 100%; flex: 1; display: flex; flex-direction: column; }
+
+        .header { border-radius: 2rem; overflow: hidden; box-shadow: var(--shadow-lg); border: 1px solid var(--sky-200); margin-bottom: 1.5rem; text-align: center; }
+        .header-head { background: linear-gradient(135deg, var(--sky-100) 0%, var(--sky-50) 100%); padding: clamp(1.5rem, 4vw, 2.4rem) clamp(1.25rem, 5vw, 3rem) clamp(1.1rem, 3vw, 1.6rem); position: relative; overflow: hidden; }
+        .header-head h1 { font-size: clamp(1.6rem, 5.5vw, 2.6rem); font-weight: 800; color: var(--ink-900); margin: 0; position: relative; z-index: 1; line-height: 1.15; }
+        .header-head h1 .subtitulo { display: block; font-size: 0.55em; font-weight: 700; color: var(--sky-600); margin-top: 0.25rem; }
+        .header-body { background: var(--white); padding: clamp(0.9rem, 2.5vw, 1.3rem); text-align: center; }
+        .header-body p { font-size: clamp(0.92rem, 3vw, 1.05rem); color: var(--ink-500); margin: 0; }
+
+        .nav-bar { background: var(--white); border-radius: 999px; padding: 0.4rem; box-shadow: var(--shadow-md); margin-bottom: 1.5rem; display: flex; justify-content: center; flex-wrap: wrap; gap: 0.25rem; border: 1px solid var(--sky-100); }
+        .nav-link { color: var(--ink-700); text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 0.55rem 1.2rem; border-radius: 999px; transition: 0.2s; display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+        .nav-link:hover { background: var(--sky-50); color: var(--sky-700); }
+        .nav-link.active { background: var(--sky-500); color: var(--white); box-shadow: var(--shadow-sky); }
+
+        .toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; }
+        .toolbar-left { display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem 1.25rem; }
+        .toolbar-info { display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--sky-200); }
+        .toolbar-info strong { color: var(--sky-300); font-weight: 700; }
+        .toolbar-time { display: flex; align-items: center; gap: 0.4rem; font-size: 0.82rem; color: var(--sky-200); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+        .game-panel { background: var(--white); border-radius: 2rem; padding: clamp(1.5rem, 4vw, 2.5rem); box-shadow: var(--shadow-lg); border: 1px solid var(--sky-200); }
+        .question { background: #fef9ef; margin-bottom: 1.5rem; padding: 1.2rem; border-radius: 1.2rem; border-left: 5px solid #ce1126; color: var(--ink-900); }
+        .question-text { font-weight: bold; font-size: 1rem; margin-bottom: 0.8rem; text-align: justify; }
+        .options { display: flex; flex-direction: column; gap: 0.6rem; }
+        .option { display: flex; align-items: center; gap: 0.8rem; cursor: pointer; background: #f8fafc; padding: 0.6rem 1rem; border-radius: 2rem; border: 1px solid #ddd; transition: 0.2s; color: var(--ink-700); text-align: justify; }
+        .option:hover { background: #e0f2fe; border-color: var(--sky-400); }
+        .option input { accent-color: var(--sky-500); width: 18px; height: 18px; flex-shrink: 0; }
+
+        .btn-group { display: flex; flex-direction: column; gap: 1rem; margin-top: 2rem; align-items: center; }
+        .btn { padding: 0.9rem 1.5rem; font-size: 1rem; font-weight: bold; border-radius: 60px; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: 0.2s; box-shadow: var(--shadow-md); font-family: inherit; border: 2px solid #000; }
+        .btn-calificar { background: var(--sky-500); color: white; width: 100%; max-width: 300px; }
+        .btn-calificar:hover { background: var(--sky-600); transform: scale(1.02); }
+        .btn-nav { background: white; color: var(--sky-600); width: 100%; max-width: 300px; }
+        .btn-nav:hover { background: var(--sky-50); transform: scale(1.02); }
+        .btn-next { background: #2b6e3c; color: white; width: 100%; max-width: 300px; display: none; }
+        .btn-next:hover { background: #1e562c; transform: scale(1.02); }
+
+        .result-panel { background: #f0f4fa; border-radius: 1.2rem; padding: 1rem; margin-top: 1.2rem; display: none; color: var(--ink-900); }
+        .ai-message { background: #e9f0fa; border-radius: 1rem; padding: 1rem; margin-top: 1.5rem; font-size: 0.9rem; border-left: 4px solid var(--sky-500); color: var(--ink-700); text-align: justify; }
+
+        .btn-download-apk { background: #10b981; color: white; text-decoration: none; font-weight: 700; font-size: 0.85rem; padding: 0.6rem 1.2rem; border-radius: 999px; display: inline-flex; align-items: center; gap: 0.4rem; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4); transition: all 0.2s ease; white-space: nowrap; border: 2px solid #000; }
+        .btn-download-apk:hover { background: #059669; transform: translateY(-2px); }
+
+        footer { margin-top: auto; padding: 1.5rem 1rem; text-align: center; color: var(--sky-200); font-size: clamp(0.75rem, 2.8vw, 0.85rem); border-top: 1px solid rgba(125, 211, 252, 0.2); line-height: 1.7; }
+
+        /* ===== MODAL POPUP 3 FALLOS ===== */
+        .modal-overlay {
+            display: none; position: fixed; inset: 0; background: rgba(4, 13, 24, 0.75);
+            backdrop-filter: blur(4px); z-index: 1000; align-items: center; justify-content: center; padding: 1rem;
+        }
+        .modal-overlay.show { display: flex; animation: fadeIn 0.25s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        .modal-box {
+            background: white; border-radius: 1.75rem; padding: 2rem 1.75rem; max-width: 440px; width: 100%;
+            text-align: center; box-shadow: 0 30px 60px -15px rgba(0,0,0,0.7); border: 3px solid var(--sky-500);
+            animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1); color: var(--ink-900);
+        }
+        @keyframes popIn { from { transform: scale(0.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+        .modal-box h2 { font-size: 1.4rem; color: var(--sky-700); margin-bottom: 0.8rem; }
+        .modal-box p { color: var(--ink-700); font-size: 0.95rem; line-height: 1.5; margin-bottom: 1.5rem; text-align: justify; }
+        .modal-btns { display: flex; flex-direction: column; gap: 0.75rem; }
+        .modal-btn { padding: 0.85rem 1.2rem; border-radius: 60px; font-weight: bold; font-size: 0.95rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 2px solid #000; transition: 0.2s; }
+        .modal-btn-glosario { background: var(--sky-500); color: white; }
+        .modal-btn-glosario:hover { background: var(--sky-600); transform: scale(1.03); }
+        .modal-btn-menu { background: white; color: var(--ink-700); }
+        .modal-btn-menu:hover { background: var(--ink-100); transform: scale(1.03); }
+
+        @media (max-width: 600px) { .toolbar { flex-direction: column; align-items: stretch; } .btn-download-apk { justify-content: center; } }
     </style>
 </head>
 <body>
-<div class="container">
-    <div class="header">
-        <h1>📖 Nivel 9 · Sinestesia, quiasmo y epanadiplosis en José Martí</h1>
-        <div class="connection-status" id="connStatus">🌐 Comprobando...</div>
-        <p>Figuras de mezcla sensorial, cruce y repetición envolvente</p>
+<div class="master-container">
+    <header class="header">
+        <div class="header-head">
+            <h1>📖 Sinestesia, quiasmo y epanadiplosis
+                <span class="subtitulo">en José Martí</span>
+            </h1>
+        </div>
+        <div class="header-body"><p>🎓 Juego interactivo didáctico para docentes y escolares</p></div>
+    </header>
+
+    <nav class="nav-bar">
+        <a href="../index.html" class="nav-link">🏠 Inicio Portal</a>
+        <a href="../glosario.html" class="nav-link">📚 Glosario</a>
+        <a href="../acerca-de.html" class="nav-link">ℹ️ Acerca de</a>
+        <a href="../contacto.html" class="nav-link">✉️ Contacto</a>
+    </nav>
+
+    <div class="toolbar">
+        <div class="toolbar-left">
+            <div class="toolbar-info">🎮 <strong>Juego 9</strong> · 7 niveles</div>
+            <div class="toolbar-time" id="toolbarTime"><span class="time-icon">🕐</span><span id="timeText">Cargando hora...</span></div>
+        </div>
+        <a href="./download/Juego_didactico_1.apk" download class="btn-download-apk">📥 Descargar App Android</a>
     </div>
-    <div class="quiz-area" id="quizArea"></div>
-    <div class="game-nav">
-        <button onclick="location.href='juego1.html'">🏠 Volver al inicio</button>
-        <button id="prevBtn" onclick="location.href='Juego_08.html'">◀ Anterior</button>
-        <button id="nextLevelBtn" disabled style="background:#6c757d;" onclick="irAlSiguienteNivel()">🚀 Siguiente nivel (completa primero)</button>
+
+    <div class="game-panel">
+        <div id="quizArea"></div>
+        <div class="btn-group">
+            <button id="calificarBtn" class="btn btn-calificar">✅ Calificar respuestas</button>
+            <a id="nextBtn" href="Juego_10.html" class="btn btn-next">➡️ Ir al Nivel 10</a>
+            <a href="../index.html" class="btn btn-nav">🏠 Volver al portal</a>
+        </div>
+        <div id="resultadoPanel" class="result-panel"></div>
+        <div id="aiMessage" class="ai-message">💡 Selecciona tus respuestas y pulsa "Calificar". Necesitas 7/7 para avanzar al Nivel 10.</div>
     </div>
-    <footer>🤖 IA educativa · Basado en el estilo de José Martí · Sin conexión disponible</footer>
+
+    <footer><p>🇨🇺 Proyecto Sectorial · Simulación de Inteligencia Artificial como apoyo al aprendizaje</p></footer>
 </div>
+
+<!-- MODAL POPUP 3 FALLOS -->
+<div class="modal-overlay" id="modalOverlay">
+    <div class="modal-box">
+        <h2>📚 ¡Necesitas repasar!</h2>
+        <p>Has fallado <strong>3 veces</strong>. Te recomendamos estudiar más el contenido y consultar el <strong>Glosario de términos y conceptos</strong> antes de continuar. Deberás comenzar de nuevo desde el menú inicial.</p>
+        <div class="modal-btns">
+            <a href="../glosario.html" class="modal-btn modal-btn-glosario">📚 Ir al Glosario</a>
+            <a href="../index.html" class="modal-btn modal-btn-menu">🏠 Volver al menú inicial</a>
+        </div>
+    </div>
+</div>
+
 <script>
-    // ----- 7 PREGUNTAS NUEVAS (sinestesia, quiasmo, epanadiplosis, gradación, epíteto, etc.) -----
     const preguntas = [
-        { 
-            texto: "“El aroma áspero del café recién molido”. La mezcla de olfato (aroma) con tacto (áspero) es una:", 
-            opciones: ["Sinestesia", "Metáfora", "Personificación", "Hipérbole"], 
-            correcta: "A", 
-            explicacion: "Sinestesia: fusión de dos sensaciones de distintos sentidos (olfato y tacto)." 
+        {
+            texto: "“El aroma áspero del café recién molido”. La mezcla de olfato (aroma) con tacto (áspero) es una:",
+            opciones: ["Sinestesia", "Metáfora", "Personificación", "Hipérbole"],
+            correcta: "A",
+            explicacion: "Sinestesia: fusión de dos sensaciones de distintos sentidos (olfato y tacto)."
         },
-        { 
-            texto: "“Cuando quiero llorar, no lloro; y a veces lloro sin querer”. La oposición y repetición en estructura cruzada se asemeja al:", 
-            opciones: ["Quiasmo", "Retruécano", "Paradoja", "Antítesis"], 
-            correcta: "A", 
-            explicacion: "Quiasmo: disposición cruzada de elementos (A, B / B', A')." 
+        {
+            texto: "“Cuando quiero llorar, no lloro; y a veces lloro sin querer”. La oposición y repetición en estructura cruzada se asemeja al:",
+            opciones: ["Quiasmo", "Retruécano", "Paradoja", "Antítesis"],
+            correcta: "A",
+            explicacion: "Quiasmo: disposición cruzada de elementos (A, B / B', A')."
         },
-        { 
-            texto: "“Verde que te quiero verde. Verde viento. Verdes ramas”. La repetición de 'verde' al principio y final del primer verso es:", 
-            opciones: ["Epanadiplosis", "Anáfora", "Epífora", "Reduplicación"], 
-            correcta: "A", 
-            explicacion: "Epanadiplosis: repetir una palabra al inicio y al final del mismo verso o frase ('Verde ... verde')." 
+        {
+            texto: "“Verde que te quiero verde. Verde viento. Verdes ramas”. La repetición de 'verde' al principio y final del primer verso es:",
+            opciones: ["Epanadiplosis", "Anáfora", "Epífora", "Reduplicación"],
+            correcta: "A",
+            explicacion: "Epanadiplosis: repetir una palabra al inicio y al final del mismo verso o frase ('Verde ... verde')."
         },
-        { 
-            texto: "“En la tierra, en el aire, en el mar, en todas partes”. La progresión de menor a mayor alcance se llama:", 
-            opciones: ["Gradación", "Asíndeton", "Polisíndeton", "Clímax"], 
-            correcta: "A", 
-            explicacion: "Gradación: disposición de términos en una escala ascendente o descendente." 
+        {
+            texto: "“En la tierra, en el aire, en el mar, en todas partes”. La progresión de menor a mayor alcance se llama:",
+            opciones: ["Gradación", "Asíndeton", "Polisíndeton", "Clímax"],
+            correcta: "A",
+            explicacion: "Gradación: disposición de términos en una escala ascendente o descendente."
         },
-        { 
-            texto: "“Como un suspiro leve, ligero como un sueño”. La repetición de 'como' es un símil, pero la estructura comparativa encadenada refuerza la:", 
-            opciones: ["Comparación múltiple", "Metáfora pura", "Aliteración", "Hipérbole"], 
-            correcta: "A", 
-            explicacion: "Comparación o símil continuado, con varios elementos asociados." 
+        {
+            texto: "“Como un suspiro leve, ligero como un sueño”. La repetición de 'como' es un símil, pero la estructura comparativa encadenada refuerza la:",
+            opciones: ["Comparación múltiple", "Metáfora pura", "Aliteración", "Hipérbole"],
+            correcta: "A",
+            explicacion: "Comparación o símil continuado, con varios elementos asociados."
         },
-        { 
-            texto: "“El silencio agudo de la noche helada”. ¿Qué figura combina sonido (silencio) con temperatura (helada) y tacto (agudo)?", 
-            opciones: ["Sinestesia", "Metáfora", "Personificación", "Oxímoron"], 
-            correcta: "A", 
-            explicacion: "Sinestesia: agudo (auditivo/táctil), helada (térmico) y silencio (ausencia de sonido)." 
+        {
+            texto: "“El silencio agudo de la noche helada”. ¿Qué figura combina sonido (silencio) con temperatura (helada) y tacto (agudo)?",
+            opciones: ["Sinestesia", "Metáfora", "Personificación", "Oxímoron"],
+            correcta: "A",
+            explicacion: "Sinestesia: agudo (auditivo/táctil), helada (térmico) y silencio (ausencia de sonido)."
         },
-        { 
-            texto: "“Estudiando, trabajando, luchando, vencerás”. La acumulación de gerundios sin conjunción es:", 
-            opciones: ["Asíndeton", "Polisíndeton", "Gradación", "Elipsis"], 
-            correcta: "A", 
-            explicacion: "Asíndeton: omisión de nexos para dar rapidez y energía." 
+        {
+            texto: "“Estudiando, trabajando, luchando, vencerás”. La acumulación de gerundios sin conjunción es:",
+            opciones: ["Asíndeton", "Polisíndeton", "Gradación", "Elipsis"],
+            correcta: "A",
+            explicacion: "Asíndeton: omisión de nexos para dar rapidez y energía."
         }
     ];
 
-    let respuestasUsuario = {};
-    let nivelCompletado = false;
-    let puntajeObtenido = 0;
-    
-    let quizArea = document.getElementById('quizArea');
-    let nextBtn = document.getElementById('nextLevelBtn');
-    
-    // Detección de conexión
-    const statusDiv = document.getElementById('connStatus');
-    function actualizarEstadoConexion() {
-        if (navigator.onLine) {
-            statusDiv.innerHTML = "✅ Trabajando con conexión";
-            statusDiv.style.background = "rgba(0,100,0,0.7)";
-        } else {
-            statusDiv.innerHTML = "📴 Trabajando sin conexión";
-            statusDiv.style.background = "rgba(0,0,0,0.7)";
-        }
-    }
-    window.addEventListener('online', actualizarEstadoConexion);
-    window.addEventListener('offline', actualizarEstadoConexion);
-    actualizarEstadoConexion();
-    
+    let intentosFallidos = 0;
+    const quizArea = document.getElementById('quizArea');
+    const btnCalificar = document.getElementById('calificarBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const aiMessage = document.getElementById('aiMessage');
+    const resultadoPanel = document.getElementById('resultadoPanel');
+    const modalOverlay = document.getElementById('modalOverlay');
+
     function renderQuiz() {
         let html = `<form id="quizForm">`;
         preguntas.forEach((p, idx) => {
-            const letras = ['A','B','C','D'];
-            let respuestaGuardada = respuestasUsuario[idx] || '';
-            html += `<div class="question" id="question-${idx}">
-                        <div class="question-text">${idx+1}. ${p.texto}</div>
-                        <div class="options">`;
-            p.opciones.forEach((opt, optIdx) => { 
-                const letra = letras[optIdx]; 
-                html += `<label class="option">
-                            <input type="radio" name="q${idx}" value="${letra}" ${respuestaGuardada === letra ? 'checked' : ''}>
-                            <strong>${letra}.</strong> ${opt}
-                         </label>`;
+            html += `<div class="question"><div class="question-text">${idx+1}. ${p.texto}</div><div class="options">`;
+            p.opciones.forEach((opt, optIdx) => {
+                const letra = ['A','B','C','D'][optIdx];
+                html += `<label class="option"><input type="radio" name="q${idx}" value="${letra}"><strong>${letra}.</strong> ${opt}</label>`;
             });
-            html += `</div><div id="expli-${idx}" style="font-size:0.85rem; margin-top:8px;"></div></div>`;
+            html += `</div><div id="expli-${idx}" style="font-size:0.85rem; margin-top:8px; text-align:justify;"></div></div>`;
         });
-        html += `<div class="button-center">
-                    <button type="button" id="calificarBtn" class="btn-calificar">✅ Calificar respuestas</button>
-                 </div></form>`;
-        html += `<div id="resultadoPanel" class="result-panel"></div>`;
-        html += `<div id="aiMessage" class="ai-message">💡 Responde todas y presiona el botón centrado. 7/7 para desbloquear el nivel 10.</div>`;
+        html += `</form>`;
         quizArea.innerHTML = html;
-        
-        document.querySelectorAll('input[type="radio"]').forEach(radio => {
-            radio.addEventListener('change', (e) => {
-                const nameAttr = e.target.name;
-                const idx = parseInt(nameAttr.substring(1));
-                respuestasUsuario[idx] = e.target.value;
-                if (nivelCompletado) {
-                    nivelCompletado = false;
-                    puntajeObtenido = 0;
-                    const panelRes = document.getElementById('resultadoPanel');
-                    if (panelRes) {
-                        panelRes.innerHTML += `<div style="color:#ce1126; margin-top:8px;">⚠️ Cambiaste una respuesta, califica nuevamente.</div>`;
-                    }
-                    nextBtn.disabled = true;
-                    nextBtn.innerHTML = "🚀 Siguiente nivel (completa primero)";
-                    nextBtn.style.background = "#6c757d";
-                }
-            });
-        });
-        
-        document.getElementById('calificarBtn')?.addEventListener('click', () => calificarPreguntas());
-        
-        if (nivelCompletado) {
-            nextBtn.disabled = false;
-            nextBtn.innerHTML = "🎉 NIVEL COMPLETADO → Siguiente";
-            nextBtn.style.background = "#2b6e3c";
-        } else {
-            nextBtn.disabled = true;
-            nextBtn.innerHTML = "🚀 Siguiente nivel (completa primero)";
-            nextBtn.style.background = "#6c757d";
-        }
-        
-        if (puntajeObtenido === preguntas.length && nivelCompletado === true) {
-            preguntas.forEach((p, i) => {
-                const explDiv = document.getElementById(`expli-${i}`);
-                if (explDiv && respuestasUsuario[i] === p.correcta) {
-                    explDiv.innerHTML = `✅ Correcto. ${p.explicacion}`;
-                } else if (explDiv && respuestasUsuario[i] !== p.correcta) {
-                    explDiv.innerHTML = `❌ Incorrecto. Correcta: ${p.correcta}. ${p.explicacion}`;
-                }
-            });
-            const panelRes = document.getElementById('resultadoPanel');
-            if (panelRes) panelRes.innerHTML = `<h3 style="color:#002a8f">📊 Puntuación: ${preguntas.length}/${preguntas.length} (100%)</h3><p style="color:green;">✨ ¡Nivel completado! Puedes avanzar.</p>`;
-        }
     }
-    
-    function calificarPreguntas() {
+
+    btnCalificar.addEventListener('click', () => {
         let aciertos = 0;
         preguntas.forEach((p, idx) => {
-            const userResp = respuestasUsuario[idx];
-            const esCorrecto = (userResp === p.correcta);
-            if (esCorrecto) aciertos++;
+            const selected = document.querySelector(`input[name="q${idx}"]:checked`);
+            const userResp = selected ? selected.value : null;
             const explDiv = document.getElementById(`expli-${idx}`);
-            if (explDiv) {
-                if (userResp === undefined) {
-                    explDiv.innerHTML = `⚠️ Sin responder. Correcta: ${p.correcta}. ${p.explicacion}`;
-                } else if (esCorrecto) {
-                    explDiv.innerHTML = `✅ Correcto. ${p.explicacion}`;
-                } else {
-                    explDiv.innerHTML = `❌ Incorrecto. Correcta: ${p.correcta}. ${p.explicacion} Tu respuesta: ${userResp}`;
-                }
+            if (userResp === p.correcta) {
+                aciertos++;
+                explDiv.innerHTML = `<span style="color:green;">✅ Correcto. ${p.explicacion}</span>`;
+            } else {
+                explDiv.innerHTML = `<span style="color:#ce1126;">❌ Incorrecto. Correcta: ${p.correcta}. ${p.explicacion}</span>`;
             }
         });
-        
-        const total = preguntas.length;
-        const porcentaje = Math.round((aciertos/total)*100);
-        const panelResultado = document.getElementById('resultadoPanel');
-        const aiMsgDiv = document.getElementById('aiMessage');
-        
-        if (aciertos === total) {
-            panelResultado.innerHTML = `<h3 style="color:#002a8f">📊 Puntuación: ${aciertos}/${total} (${porcentaje}%)</h3>
-                                        <div style="background:#d4edda; padding:0.8rem; border-radius:1rem; margin-top:8px;">🏆 ¡NIVEL COMPLETADO! 🏆<br>Ya puedes avanzar al último nivel.</div>`;
-            aiMsgDiv.innerHTML = "🤖 ¡Fenomenal! Has superado el nivel 9. Usa el botón verde para ir al nivel 10 y finalizar.";
-            nextBtn.disabled = false;
-            nextBtn.innerHTML = "🎉 NIVEL COMPLETADO → Siguiente nivel";
-            nextBtn.style.background = "#2b6e3c";
-            nivelCompletado = true;
-            puntajeObtenido = aciertos;
+
+        resultadoPanel.style.display = 'block';
+        if (aciertos === preguntas.length) {
+            resultadoPanel.innerHTML = `<h3 style="color:#002a8f">📊 Puntuación: ${aciertos}/${preguntas.length} (100%)</h3><p style="color:green;">🏆 ¡Nivel completado! Ya puedes avanzar al Nivel 10.</p>`;
+            aiMessage.innerHTML = "🤖 ¡Excelente trabajo! Has dominado este nivel.";
+            btnCalificar.style.display = 'none';
+            nextBtn.style.display = 'inline-flex';
         } else {
-            panelResultado.innerHTML = `<h3 style="color:#002a8f">📊 Puntuación: ${aciertos}/${total} (${porcentaje}%)</h3>
-                                        <p>🔁 Necesitas ${total} aciertos. Revisa las explicaciones y vuelve a intentarlo.</p>`;
-            aiMsgDiv.innerHTML = `🤖 Obtuviste ${aciertos}/${total}. ¡Sigue practicando, estás cerca de completar todos los niveles!`;
-            nextBtn.disabled = true;
-            nextBtn.innerHTML = "🚀 Siguiente nivel (completa primero)";
-            nextBtn.style.background = "#6c757d";
-            nivelCompletado = false;
-            puntajeObtenido = aciertos;
+            intentosFallidos++;
+            resultadoPanel.innerHTML = `<h3 style="color:#002a8f">📊 Puntuación: ${aciertos}/${preguntas.length}</h3><p>🔁 Necesitas todas correctas. Vuelve a intentarlo.</p>`;
+            if (intentosFallidos >= 3) {
+                modalOverlay.classList.add('show');
+                aiMessage.innerHTML = `🤖 Has fallado 3 veces. Repasa el glosario y vuelve a intentarlo desde el menú inicial.`;
+            } else {
+                aiMessage.innerHTML = `🤖 Obtuviste ${aciertos}/${preguntas.length}. ¡Sigue intentando! Te quedan ${3 - intentosFallidos} intentos antes de la recomendación.`;
+            }
         }
-    }
-    
-    function irAlSiguienteNivel() {
-        if (nivelCompletado === true && puntajeObtenido === preguntas.length) {
-            window.location.href = 'Juego_10.html';
-        } else {
-            alert("Para avanzar, responde correctamente todas las preguntas y vuelve a calificar.");
-        }
-    }
-    
-    function adaptativeScreen() {
-        const w = window.innerWidth;
-        document.body.style.padding = w < 480 ? '0.6rem' : (w < 768 ? '1rem' : '1.5rem');
-        const questions = document.querySelectorAll('.question');
-        if (window.innerHeight < 550 && window.innerWidth > window.innerHeight) {
-            questions.forEach(q => q.style.marginBottom = '0.8rem');
-        } else {
-            questions.forEach(q => q.style.marginBottom = '1.5rem');
-        }
-    }
-    
-    window.addEventListener('resize', adaptativeScreen);
-    window.addEventListener('orientationchange', () => setTimeout(adaptativeScreen, 30));
-    
+    });
+
+    (function initClock() {
+        const timeTextEl = document.getElementById('timeText');
+        setInterval(() => {
+            const now = new Date();
+            timeTextEl.innerHTML = now.toLocaleString('es-VE', { timeZone: 'America/Caracas', hour12: true });
+        }, 1000);
+    })();
+
     renderQuiz();
-    adaptativeScreen();
-    
-    window.irAlSiguienteNivel = irAlSiguienteNivel;
 </script>
 </body>
 </html>

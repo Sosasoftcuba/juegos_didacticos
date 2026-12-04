@@ -4,254 +4,337 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
     <meta name="theme-color" content="#08182a">
-    <meta name="description" content="Página no encontrada · Sistema de Juegos Didácticos con IA.">
-    <title>404 · Página no encontrada · Sistema de Juegos Didácticos</title>
+    <title>Juego 1 · Figuras Literarias en José Martí</title>
     <style>
         /* ========== RESET Y VARIABLES ========== */
         *, *::before, *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
+            margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent;
         }
-
         :root {
-            --sky-50:  #f0f9ff;
-            --sky-100: #e0f2fe;
-            --sky-200: #bae6fd;
-            --sky-300: #7dd3fc;
-            --sky-400: #38bdf8;
-            --sky-500: #0ea5e9;
-            --sky-600: #0284c7;
-            --sky-700: #0369a1;
-            --ink-900: #0f172a;
-            --ink-700: #334155;
-            --ink-500: #64748b;
-            --ink-300: #cbd5e1;
-            --ink-100: #f1f5f9;
-            --white:   #ffffff;
-            --navy-900: #040d18;
-            --navy-800: #08182a;
-            --navy-700: #0e2b47;
+            --sky-50: #f0f9ff; --sky-100: #e0f2fe; --sky-200: #bae6fd; --sky-300: #7dd3fc;
+            --sky-400: #38bdf8; --sky-500: #0ea5e9; --sky-600: #0284c7; --sky-700: #0369a1;
+            --ink-900: #0f172a; --ink-700: #334155; --ink-500: #64748b; --ink-300: #cbd5e1;
+            --ink-100: #f1f5f9; --white: #ffffff;
+            --navy-900: #040d18; --navy-800: #08182a;
             --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.35);
             --shadow-lg: 0 18px 40px -12px rgba(0, 0, 0, 0.65);
             --shadow-sky: 0 12px 28px -8px rgba(14, 165, 233, 0.55);
             --radius: 1.25rem;
         }
-
         body {
-            background:
-                radial-gradient(circle at 15% 0%, #0e2b47 0%, transparent 45%),
-                radial-gradient(circle at 85% 100%, #082238 0%, transparent 40%),
-                linear-gradient(180deg, var(--navy-800) 0%, var(--navy-900) 100%);
-            background-attachment: fixed;
-            color: var(--ink-100);
-            font-family: 'Inter', 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
-            padding: clamp(0.75rem, 3vw, 1.5rem);
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            -webkit-font-smoothing: antialiased;
+            background: radial-gradient(circle at 15% 0%, #0e2b47 0%, transparent 45%), 
+                        radial-gradient(circle at 85% 100%, #082238 0%, transparent 40%), 
+                        linear-gradient(180deg, var(--navy-800) 0%, var(--navy-900) 100%);
+            background-attachment: fixed; color: var(--ink-100); font-family: 'Inter', 'Segoe UI', Roboto, sans-serif; 
+            padding: clamp(0.75rem, 3vw, 1.5rem); min-height: 100vh;
+            display: flex; flex-direction: column;
+        }
+        .master-container {
+            max-width: 900px; margin: 0 auto; width: 100%; flex: 1; display: flex; flex-direction: column;
         }
 
-        .error-container {
-            max-width: 640px;
-            width: 100%;
-            margin: 0 auto;
+        /* ========== CABECERA ========== */
+        .header {
+            border-radius: 2rem; overflow: hidden; box-shadow: var(--shadow-lg); 
+            border: 1px solid var(--sky-200); margin-bottom: 1.5rem; text-align: center;
         }
-
-        .error-card {
-            background: var(--white);
-            border-radius: 2rem;
-            overflow: hidden;
-            box-shadow: var(--shadow-lg);
-            border: 1px solid var(--sky-200);
-            text-align: center;
-        }
-
-        .error-head {
-            position: relative;
+        .header-head {
             background: linear-gradient(135deg, var(--sky-100) 0%, var(--sky-50) 100%);
-            border-bottom: 1px solid var(--sky-200);
-            padding: clamp(2rem, 6vw, 3rem) clamp(1.25rem, 5vw, 2.5rem) clamp(1.5rem, 4vw, 2rem);
-            overflow: hidden;
+            padding: clamp(1.5rem, 4vw, 2.4rem) clamp(1.25rem, 5vw, 3rem) clamp(1.1rem, 3vw, 1.6rem);
+            position: relative; overflow: hidden;
         }
-
-        .error-head::before {
-            content: '';
-            position: absolute;
-            top: -80px; right: -80px;
-            width: 260px; height: 260px;
-            background: radial-gradient(circle, var(--sky-200) 0%, transparent 70%);
-            opacity: 0.7;
-            pointer-events: none;
+        .header-head h1 { font-size: clamp(1.6rem, 5.5vw, 2.6rem); font-weight: 800; color: var(--ink-900); margin: 0; position: relative; z-index: 1;}
+        .header-head h1 span { color: var(--sky-600); }
+        .header-body {
+            background: var(--white); padding: clamp(0.9rem, 2.5vw, 1.3rem); text-align: center;
         }
+        .header-body p { font-size: clamp(0.92rem, 3vw, 1.05rem); color: var(--ink-500); margin: 0; }
 
-        .error-head::after {
-            content: '';
-            position: absolute;
-            bottom: -100px; left: -60px;
-            width: 300px; height: 300px;
-            background: radial-gradient(circle, var(--sky-100) 0%, transparent 70%);
-            opacity: 0.85;
-            pointer-events: none;
+        /* ========== MENÚ DE NAVEGACIÓN ========== */
+        .nav-bar {
+            background: var(--white); border-radius: 999px; padding: 0.4rem; 
+            box-shadow: var(--shadow-md); margin-bottom: 1.5rem; display: flex; 
+            justify-content: center; flex-wrap: wrap; gap: 0.25rem; border: 1px solid var(--sky-100);
         }
-
-        .error-head > * { position: relative; z-index: 1; }
-
-        .error-code {
-            font-size: clamp(4rem, 18vw, 7rem);
-            font-weight: 900;
-            line-height: 1;
-            color: var(--sky-500);
-            letter-spacing: -0.04em;
-            text-shadow: 0 4px 20px rgba(14, 165, 233, 0.3);
-            margin-bottom: 0.5rem;
+        .nav-link {
+            color: var(--ink-700); text-decoration: none; font-weight: 600; font-size: 0.9rem;
+            padding: 0.55rem 1.2rem; border-radius: 999px; transition: 0.2s;
+            display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap;
         }
+        .nav-link:hover { background: var(--sky-50); color: var(--sky-700); }
+        .nav-link.active { background: var(--sky-500); color: var(--white); box-shadow: var(--shadow-sky); }
 
-        .error-title {
-            font-size: clamp(1.2rem, 4vw, 1.6rem);
-            font-weight: 800;
-            color: var(--ink-900);
-            margin-bottom: 0.5rem;
+        /* ========== TOOLBAR (Reloj y Botones) ========== */
+        .toolbar {
+            display: flex; justify-content: space-between; align-items: center; 
+            flex-wrap: wrap; gap: 0.75rem; margin-bottom: 2rem;
         }
-
-        .error-subtitle {
-            font-size: clamp(0.9rem, 2.5vw, 1rem);
-            color: var(--ink-500);
-            line-height: 1.5;
-            max-width: 480px;
-            margin: 0 auto;
+        .toolbar-left {
+            display: flex; align-items: center; flex-wrap: wrap; gap: 0.75rem 1.25rem;
         }
-
-        .error-body {
-            padding: clamp(1.5rem, 4vw, 2rem) clamp(1.25rem, 5vw, 2.5rem) clamp(1.75rem, 4.5vw, 2.5rem);
+        .toolbar-info {
+            display: flex; align-items: center; gap: 0.5rem; font-size: 0.85rem; color: var(--sky-200);
         }
-
-        .error-icon {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            display: block;
+        .toolbar-info strong { color: var(--sky-300); font-weight: 700; }
+        .toolbar-time {
+            display: flex; align-items: center; gap: 0.4rem; font-size: 0.82rem;
+            color: var(--sky-200); font-variant-numeric: tabular-nums; white-space: nowrap;
         }
+        .sync-internet { color: #86efac; }
+        .sync-local { color: #fca5a5; }
 
-        .error-message {
-            font-size: 0.95rem;
-            color: var(--ink-700);
-            line-height: 1.6;
-            margin-bottom: 1.5rem;
-        }
-
-        .error-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            justify-content: center;
-        }
-
-        .btn {
-            font-family: inherit;
-            font-weight: 600;
-            font-size: 0.9rem;
-            border: none;
+        /* ========== BOTÓN DE DESCARGA ANDROID ========== */
+        .btn-download-apk {
+            background: #10b981; /* Verde */
+            color: white;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 0.6rem 1.2rem;
             border-radius: 999px;
-            padding: 0.75rem 1.5rem;
-            cursor: pointer;
-            transition: transform 0.15s, box-shadow 0.15s, background 0.15s, border-color 0.15s, color 0.15s;
             display: inline-flex;
             align-items: center;
             gap: 0.4rem;
-            text-decoration: none;
-            touch-action: manipulation;
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .btn-download-apk:hover {
+            background: #059669;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(16, 185, 129, 0.6);
+        }
+        .btn-download-apk:active {
+            transform: scale(0.96);
         }
 
-        .btn:active { transform: scale(0.96); }
-
-        .btn-primary {
-            background: var(--sky-500);
-            color: var(--white);
-            box-shadow: var(--shadow-sky);
+        /* ========== FLASHCARD (PORTADA) ========== */
+        .scene {
+            width: 100%; max-width: 750px; perspective: 1800px; margin: 0 auto 2rem auto;
         }
-        .btn-primary:hover { background: var(--sky-600); }
-
-        .btn-ghost {
-            background: var(--white);
-            color: var(--ink-700);
-            border: 1.5px solid var(--ink-300);
+        .flashcard {
+            width: 100%; min-height: 520px; position: relative;
+            transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+            transform-style: preserve-3d; border-radius: 2rem; box-shadow: var(--shadow-lg);
+            cursor: pointer;
         }
-        .btn-ghost:hover {
-            border-color: var(--sky-400);
-            color: var(--sky-600);
-            background: var(--sky-50);
+        .flashcard.flipped { transform: rotateY(180deg); }
+        .front, .back {
+            position: absolute; width: 100%; min-height: 520px; backface-visibility: hidden;
+            border-radius: 2rem; background: var(--white); padding: 2rem 1.8rem;
+            display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+            border: 2px solid var(--sky-200);
         }
-
-        .error-footer {
-            margin-top: 1.5rem;
-            padding-top: 1.5rem;
-            border-top: 1px dashed var(--ink-300);
-            font-size: 0.8rem;
-            color: var(--ink-500);
-            line-height: 1.6;
+        .front { transform: rotateY(0deg); }
+        .back { transform: rotateY(180deg); background: var(--sky-50); justify-content: space-evenly; }
+        
+        .titulo-flash { font-size: clamp(1.4rem, 6vw, 2.2rem); font-weight: 800; color: var(--sky-600); margin-bottom: 1.5rem; border-bottom: 3px solid var(--sky-300); padding-bottom: 0.3rem; }
+        .descripcion { font-size: clamp(1rem, 4vw, 1.3rem); color: var(--ink-700); line-height: 1.5; margin: 1.2rem 0; font-weight: 500; }
+        .descripcion strong { color: var(--sky-600); }
+        
+        .creditos { background: var(--sky-100); border-radius: 1.2rem; padding: 1rem; margin: 1.2rem 0; font-size: 0.9rem; color: var(--ink-900); border-left: 5px solid var(--sky-500); text-align: left; width: 100%; max-width: 400px; }
+        .creditos p { margin: 0.4rem 0; }
+        .email { font-family: monospace; font-weight: bold; background: white; display: inline-block; padding: 0.2rem 0.8rem; border-radius: 30px; margin-top: 0.3rem; font-size: 0.8rem; }
+        
+        .presionar-texto { margin-top: 1.5rem; font-size: 0.9rem; color: var(--sky-700); font-weight: bold; background: rgba(14, 165, 233, 0.1); display: inline-block; padding: 0.5rem 1.2rem; border-radius: 60px; }
+        
+        .btn-group { display: flex; flex-direction: column; gap: 1rem; margin: 1rem 0; width: 100%; max-width: 300px; }
+        .btn { border: none; padding: 0.9rem 1.2rem; font-size: 1.1rem; font-weight: bold; border-radius: 60px; cursor: pointer; text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px; transition: 0.2s; box-shadow: var(--shadow-md); }
+        .btn-start { background: var(--sky-500); color: white; }
+        .btn-start:hover { background: var(--sky-600); transform: scale(1.02); }
+        .btn-menu { background: white; color: var(--sky-600); border: 2px solid var(--sky-500); }
+        .btn-menu:hover { background: var(--sky-50); transform: scale(1.02); }
+        
+        .back h2 { color: var(--sky-600); margin-bottom: 0.5rem; font-size: 1.5rem; }
+        
+        /* ========== FOOTER ========== */
+        footer {
+            margin-top: auto; padding: 1.5rem 1rem; text-align: center; color: var(--sky-200);
+            font-size: clamp(0.75rem, 2.8vw, 0.85rem); border-top: 1px solid rgba(125, 211, 252, 0.2); line-height: 1.7;
         }
+        footer a { color: var(--sky-300); text-decoration: none; font-weight: 600; }
+        footer a:hover { color: var(--white); text-decoration: underline; }
 
-        .error-footer a {
-            color: var(--sky-600);
-            text-decoration: none;
-            font-weight: 600;
-        }
-        .error-footer a:hover { text-decoration: underline; }
-
-        .brand-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: var(--sky-500);
-            color: var(--white);
-            padding: 0.35rem 1rem;
-            border-radius: 999px;
-            font-size: 0.72rem;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            margin-bottom: 1rem;
-            box-shadow: var(--shadow-sky);
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                transition-duration: 0.01ms !important;
-                animation-duration: 0.01ms !important;
-            }
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 550px) {
+            .front, .back { padding: 1.5rem; min-height: 480px; }
+            .nav-link { flex: 1 1 auto; justify-content: center; font-size: 0.82rem; padding: 0.5rem; }
+            .toolbar { flex-direction: column; align-items: stretch; }
+            .btn-download-apk { justify-content: center; margin-top: 10px; }
         }
     </style>
 </head>
 <body>
-    <div class="error-container">
-        <div class="error-card">
-            <div class="error-head">
-                <span class="brand-badge">🎓 Sistema de Juegos · IA</span>
-                <div class="error-code">404</div>
-                <h1 class="error-title">Página no encontrada</h1>
-                <p class="error-subtitle">El enlace que buscas no existe, ha sido movido o está temporalmente fuera de servicio.</p>
+<div class="master-container">
+
+    <!-- CABECERA -->
+    <header class="header">
+        <div class="header-head">
+            <h1>📖 Figuras Literarias <span>en José Martí</span></h1>
+        </div>
+        <div class="header-body">
+            <p>🎓 Juego interactivo didáctico para docentes y escolares</p>
+        </div>
+    </header>
+
+    <!-- MENÚ DE NAVEGACIÓN -->
+    <nav class="nav-bar" aria-label="Navegación principal">
+        <a href="../index.html" class="nav-link">🏠 Inicio Portal</a>
+        <a href="../glosario.html" class="nav-link">📚 Glosario</a>
+        <a href="../acerca-de.html" class="nav-link">ℹ️ Acerca de</a>
+        <a href="../contacto.html" class="nav-link">✉️ Contacto</a>
+    </nav>
+
+    <!-- TOOLBAR CON RELOJ Y BOTÓN DE DESCARGA -->
+    <div class="toolbar">
+        <div class="toolbar-left">
+            <div class="toolbar-info">
+                🎮 <strong>Juego 1</strong> · 10 niveles
             </div>
-            <div class="error-body">
-                <span class="error-icon" aria-hidden="true">🧭</span>
-                <p class="error-message">
-                    No te preocupes: puedes regresar al menú principal y continuar explorando los <strong>20 juegos didácticos</strong> o consultar el <strong>glosario académico</strong>.
-                </p>
-                <div class="error-actions">
-                    <a href="../index.html" class="btn btn-primary">
-                        🏠 Volver al inicio
-                    </a>
-                    <a href="../glosario.html" class="btn btn-ghost">
-                        📚 Ir al glosario
-                    </a>
+            <div class="toolbar-time" id="toolbarTime" title="Hora de Caracas">
+                <span class="time-icon">🕐</span>
+                <span id="timeText">Cargando hora...</span>
+            </div>
+        </div>
+        
+        <!-- BOTÓN DE DESCARGA ANDROID -->
+        <a href="./download/Juego_didactico_1.apk" download class="btn-download-apk" title="Descargar App para Android">
+            📥 Descargar App Android
+        </a>
+    </div>
+
+    <!-- PORTADA FLASHCARD -->
+    <div class="scene" id="scene">
+        <div class="flashcard" id="flashcard">
+            <!-- CARA FRONTAL -->
+            <div class="front">
+                <div class="titulo-flash">📖 Juego interactivo didáctico</div>
+                <div class="descripcion">
+                    Profundización de conocimientos<br>
+                    para docentes y escolares
                 </div>
-                <div class="error-footer">
-                    <p>¿Crees que es un error? Escríbenos a <a href="mailto:sosasoftcuba@gmail.com">sosasoftcuba@gmail.com</a> o visita nuestros <a href="https://www.facebook.com/sosasoftcuba.cu" target="_blank" rel="noopener">foros en línea</a>.</p>
+                <div class="creditos">
+                    <p>🎨 <strong>Diseño gráfico:</strong> Ricardo González Sosa</p>
+                    <p>📚 <strong>Contenido:</strong> Claudia Peña Hechavarría</p>
+                    <p>📧 <strong>Contacto:</strong> <span class="email">penac@gmail.com</span></p>
                 </div>
+                <div class="presionar-texto">
+                    👆 Presiona para continuar...
+                </div>
+                <footer style="margin-top: 1rem; color: #64748b; border: none; font-size: 0.75rem;">Figuras literarias · José Martí · Modo offline</footer>
+            </div>
+
+            <!-- CARA TRASERA -->
+            <div class="back">
+                <h2>✨ Menú del Juego ✨</h2>
+                <div class="btn-group">
+                    <a href="Juego_01.html" class="btn btn-start">🎮 COMENZAR</a>
+                    <a href="../index.html" class="btn btn-menu">🏠 Volver al portal</a>
+                </div>
+                <p style="margin-top: 1rem; font-size: 0.85rem; color: #64748b;">Al completar todos los niveles podrás volver a jugar desde aquí.</p>
+                <footer style="margin-top: 1rem; color: #64748b; border: none; font-size: 0.75rem;">Serie educativa · Desafíos martianos</footer>
             </div>
         </div>
     </div>
+
+    <!-- FOOTER PRINCIPAL -->
+    <footer>
+        <p>🇨🇺 Proyecto Sectorial · Simulación de Inteligencia Artificial como apoyo al aprendizaje</p>
+        <p>MSc. Claudia María de los Santos · <a href="https://www.facebook.com/sosasoftcuba.cu" target="_blank" rel="noopener">Foros en Línea</a></p>
+    </footer>
+
+</div>
+
+<script>
+    // ========== RELOJ: HORA LOCAL + SINCRONIZACIÓN ==========
+    (function initClock() {
+        const timeTextEl = document.getElementById('timeText');
+        if (!timeTextEl) return;
+
+        let offsetMs = 0;
+        let isSynced = false;
+        let hasFailed = false;
+
+        function formatCaracas(date) {
+            try {
+                const f = new Intl.DateTimeFormat('es-VE', {
+                    timeZone: 'America/Caracas', weekday: 'long', day: '2-digit', month: 'long', year: 'numeric',
+                    hour: '2-digit', minute: '2-digit', hour12: true
+                });
+                const formatted = f.format(date);
+                return 'Hoy es: ' + formatted.charAt(0).toUpperCase() + formatted.slice(1);
+            } catch (e) {
+                return 'Hoy es: ' + date.toLocaleString();
+            }
+        }
+
+        function updateDisplay() {
+            const now = new Date(Date.now() + offsetMs);
+            let estado = isSynced ? 'Hora Internet' : 'Hora Local';
+            let claseColor = isSynced ? 'sync-internet' : 'sync-local';
+            timeTextEl.innerHTML = `${formatCaracas(now)} <span class="${claseColor}">(${estado})</span>`;
+        }
+
+        updateDisplay();
+        setInterval(updateDisplay, 1000);
+
+        async function fetchTime(url, parseFn) {
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 5000);
+            try {
+                const res = await fetch(url, { signal: controller.signal, headers: { 'Accept': 'application/json' } });
+                clearTimeout(timeoutId);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+                const date = parseFn(data);
+                if (isNaN(date.getTime())) throw new Error('Invalid date');
+                return date;
+            } catch (err) {
+                clearTimeout(timeoutId);
+                throw err;
+            }
+        }
+
+        const servers = [
+            { url: 'https://timeapi.io/api/Time/current/zone?timeZone=America/Caracas', parse: d => new Date(d.dateTime) },
+            { url: 'https://time.now/developer/api/time?timezone=America/Caracas', parse: d => new Date(d.datetime) }
+        ];
+
+        async function syncClock() {
+            if (isSynced || hasFailed) return;
+            try {
+                const serverDate = await Promise.any(servers.map(s => fetchTime(s.url, s.parse)));
+                offsetMs = serverDate.getTime() - Date.now();
+                isSynced = true;
+                updateDisplay();
+            } catch (err) {
+                hasFailed = true;
+                updateDisplay();
+            }
+        }
+        syncClock();
+    })();
+
+    // ========== LÓGICA DE LA FLASHCARD ==========
+    const flashcard = document.getElementById('flashcard');
+    let flipped = false;
+
+    // Voltear al hacer clic en la parte frontal
+    flashcard.addEventListener('click', (e) => {
+        if (e.target.closest('.btn')) return; // Evitar voltear si clican los botones traseros
+        if (!flipped) {
+            flashcard.classList.add('flipped');
+            flipped = true;
+        }
+    });
+
+    // Verificar si ya hay progreso guardado
+    window.addEventListener('DOMContentLoaded', () => {
+        const maxCompletado = localStorage.getItem('juego1_max_completado');
+        if (maxCompletado && parseInt(maxCompletado) > 0) {
+            // Opcional: Si ya jugó antes, podrías auto-voltear o cambiar el texto del botón
+        }
+    });
+</script>
 </body>
 </html>
