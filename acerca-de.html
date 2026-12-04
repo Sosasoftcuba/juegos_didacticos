@@ -4,8 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
     <meta name="theme-color" content="#08182a">
-    <meta name="description" content="Página no encontrada · Sistema de Juegos Didácticos con IA.">
-    <title>404 · Página no encontrada · Sistema de Juegos Didácticos</title>
+    <meta name="description" content="Acerca de: Sistema de Juegos Didácticos con IA para Escuelas Pedagógicas.">
+    <title>Acerca de · Juegos Didácticos</title>
+
+    <!-- FAVICON Y LOGO -->
+    <link rel="icon" type="image/png" href="imagen/favicon.png">
+    <link rel="apple-touch-icon" href="imagen/logo.png">
+
     <style>
         /* ========== RESET Y VARIABLES ========== */
         *, *::before, *::after {
@@ -39,6 +44,8 @@
             --radius: 1.25rem;
         }
 
+        html { scroll-behavior: smooth; }
+
         body {
             background:
                 radial-gradient(circle at 15% 0%, #0e2b47 0%, transparent 45%),
@@ -49,157 +56,34 @@
             font-family: 'Inter', 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
             padding: clamp(0.75rem, 3vw, 1.5rem);
             min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
             -webkit-font-smoothing: antialiased;
         }
 
-        .error-container {
-            max-width: 640px;
-            width: 100%;
+        .master-container {
+            max-width: 1000px;
             margin: 0 auto;
         }
 
-        .error-card {
-            background: var(--white);
+        /* ========== CABECERA DEL SITIO ========== */
+        .header {
+            position: relative;
             border-radius: 2rem;
             overflow: hidden;
             box-shadow: var(--shadow-lg);
             border: 1px solid var(--sky-200);
-            text-align: center;
-        }
-
-        .error-head {
-            position: relative;
-            background: linear-gradient(135deg, var(--sky-100) 0%, var(--sky-50) 100%);
-            border-bottom: 1px solid var(--sky-200);
-            padding: clamp(2rem, 6vw, 3rem) clamp(1.25rem, 5vw, 2.5rem) clamp(1.5rem, 4vw, 2rem);
-            overflow: hidden;
-        }
-
-        .error-head::before {
-            content: '';
-            position: absolute;
-            top: -80px; right: -80px;
-            width: 260px; height: 260px;
-            background: radial-gradient(circle, var(--sky-200) 0%, transparent 70%);
-            opacity: 0.7;
-            pointer-events: none;
-        }
-
-        .error-head::after {
-            content: '';
-            position: absolute;
-            bottom: -100px; left: -60px;
-            width: 300px; height: 300px;
-            background: radial-gradient(circle, var(--sky-100) 0%, transparent 70%);
-            opacity: 0.85;
-            pointer-events: none;
-        }
-
-        .error-head > * { position: relative; z-index: 1; }
-
-        .error-code {
-            font-size: clamp(4rem, 18vw, 7rem);
-            font-weight: 900;
-            line-height: 1;
-            color: var(--sky-500);
-            letter-spacing: -0.04em;
-            text-shadow: 0 4px 20px rgba(14, 165, 233, 0.3);
-            margin-bottom: 0.5rem;
-        }
-
-        .error-title {
-            font-size: clamp(1.2rem, 4vw, 1.6rem);
-            font-weight: 800;
-            color: var(--ink-900);
-            margin-bottom: 0.5rem;
-        }
-
-        .error-subtitle {
-            font-size: clamp(0.9rem, 2.5vw, 1rem);
-            color: var(--ink-500);
-            line-height: 1.5;
-            max-width: 480px;
-            margin: 0 auto;
-        }
-
-        .error-body {
-            padding: clamp(1.5rem, 4vw, 2rem) clamp(1.25rem, 5vw, 2.5rem) clamp(1.75rem, 4.5vw, 2.5rem);
-        }
-
-        .error-icon {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            display: block;
-        }
-
-        .error-message {
-            font-size: 0.95rem;
-            color: var(--ink-700);
-            line-height: 1.6;
             margin-bottom: 1.5rem;
         }
 
-        .error-actions {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.75rem;
-            justify-content: center;
+        .header-head {
+            position: relative;
+            background: linear-gradient(135deg, var(--sky-100) 0%, var(--sky-50) 100%);
+            border-bottom: 1px solid var(--sky-200);
+            padding: clamp(1.5rem, 4vw, 2.4rem) clamp(1.25rem, 5vw, 3rem) clamp(1.1rem, 3vw, 1.6rem);
+            text-align: center;
+            overflow: hidden;
         }
 
-        .btn {
-            font-family: inherit;
-            font-weight: 600;
-            font-size: 0.9rem;
-            border: none;
-            border-radius: 999px;
-            padding: 0.75rem 1.5rem;
-            cursor: pointer;
-            transition: transform 0.15s, box-shadow 0.15s, background 0.15s, border-color 0.15s, color 0.15s;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            text-decoration: none;
-            touch-action: manipulation;
-        }
-
-        .btn:active { transform: scale(0.96); }
-
-        .btn-primary {
-            background: var(--sky-500);
-            color: var(--white);
-            box-shadow: var(--shadow-sky);
-        }
-        .btn-primary:hover { background: var(--sky-600); }
-
-        .btn-ghost {
-            background: var(--white);
-            color: var(--ink-700);
-            border: 1.5px solid var(--ink-300);
-        }
-        .btn-ghost:hover {
-            border-color: var(--sky-400);
-            color: var(--sky-600);
-            background: var(--sky-50);
-        }
-
-        .error-footer {
-            margin-top: 1.5rem;
-            padding-top: 1.5rem;
-            border-top: 1px dashed var(--ink-300);
-            font-size: 0.8rem;
-            color: var(--ink-500);
-            line-height: 1.6;
-        }
-
-        .error-footer a {
-            color: var(--sky-600);
-            text-decoration: none;
-            font-weight: 600;
-        }
-        .error-footer a:hover { text-decoration: underline; }
+        .header-head .header-content { position: relative; z-index: 1; }
 
         .brand-badge {
             display: inline-flex;
@@ -209,49 +93,316 @@
             color: var(--white);
             padding: 0.35rem 1rem;
             border-radius: 999px;
-            font-size: 0.72rem;
+            font-size: 0.78rem;
             font-weight: 700;
             letter-spacing: 0.04em;
             text-transform: uppercase;
             margin-bottom: 1rem;
             box-shadow: var(--shadow-sky);
+            border: 2px solid #000;
         }
 
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                transition-duration: 0.01ms !important;
-                animation-duration: 0.01ms !important;
-            }
+        .brand-badge .dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--white);
+        }
+
+        .header h1 {
+            font-size: clamp(1.6rem, 5.5vw, 2.6rem);
+            font-weight: 800;
+            line-height: 1.15;
+            color: var(--ink-900);
+            margin: 0;
+        }
+
+        .header-body {
+            background: var(--white);
+            padding: clamp(0.9rem, 2.5vw, 1.3rem) clamp(1.25rem, 5vw, 3rem);
+            text-align: center;
+        }
+
+        .header-body p {
+            font-size: clamp(0.92rem, 3vw, 1.05rem);
+            color: var(--ink-500);
+            margin: 0;
+            line-height: 1.55;
+        }
+
+        /* ========== MENÚ DE NAVEGACIÓN ========== */
+        .nav-bar {
+            background: var(--white);
+            border-radius: 999px;
+            padding: 0.4rem;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+            border: 2px solid #000;
+        }
+
+        .nav-link {
+            color: var(--ink-700);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.55rem 1.2rem;
+            border-radius: 999px;
+            transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            background: var(--sky-50);
+            color: var(--sky-700);
+        }
+
+        .nav-link.active {
+            background: var(--sky-500);
+            color: var(--white);
+            box-shadow: var(--shadow-sky);
+            border: 2px solid #000;
+        }
+
+        /* ========== PANEL PRINCIPAL ========== */
+        .content-panel {
+            background: var(--white);
+            border-radius: 2rem;
+            padding: clamp(1.5rem, 4vw, 2.5rem);
+            box-shadow: var(--shadow-lg);
+            border: 2px solid #000;
+            color: var(--ink-900);
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--sky-700);
+            border-bottom: 2px solid #000;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.2rem;
+            margin-top: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .section-title:first-child {
+            margin-top: 0;
+        }
+
+        /* ========== TEXTO Y TARJETAS ========== */
+        .text-block {
+            font-size: 1rem;
+            color: var(--ink-700);
+            line-height: 1.7;
+            text-align: justify;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .info-card {
+            background: #f8fafc;
+            border: 2px solid #000;
+            border-radius: 1rem;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            background: var(--sky-50);
+        }
+
+        .info-card h3 {
+            font-size: 1.1rem;
+            color: var(--sky-600);
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .info-card p {
+            font-size: 0.9rem;
+            color: var(--ink-700);
+            line-height: 1.6;
+            text-align: justify;
+        }
+
+        .credits-list {
+            list-style: none;
+            font-size: 0.95rem;
+            color: var(--ink-700);
+            line-height: 1.8;
+        }
+
+        .credits-list li {
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: baseline;
+            gap: 0.5rem;
+        }
+
+        .credits-list strong {
+            color: var(--ink-900);
+        }
+
+        /* ========== BOTÓN VOLVER ========== */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+
+        .btn {
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 1rem;
+            border: 2px solid #000;
+            border-radius: 999px;
+            padding: 0.8rem 2rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: 0.2s;
+            box-shadow: var(--shadow-md);
+            background: var(--sky-500);
+            color: var(--white);
+        }
+
+        .btn:hover {
+            background: var(--sky-600);
+            transform: scale(1.02);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            margin-top: 2.5rem;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            color: var(--sky-200);
+            font-size: clamp(0.75rem, 2.8vw, 0.85rem);
+            border-top: 1px solid rgba(125, 211, 252, 0.2);
+            line-height: 1.7;
+        }
+
+        footer a {
+            color: var(--sky-300);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        footer a:hover { color: var(--white); text-decoration: underline; }
+
+        @media (max-width: 600px) {
+            .info-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
-    <div class="error-container">
-        <div class="error-card">
-            <div class="error-head">
-                <span class="brand-badge">🎓 Sistema de Juegos · IA</span>
-                <div class="error-code">404</div>
-                <h1 class="error-title">Página no encontrada</h1>
-                <p class="error-subtitle">El enlace que buscas no existe, ha sido movido o está temporalmente fuera de servicio.</p>
-            </div>
-            <div class="error-body">
-                <span class="error-icon" aria-hidden="true">🧭</span>
-                <p class="error-message">
-                    No te preocupes: puedes regresar al menú principal y continuar explorando los <strong>20 juegos didácticos</strong> o consultar el <strong>glosario académico</strong>.
-                </p>
-                <div class="error-actions">
-                    <a href="index.html" class="btn btn-primary">
-                        🏠 Volver al inicio
-                    </a>
-                    <a href="glosario.html" class="btn btn-ghost">
-                        📚 Ir al glosario
-                    </a>
-                </div>
-                <div class="error-footer">
-                    <p>¿Crees que es un error? Escríbenos a <a href="mailto:sosasoftcuba@gmail.com">sosasoftcuba@gmail.com</a> o visita nuestros <a href="https://www.facebook.com/sosasoftcuba.cu" target="_blank" rel="noopener">foros en línea</a>.</p>
-                </div>
+<div class="master-container">
+
+    <header class="header">
+        <div class="header-head">
+            <div class="header-content">
+                <span class="brand-badge">
+                    <span class="dot"></span> Información del Proyecto
+                </span>
+                <h1>ℹ️ Acerca de este Sistema</h1>
             </div>
         </div>
-    </div>
+        <div class="header-body">
+            <p>Conoce el propósito, la tecnología y el equipo detrás de la plataforma de Juegos Didácticos.</p>
+        </div>
+    </header>
+
+    <!-- MENÚ DE NAVEGACIÓN SUPERIOR -->
+    <nav class="nav-bar" aria-label="Navegación principal">
+        <a href="index.html" class="nav-link">🏠 Inicio</a>
+        <a href="glosario.html" class="nav-link">📚 Glosario</a>
+        <a href="acerca-de.html" class="nav-link active">ℹ️ Acerca de</a>
+        <a href="contacto.html" class="nav-link">✉️ Contacto</a>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="content-panel">
+        
+        <h2 class="section-title">🎯 Nuestro Propósito</h2>
+        <p class="text-block">
+            El <strong>Sistema de Juegos Didácticos</strong> es una plataforma educativa interactiva diseñada para apoyar el proceso de enseñanza y aprendizaje en las Escuelas Pedagógicas. Nace con la visión de transformar la manera en que los estudiantes se relacionan con las asignaturas de <strong>Lengua Española</strong> e <strong>Historia de Cuba</strong>, combinando la riqueza de la literatura cubana con las mecánicas de juego modernas.
+        </p>
+        <p class="text-block">
+            A través de 20 juegos interactivos que abarcan desde sopas de letras hasta simulaciones de debate con Inteligencia Artificial, buscamos que el conocimiento se construya de forma amena, significativa y contextualizada, fortaleciendo la identidad cultural y el amor por el patrimonio literario e histórico de nuestra nación.
+        </p>
+
+        <h2 class="section-title">🚀 Tecnología e Innovación</h2>
+        <div class="info-grid">
+            <div class="info-card">
+                <h3>🧠 Simulación de IA</h3>
+                <p>Los juegos incorporan lógica de retroalimentación automática, simulando el comportamiento de un tutor inteligente que guía y orienta al estudiante a lo largo de su proceso de aprendizaje.</p>
+            </div>
+            <div class="info-card">
+                <h3>📱 Diseño Adaptativo</h3>
+                <p>La plataforma está optimizada para funcionar fluidamente tanto en computadoras de escritorio como en dispositivos móviles, garantizando el acceso desde cualquier lugar.</p>
+            </div>
+            <div class="info-card">
+                <h3>🌐 Modo Offline</h3>
+                <p>Pensando en la conectividad variable, los juegos permiten ser ejecutados localmente sin necesidad de una conexión permanente a internet, asegurando la continuidad educativa.</p>
+            </div>
+        </div>
+
+        <h2 class="section-title">👩‍🏫 Créditos y Autoría</h2>
+        <p class="text-block">
+            Este proyecto es el resultado del esfuerzo conjunto por elevar la calidad educativa. A continuación, se reconocen los responsables de su creación y desarrollo:
+        </p>
+        <ul class="credits-list">
+            <li>📚 <strong>Contenido y Guion Pedagógico:</strong> MSc. Claudia Peña Hechavarría</li>
+            <li>🎨 <strong>Diseño Gráfico y Desarrollo Web:</strong> Ricardo González Sosa (SosaSoftCuba)</li>
+            <li>💻 <strong>Programación y Lógica de Juegos:</strong> Equipo de Desarrollo de SosaSoftCuba</li>
+            <li>🏫 <strong>Institución:</strong> Escuelas Pedagógicas · Proyecto Sectorial</li>
+        </ul>
+
+        <h2 class="section-title">📬 Contáctanos</h2>
+        <p class="text-block">
+            Si deseas obtener más información sobre el proyecto, reportar algún error o sugerir mejoras, puedes comunicarte a través de nuestra sección de <strong>Contacto</strong> o visitar nuestros foros en línea. ¡Tu opinión es muy valiosa para nosotros!
+        </p>
+
+        <!-- BOTÓN VOLVER -->
+        <div class="btn-group">
+            <a href="index.html" class="btn">🏠 Volver al Inicio</a>
+        </div>
+    </main>
+
+    <!-- MENÚ DE NAVEGACIÓN INFERIOR -->
+    <nav class="nav-bar" aria-label="Navegación secundaria" style="margin-top: 0; margin-bottom: 0;">
+        <a href="index.html" class="nav-link">🏠 Inicio</a>
+        <a href="glosario.html" class="nav-link">📚 Glosario</a>
+        <a href="acerca-de.html" class="nav-link active">ℹ️ Acerca de</a>
+        <a href="contacto.html" class="nav-link">✉️ Contacto</a>
+    </nav>
+
+    <footer>
+        <p>Juegos Didácticos como apoyo al sistema de enseñanza y aprendizaje. Derechos reservados.</p>
+        <p>MSc. Claudia Peña Hechavarría · <a href="https://www.facebook.com/sosasoftcuba.cu" target="_blank" rel="noopener">Foros en Línea</a></p>
+    </footer>
+</div>
 </body>
 </html>

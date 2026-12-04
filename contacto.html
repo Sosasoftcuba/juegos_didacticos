@@ -4,8 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
     <meta name="theme-color" content="#08182a">
-    <meta name="description" content="Contacto · Sistema de Juegos Didácticos con IA.">
-    <title>Contacto · Sistema de Juegos Didácticos con IA</title>
+    <meta name="description" content="Contacto e información de soporte para los Juegos Didácticos.">
+    <title>Contacto · Juegos Didácticos</title>
+
+    <!-- FAVICON Y LOGO -->
+    <link rel="icon" type="image/png" href="imagen/favicon.png">
+    <link rel="apple-touch-icon" href="imagen/logo.png">
+
     <style>
         /* ========== RESET Y VARIABLES ========== */
         *, *::before, *::after {
@@ -32,10 +37,14 @@
             --white:   #ffffff;
             --navy-900: #040d18;
             --navy-800: #08182a;
+            --navy-700: #0e2b47;
             --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.35);
             --shadow-lg: 0 18px 40px -12px rgba(0, 0, 0, 0.65);
+            --shadow-sky: 0 12px 28px -8px rgba(14, 165, 233, 0.55);
             --radius: 1.25rem;
         }
+
+        html { scroll-behavior: smooth; }
 
         body {
             background:
@@ -50,9 +59,12 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        .master-container { max-width: 900px; margin: 0 auto; }
+        .master-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
 
-        /* CABECERA */
+        /* ========== CABECERA DEL SITIO ========== */
         .header {
             position: relative;
             border-radius: 2rem;
@@ -61,133 +73,369 @@
             border: 1px solid var(--sky-200);
             margin-bottom: 1.5rem;
         }
+
         .header-head {
             position: relative;
             background: linear-gradient(135deg, var(--sky-100) 0%, var(--sky-50) 100%);
             border-bottom: 1px solid var(--sky-200);
-            padding: 2rem;
+            padding: clamp(1.5rem, 4vw, 2.4rem) clamp(1.25rem, 5vw, 3rem) clamp(1.1rem, 3vw, 1.6rem);
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .header-head .header-content { position: relative; z-index: 1; }
+
+        .brand-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--sky-500);
+            color: var(--white);
+            padding: 0.35rem 1rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow-sky);
+            border: 2px solid #000;
+        }
+
+        .brand-badge .dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--white);
+        }
+
+        .header h1 {
+            font-size: clamp(1.6rem, 5.5vw, 2.6rem);
+            font-weight: 800;
+            line-height: 1.15;
+            color: var(--ink-900);
+            margin: 0;
+        }
+
+        .header-body {
+            background: var(--white);
+            padding: clamp(0.9rem, 2.5vw, 1.3rem) clamp(1.25rem, 5vw, 3rem);
             text-align: center;
         }
-        .header-head::before {
-            content: ''; position: absolute; top: -80px; right: -80px; width: 260px; height: 260px;
-            background: radial-gradient(circle, var(--sky-200) 0%, transparent 70%); opacity: 0.7;
-        }
-        .header-head h1 { font-size: clamp(1.6rem, 5vw, 2.4rem); font-weight: 800; color: var(--ink-900); position: relative; z-index: 1; }
-        .header-head h1 span { color: var(--sky-600); }
 
-        /* FORMULARIO */
-        .form-card {
+        .header-body p {
+            font-size: clamp(0.92rem, 3vw, 1.05rem);
+            color: var(--ink-500);
+            margin: 0;
+            line-height: 1.55;
+        }
+
+        /* ========== MENÚ DE NAVEGACIÓN ========== */
+        .nav-bar {
             background: var(--white);
-            border-radius: var(--radius);
-            padding: 2rem;
+            border-radius: 999px;
+            padding: 0.4rem;
             box-shadow: var(--shadow-md);
-            color: var(--ink-700);
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+            border: 2px solid #000;
         }
-        .form-card h2 { color: var(--ink-900); margin-bottom: 1.5rem; font-size: 1.4rem; text-align: center; }
-        
-        .form-group { margin-bottom: 1.2rem; }
-        .form-group label { display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.9rem; color: var(--ink-900); }
-        .form-group input, .form-group textarea, .form-group select {
-            width: 100%;
-            padding: 0.8rem;
-            border: 1.5px solid var(--ink-300);
-            border-radius: 0.5rem;
-            font-family: inherit;
-            font-size: 1rem;
-            transition: border-color 0.2s, box-shadow 0.2s;
-            color: var(--ink-700);
-            background: var(--white);
-        }
-        .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
-            outline: none;
-            border-color: var(--sky-500);
-            box-shadow: 0 0 0 3px var(--sky-100);
-        }
-        .form-group textarea { resize: vertical; min-height: 120px; }
 
-        .btn-submit {
-            display: block; width: 100%;
+        .nav-link {
+            color: var(--ink-700);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.55rem 1.2rem;
+            border-radius: 999px;
+            transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            background: var(--sky-50);
+            color: var(--sky-700);
+        }
+
+        .nav-link.active {
             background: var(--sky-500);
-            color: white;
-            border: none;
+            color: var(--white);
+            box-shadow: var(--shadow-sky);
+            border: 2px solid #000;
+        }
+
+        /* ========== PANEL PRINCIPAL ========== */
+        .content-panel {
+            background: var(--white);
+            border-radius: 2rem;
+            padding: clamp(1.5rem, 4vw, 2.5rem);
+            box-shadow: var(--shadow-lg);
+            border: 2px solid #000;
+            color: var(--ink-900);
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--sky-700);
+            border-bottom: 2px solid #000;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1.2rem;
+            margin-top: 2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .section-title:first-child {
+            margin-top: 0;
+        }
+
+        .text-block {
+            font-size: 1rem;
+            color: var(--ink-700);
+            line-height: 1.7;
+            text-align: justify;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ========== AVISO DE CONTACTO (ALERTA) ========== */
+        .contact-alert {
+            background: #fffbeb;
+            border: 2px solid #000;
+            border-left: 8px solid #f59e0b; /* Color naranja para llamar la atención */
+            border-radius: 1rem;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow-md);
+        }
+
+        .contact-alert h3 {
+            color: #b45309;
+            font-size: 1.2rem;
+            font-weight: 800;
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-alert p {
+            color: var(--ink-700);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            text-align: justify;
+            margin-bottom: 1rem;
+        }
+
+        .contact-alert p:last-child {
+            margin-bottom: 0;
+        }
+
+        .highlight-box {
+            background: var(--sky-100);
+            border: 2px dashed var(--sky-500);
+            border-radius: 0.8rem;
             padding: 1rem;
-            border-radius: 0.5rem;
-            font-size: 1.05rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: background 0.2s, transform 0.2s;
+            text-align: center;
             margin-top: 1rem;
         }
-        .btn-submit:hover { background: var(--sky-600); transform: translateY(-2px); }
-        .btn-submit:active { transform: scale(0.98); }
 
-        .contact-info { margin-top: 2rem; padding-top: 1.5rem; border-top: 2px dashed var(--sky-200); text-align: center; font-size: 0.9rem; color: var(--ink-500); }
-        .contact-info p { margin-bottom: 0.5rem; }
-        .contact-info a { color: var(--sky-600); text-decoration: none; font-weight: 600; }
-        .contact-info a:hover { text-decoration: underline; }
-
-        /* BOTÓN VOLVER */
-        .back-button { text-align: center; margin-top: 2rem; }
-        .back-button a {
-            display: inline-block; background: rgba(255,255,255,0.1); color: var(--sky-100);
-            padding: 0.8rem 2rem; border-radius: 999px; text-decoration: none; font-weight: 600;
-            transition: background 0.2s;
+        .highlight-box a {
+            color: var(--sky-700);
+            font-weight: 800;
+            font-size: 1.1rem;
+            text-decoration: none;
+            display: inline-block;
+            margin: 0.3rem 0;
+            transition: color 0.2s;
         }
-        .back-button a:hover { background: rgba(255,255,255,0.2); }
 
-        footer { text-align: center; padding: 1.5rem; color: var(--sky-200); font-size: 0.85rem; border-top: 1px solid rgba(255,255,255,0.1); margin-top: 2rem; }
+        .highlight-box a:hover {
+            color: #000;
+            text-decoration: underline;
+        }
+
+        /* ========== TARJETA VISUAL (PREVIEW) ========== */
+        .preview-showcase {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .preview-showcase img {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            border-radius: 1rem;
+            border: 3px solid #000;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+            transition: transform 0.3s;
+        }
+
+        .preview-showcase img:hover {
+            transform: scale(1.02);
+        }
+
+        .preview-caption {
+            font-size: 0.85rem;
+            color: var(--ink-500);
+            font-style: italic;
+        }
+
+        /* ========== BOTONES ========== */
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 1rem;
+            border: 2px solid #000;
+            border-radius: 999px;
+            padding: 0.8rem 2rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: 0.2s;
+            box-shadow: var(--shadow-md);
+            background: var(--sky-500);
+            color: var(--white);
+        }
+
+        .btn:hover {
+            background: var(--sky-600);
+            transform: scale(1.02);
+        }
+        
+        .btn-outline {
+            background: var(--white);
+            color: var(--sky-700);
+        }
+        
+        .btn-outline:hover {
+            background: var(--sky-50);
+            color: var(--sky-700);
+        }
+
+        /* ========== FOOTER ========== */
+        footer {
+            margin-top: 2.5rem;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            color: var(--sky-200);
+            font-size: clamp(0.75rem, 2.8vw, 0.85rem);
+            border-top: 1px solid rgba(125, 211, 252, 0.2);
+            line-height: 1.7;
+        }
+
+        footer a {
+            color: var(--sky-300);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        footer a:hover { color: var(--white); text-decoration: underline; }
+
     </style>
 </head>
 <body>
 <div class="master-container">
+
     <header class="header">
         <div class="header-head">
-            <h1>Contacto <span>Sistema de Juegos Didácticos</span></h1>
+            <div class="header-content">
+                <span class="brand-badge">
+                    <span class="dot"></span> Soporte y Ayuda
+                </span>
+                <h1>✉️ Contáctanos</h1>
+            </div>
+        </div>
+        <div class="header-body">
+            <p>¿Tienes dudas, sugerencias o encontraste algún error? Aquí te decimos cómo comunicarte con nosotros.</p>
         </div>
     </header>
 
-    <div class="form-card">
-        <h2>¿Tienes alguna duda o sugerencia?</h2>
-        <p style="text-align: center; margin-bottom: 1.5rem; font-size: 0.95rem;">Escríbenos y te responderemos a la brevedad posible. Tu opinión nos ayuda a mejorar.</p>
-        
-        <form action="#" method="POST" onsubmit="event.preventDefault(); alert('✅ Mensaje enviado. Gracias por escribirnos. (Este es un formulario de demostración, aún no está conectado a un servidor).');">
-            <div class="form-group">
-                <label for="nombre">Nombre completo</label>
-                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
-            </div>
-            <div class="form-group">
-                <label for="email">Correo electrónico</label>
-                <input type="email" id="email" name="email" placeholder="tu@correo.com" required>
-            </div>
-            <div class="form-group">
-                <label for="asunto">Asunto</label>
-                <select id="asunto" name="asunto" required>
-                    <option value="">Selecciona un tema...</option>
-                    <option value="soporte">Soporte técnico</option>
-                    <option value="sugerencia">Sugerencia de contenido</option>
-                    <option value="colaboracion">Colaboración</option>
-                    <option value="otro">Otro</option>
-                </select>
-            </div>
-            <div class="form-group">
-                <label for="mensaje">Mensaje</label>
-                <textarea id="mensaje" name="mensaje" placeholder="Escribe tu mensaje aquí..." required></textarea>
-            </div>
-            <button type="submit" class="btn-submit">Enviar mensaje</button>
-        </form>
+    <!-- MENÚ DE NAVEGACIÓN SUPERIOR -->
+    <nav class="nav-bar" aria-label="Navegación principal">
+        <a href="index.html" class="nav-link">🏠 Inicio</a>
+        <a href="glosario.html" class="nav-link">📚 Glosario</a>
+        <a href="acerca-de.html" class="nav-link">ℹ️ Acerca de</a>
+        <a href="contacto.html" class="nav-link active">✉️ Contacto</a>
+    </nav>
 
-        <div class="contact-info">
-            <p>📧 También puedes escribirnos a: <a href="mailto:sosasoftcuba@gmail.com">sosasoftcuba@gmail.com</a></p>
-            <p>🌐 Visita nuestros foros: <a href="https://www.facebook.com/sosasoftcuba.cu" target="_blank" rel="noopener">Foros en Línea</a></p>
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="content-panel">
+
+        <!-- IMAGEN DE VISTA PREVIA (AHORA ARRIBA) -->
+        <div class="preview-showcase">
+            <img src="imagen/preview.png" alt="Vista previa del Sistema de Juegos Didácticos" onerror="this.style.display='none'">
+            <p class="preview-caption">✨ Explora nuestra plataforma educativa y descubre todo lo que tenemos para ti.</p>
         </div>
-    </div>
+        
+        <!-- AVISO IMPORTANTE -->
+        <div class="contact-alert">
+            <h3>⚠️ Aviso sobre los formularios automáticos</h3>
+            <p>
+                Nuestro sistema de envío de correos electrónicos (Email) y mensajes de texto (SMS) <strong>no está disponible en este momento</strong>. Esto se debe a que esta plataforma está alojada en <strong>GitHub Pages</strong>, un servicio que solo permite alojar páginas web estáticas (sin bases de datos ni procesamiento de formularios).
+            </p>
+            <p>
+                Para garantizar que tu mensaje nos llegue de forma segura, por favor utiliza los canales directos que te ofrecemos a continuación:
+            </p>
+            
+            <div class="highlight-box">
+                <p style="margin-bottom: 0.5rem; font-weight: bold; color: var(--ink-900);">📧 Escríbenos directamente a:</p>
+                <a href="mailto:sosasoftcuba@gmail.com">sosasoftcuba@gmail.com</a>
+                <p style="margin: 1rem 0 0.5rem; font-weight: bold; color: var(--ink-900);">🌐 O visita nuestro portal de proyectos:</p>
+                <a href="https://sosasoftcuba.github.io" target="_blank" rel="noopener">sosasoftcuba.github.io</a>
+            </div>
+        </div>
 
-    <div class="back-button">
-        <a href="index.html">🏠 Volver al inicio</a>
-    </div>
+        <h2 class="section-title">📝 ¿Qué puedes enviarnos?</h2>
+        <p class="text-block">
+            Tu opinión es fundamental para seguir mejorando. Puedes escribirnos para:
+        </p>
+        <ul class="text-block" style="padding-left: 1.5rem; margin-top: -0.5rem;">
+            <li>💡 <strong>Sugerencias:</strong> Ideas para nuevos juegos o mejoras en los existentes.</li>
+            <li>🐞 <strong>Reporte de errores:</strong> Si algún enlace no funciona o una respuesta está mal.</li>
+            <li>📚 <strong>Solicitud de contenido:</strong> Temas de Lengua o Historia que te gustaría ver en la plataforma.</li>
+            <li>🤝 <strong>Colaboración:</strong> Si eres docente y deseas aportar material didáctico.</li>
+        </ul>
+
+        <!-- BOTONES DE ACCIÓN -->
+        <div class="btn-group">
+            <a href="mailto:sosasoftcuba@gmail.com" class="btn">📧 Enviar Correo</a>
+            <a href="https://sosasoftcuba.github.io" target="_blank" rel="noopener" class="btn btn-outline">🌐 Ir al Portal</a>
+        </div>
+
+    </main>
+
+    <!-- MENÚ DE NAVEGACIÓN INFERIOR -->
+    <nav class="nav-bar" aria-label="Navegación secundaria" style="margin-top: 0; margin-bottom: 0;">
+        <a href="index.html" class="nav-link">🏠 Inicio</a>
+        <a href="glosario.html" class="nav-link">📚 Glosario</a>
+        <a href="acerca-de.html" class="nav-link">ℹ️ Acerca de</a>
+        <a href="contacto.html" class="nav-link active">✉️ Contacto</a>
+    </nav>
 
     <footer>
-        <p>🇨🇺 Proyecto Sectorial · Simulación de Inteligencia Artificial como apoyo al aprendizaje</p>
+        <p>Juegos Didácticos como apoyo al sistema de enseñanza y aprendizaje. Derechos reservados.</p>
+        <p>MSc. Claudia Peña Hechavarría · <a href="https://www.facebook.com/sosasoftcuba.cu" target="_blank" rel="noopener">Foros en Línea</a></p>
     </footer>
 </div>
 </body>
