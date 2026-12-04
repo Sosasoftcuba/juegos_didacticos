@@ -4,430 +4,362 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
     <meta name="theme-color" content="#08182a">
-    <meta name="description" content="Glosario de términos y conceptos literarios para Escuelas Pedagógicas.">
-    <title>Glosario de Términos · Juegos Didácticos</title>
+    <title>Glosario Global · Juegos Didácticos</title>
 
-    <!-- FAVICON Y LOGO -->
-    <link rel="icon" type="image/png" href="imagen/favicon.png">
-    <link rel="apple-touch-icon" href="imagen/logo.png">
+    <link rel="icon" type="image/png" href="../imagen/favicon.png">
+    <link rel="apple-touch-icon" href="../imagen/logo.png">
 
     <style>
-        /* ========== RESET Y VARIABLES ========== */
-        *, *::before, *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            -webkit-tap-highlight-color: transparent;
-        }
-
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
         :root {
-            --sky-50:  #f0f9ff;
-            --sky-100: #e0f2fe;
-            --sky-200: #bae6fd;
-            --sky-300: #7dd3fc;
-            --sky-400: #38bdf8;
-            --sky-500: #0ea5e9;
-            --sky-600: #0284c7;
-            --sky-700: #0369a1;
-            --ink-900: #0f172a;
-            --ink-700: #334155;
-            --ink-500: #64748b;
-            --ink-300: #cbd5e1;
-            --ink-100: #f1f5f9;
-            --white:   #ffffff;
-            --navy-900: #040d18;
-            --navy-800: #08182a;
-            --navy-700: #0e2b47;
+            --sky-50: #f0f9ff; --sky-100: #e0f2fe; --sky-200: #bae6fd; --sky-300: #7dd3fc;
+            --sky-400: #38bdf8; --sky-500: #0ea5e9; --sky-600: #0284c7; --sky-700: #0369a1;
+            --ink-900: #0f172a; --ink-700: #334155; --ink-500: #64748b; --ink-300: #cbd5e1;
+            --ink-100: #f1f5f9; --white: #ffffff;
+            --navy-900: #040d18; --navy-800: #08182a;
             --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.35);
             --shadow-lg: 0 18px 40px -12px rgba(0, 0, 0, 0.65);
             --shadow-sky: 0 12px 28px -8px rgba(14, 165, 233, 0.55);
-            --radius: 1.25rem;
         }
-
-        html { scroll-behavior: smooth; }
-
         body {
-            background:
-                radial-gradient(circle at 15% 0%, #0e2b47 0%, transparent 45%),
-                radial-gradient(circle at 85% 100%, #082238 0%, transparent 40%),
-                linear-gradient(180deg, var(--navy-800) 0%, var(--navy-900) 100%);
-            background-attachment: fixed;
-            color: var(--ink-100);
-            font-family: 'Inter', 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
-            padding: clamp(0.75rem, 3vw, 1.5rem);
-            min-height: 100vh;
-            -webkit-font-smoothing: antialiased;
+            background: radial-gradient(circle at 15% 0%, #0e2b47 0%, transparent 45%),
+                        radial-gradient(circle at 85% 100%, #082238 0%, transparent 40%),
+                        linear-gradient(180deg, var(--navy-800) 0%, var(--navy-900) 100%);
+            background-attachment: fixed; color: var(--ink-100); font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
+            padding: clamp(0.75rem, 3vw, 1.5rem); min-height: 100vh; display: flex; flex-direction: column;
         }
+        .master-container { max-width: 1000px; margin: 0 auto; width: 100%; flex: 1; display: flex; flex-direction: column; }
 
-        .master-container {
-            max-width: 1000px; /* Más estrecho que el index para leer mejor */
-            margin: 0 auto;
-        }
+        /* HEADER */
+        .header { border-radius: 2rem; overflow: hidden; box-shadow: var(--shadow-lg); border: 1px solid var(--sky-200); margin-bottom: 1.5rem; text-align: center; }
+        .header-head { background: linear-gradient(135deg, var(--sky-100) 0%, var(--sky-50) 100%); padding: clamp(1.5rem, 4vw, 2.4rem) clamp(1.25rem, 5vw, 3rem) clamp(1.1rem, 3vw, 1.6rem); position: relative; overflow: hidden; }
+        .header-head h1 { font-size: clamp(1.6rem, 5.5vw, 2.6rem); font-weight: 800; color: var(--ink-900); margin: 0; position: relative; z-index: 1; line-height: 1.15; }
+        .header-head h1 .subtitulo { display: block; font-size: 0.55em; font-weight: 700; color: var(--sky-600); margin-top: 0.25rem; }
+        .header-body { background: var(--white); padding: clamp(0.9rem, 2.5vw, 1.3rem); text-align: center; }
+        .header-body p { font-size: clamp(0.92rem, 3vw, 1.05rem); color: var(--ink-500); margin: 0; }
 
-        /* ========== CABECERA DEL SITIO ========== */
-        .header {
-            position: relative;
-            border-radius: 2rem;
-            overflow: hidden;
-            box-shadow: var(--shadow-lg);
-            border: 1px solid var(--sky-200);
-            margin-bottom: 1.5rem;
-        }
+        /* NAV BAR */
+        .nav-bar { background: var(--white); border-radius: 999px; padding: 0.4rem; box-shadow: var(--shadow-md); margin-bottom: 1.5rem; display: flex; justify-content: center; flex-wrap: wrap; gap: 0.25rem; border: 2px solid #000; }
+        .nav-link { color: var(--ink-700); text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 0.55rem 1.2rem; border-radius: 999px; transition: 0.2s; display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
+        .nav-link:hover { background: var(--sky-50); color: var(--sky-700); }
+        .nav-link.active { background: var(--sky-500); color: var(--white); box-shadow: var(--shadow-sky); border: 2px solid #000; }
 
-        .header-head {
-            position: relative;
-            background: linear-gradient(135deg, var(--sky-100) 0%, var(--sky-50) 100%);
-            border-bottom: 1px solid var(--sky-200);
-            padding: clamp(1.5rem, 4vw, 2.4rem) clamp(1.25rem, 5vw, 3rem) clamp(1.1rem, 3vw, 1.6rem);
-            text-align: center;
-            overflow: hidden;
-        }
+        /* PANEL PRINCIPAL */
+        .game-panel { background: var(--white); border-radius: 2rem; padding: clamp(1.5rem, 4vw, 2.5rem); box-shadow: var(--shadow-lg); border: 2px solid #000; color: var(--ink-900); }
 
-        .header-head .header-content { position: relative; z-index: 1; }
+        /* INSTRUCCIONES */
+        .instructions-panel { background: #e9f0fa; border: 2px solid #000; border-radius: 1rem; padding: 1rem; margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--ink-700); line-height: 1.5; text-align: center; font-weight: 500; }
+        .instructions-panel strong { color: var(--sky-700); }
 
-        .brand-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: var(--sky-500);
-            color: var(--white);
-            padding: 0.35rem 1rem;
-            border-radius: 999px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            margin-bottom: 1rem;
-            box-shadow: var(--shadow-sky);
-            border: 2px solid #000;
-        }
+        /* TÍTULOS DE MÓDULOS */
+        .module-title { font-size: 1.3rem; font-weight: 800; color: var(--sky-700); margin: 2rem 0 1rem 0; padding-bottom: 0.5rem; border-bottom: 3px solid var(--sky-300); text-align: center; text-transform: uppercase; letter-spacing: 1px; }
+        .module-title:first-child { margin-top: 0; }
 
-        .brand-badge .dot {
-            width: 8px; height: 8px;
-            border-radius: 50%;
-            background: var(--white);
-        }
+        /* FICHAS DEL GLOSARIO */
+        .glosario-grid { display: flex; flex-direction: column; gap: 1.2rem; }
+        .ficha { background: #f8fafc; border: 2px solid #000; border-radius: 1.2rem; padding: 1.2rem; border-left: 6px solid var(--sky-500); display: flex; flex-direction: column; gap: 0.6rem; }
+        .ficha-title { font-size: 1.1rem; font-weight: 800; color: var(--sky-700); border-bottom: 2px dashed var(--sky-200); padding-bottom: 0.4rem; margin-bottom: 0.2rem; display: flex; align-items: center; gap: 0.5rem; }
+        .ficha-def { font-size: 0.95rem; color: var(--ink-900); font-weight: 600; }
+        .ficha-example { font-size: 0.85rem; color: var(--ink-700); font-style: italic; background: white; padding: 0.6rem; border-radius: 0.5rem; border: 1px solid #ddd; }
+        .ficha-tip { font-size: 0.85rem; color: #166534; background: #dcfce7; padding: 0.6rem; border-radius: 0.5rem; border: 1px solid #2b6e3c; font-weight: 600; }
 
-        .header h1 {
-            font-size: clamp(1.6rem, 5.5vw, 2.6rem);
-            font-weight: 800;
-            line-height: 1.15;
-            color: var(--ink-900);
-            margin: 0;
-        }
-
-        .header-body {
-            background: var(--white);
-            padding: clamp(0.9rem, 2.5vw, 1.3rem) clamp(1.25rem, 5vw, 3rem);
-            text-align: center;
-        }
-
-        .header-body p {
-            font-size: clamp(0.92rem, 3vw, 1.05rem);
-            color: var(--ink-500);
-            margin: 0;
-            line-height: 1.55;
-        }
-
-        /* ========== MENÚ DE NAVEGACIÓN ========== */
-        .nav-bar {
-            background: var(--white);
-            border-radius: 999px;
-            padding: 0.4rem;
-            box-shadow: var(--shadow-md);
-            margin-bottom: 1.5rem;
-            display: flex;
-            justify-content: center;
-            flex-wrap: wrap;
-            gap: 0.25rem;
-            border: 2px solid #000;
-        }
-
-        .nav-link {
-            color: var(--ink-700);
-            text-decoration: none;
-            font-weight: 600;
-            font-size: 0.9rem;
-            padding: 0.55rem 1.2rem;
-            border-radius: 999px;
-            transition: background 0.2s, color 0.2s, box-shadow 0.2s;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            white-space: nowrap;
-        }
-
-        .nav-link:hover {
-            background: var(--sky-50);
-            color: var(--sky-700);
-        }
-
-        .nav-link.active {
-            background: var(--sky-500);
-            color: var(--white);
-            box-shadow: var(--shadow-sky);
-            border: 2px solid #000;
-        }
-
-        /* ========== PANEL PRINCIPAL ========== */
-        .content-panel {
-            background: var(--white);
-            border-radius: 2rem;
-            padding: clamp(1.5rem, 4vw, 2.5rem);
-            box-shadow: var(--shadow-lg);
-            border: 2px solid #000;
-            color: var(--ink-900);
-            margin-bottom: 2rem;
-        }
-
-        .section-title {
-            font-size: 1.3rem;
-            font-weight: 800;
-            color: var(--sky-700);
-            border-bottom: 2px solid #000;
-            padding-bottom: 0.5rem;
-            margin-bottom: 1.2rem;
-            margin-top: 2rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        
-        .section-title:first-child {
-            margin-top: 0;
-        }
-
-        /* ========== TARJETAS DE TÉRMINOS ========== */
-        .terms-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1rem;
-        }
-
-        .term-card {
-            background: #f8fafc;
-            border: 2px solid #000;
-            border-radius: 1rem;
-            padding: 1.2rem;
-            transition: transform 0.2s, background 0.2s;
-            text-align: justify;
-        }
-
-        .term-card:hover {
-            background: var(--sky-50);
-            transform: translateY(-3px);
-            box-shadow: var(--shadow-md);
-        }
-
-        .term-word {
-            font-size: 1.1rem;
-            font-weight: 800;
-            color: var(--sky-600);
-            margin-bottom: 0.5rem;
-            display: block;
-        }
-
-        .term-def {
-            font-size: 0.9rem;
-            color: var(--ink-700);
-            line-height: 1.6;
-        }
-
-        .term-example {
-            display: block;
-            margin-top: 0.6rem;
-            font-size: 0.85rem;
-            color: var(--ink-500);
-            font-style: italic;
-            background: var(--sky-100);
-            padding: 0.5rem;
-            border-radius: 0.5rem;
-            border-left: 3px solid var(--sky-500);
-        }
-
-        /* ========== BOTÓN VOLVER ========== */
-        .btn-group {
-            display: flex;
-            justify-content: center;
-            margin-top: 2rem;
-        }
-
-        .btn {
-            font-family: inherit;
-            font-weight: 700;
-            font-size: 1rem;
-            border: 2px solid #000;
-            border-radius: 999px;
-            padding: 0.8rem 2rem;
-            cursor: pointer;
-            text-decoration: none;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: 0.2s;
-            box-shadow: var(--shadow-md);
-            background: var(--sky-500);
-            color: var(--white);
-        }
-
-        .btn:hover {
-            background: var(--sky-600);
-            transform: scale(1.02);
-        }
-
-        /* ========== FOOTER ========== */
-        footer {
-            margin-top: 2.5rem;
-            padding: 1.5rem 1rem;
-            text-align: center;
-            color: var(--sky-200);
-            font-size: clamp(0.75rem, 2.8vw, 0.85rem);
-            border-top: 1px solid rgba(125, 211, 252, 0.2);
-            line-height: 1.7;
-        }
-
-        footer a {
-            color: var(--sky-300);
-            text-decoration: none;
-            font-weight: 600;
-        }
-        footer a:hover { color: var(--white); text-decoration: underline; }
+        /* FOOTER */
+        footer { margin-top: auto; padding: 1.5rem 1rem; text-align: center; color: var(--sky-200); font-size: clamp(0.75rem, 2.8vw, 0.85rem); border-top: 1px solid rgba(125, 211, 252, 0.2); line-height: 1.7; }
+        footer p + p { margin-top: 0.35rem; color: var(--sky-300); font-weight: 600; }
 
         @media (max-width: 600px) {
-            .terms-grid { grid-template-columns: 1fr; }
+            .nav-link { flex: 1 1 auto; justify-content: center; font-size: 0.82rem; padding: 0.5rem; }
         }
     </style>
 </head>
 <body>
 <div class="master-container">
-
     <header class="header">
         <div class="header-head">
-            <div class="header-content">
-                <span class="brand-badge">
-                    <span class="dot"></span> Biblioteca de Consulta
-                </span>
-                <h1>📚 Glosario de Términos</h1>
-            </div>
+            <h1>📚 Glosario Global de Estudio
+                <span class="subtitulo">Conceptos de los 20 Juegos</span>
+            </h1>
         </div>
         <div class="header-body">
-            <p>Conceptos clave de Lengua Española, Literatura e Historia de Cuba para apoyar tu aprendizaje.</p>
+            <p>🎓 Consulta, repasa y prepárate para superar todos los desafíos.</p>
         </div>
     </header>
 
-    <!-- MENÚ DE NAVEGACIÓN SUPERIOR -->
-    <nav class="nav-bar" aria-label="Navegación principal">
-        <a href="index.html" class="nav-link">🏠 Inicio</a>
-        <a href="glosario.html" class="nav-link active">📚 Glosario</a>
-        <a href="acerca-de.html" class="nav-link">ℹ️ Acerca de</a>
-        <a href="contacto.html" class="nav-link">✉️ Contacto</a>
+    <nav class="nav-bar">
+        <a href="../index.html" class="nav-link">🏠 Inicio Portal</a>
+        <a href="../glosario.html" class="nav-link active">📚 Glosario</a>
+        <a href="../acerca-de.html" class="nav-link">ℹ️ Acerca de</a>
+        <a href="../contacto.html" class="nav-link">✉️ Contacto</a>
     </nav>
 
-    <!-- CONTENIDO DEL GLOSARIO -->
-    <main class="content-panel">
-        
-        <!-- SECCIÓN 1 -->
-        <h2 class="section-title">🎭 Figuras Literarias</h2>
-        <div class="terms-grid">
-            <div class="term-card">
-                <span class="term-word">Metáfora</span>
-                <p class="term-def">Identificación de un término real con uno imaginario sin usar nexos comparativos.</p>
-                <span class="term-example">"Tus cabellos son hilos de oro"</span>
-            </div>
-            <div class="term-card">
-                <span class="term-word">Símil o Comparación</span>
-                <p class="term-def">Comparación de dos elementos usando nexos como "como", "parece", "tal".</p>
-                <span class="term-example">"Fuerte como un roble"</span>
-            </div>
-            <div class="term-card">
-                <span class="term-word">Hipérbole</span>
-                <p class="term-def">Exageración desmesurada de una realidad para enfatizar una idea.</p>
-                <span class="term-example">"Te lo dije un millón de veces"</span>
-            </div>
-            <div class="term-card">
-                <span class="term-word">Personificación</span>
-                <p class="term-def">Atribución de cualidades o acciones humanas a seres inanimados o animales.</p>
-                <span class="term-example">"El viento susurra secretos"</span>
-            </div>
-            <div class="term-card">
-                <span class="term-word">Anáfora</span>
-                <p class="term-def">Repetición de una o varias palabras al inicio de frases o versos.</p>
-                <span class="term-example">"Verde viento. Verdes ramas"</span>
-            </div>
-            <div class="term-card">
-                <span class="term-word">Hipérbaton</span>
-                <p class="term-def">Alteración del orden lógico o gramatical de las palabras en la oración.</p>
-                <span class="term-example">"Del monte en la ladera..."</span>
-            </div>
-            <div class="term-card">
-                <span class="term-word">Antítesis</span>
-                <p class="term-def">Contraposición de dos ideas o conceptos opuestos.</p>
-                <span class="term-example">"Es tan corto el amor y tan largo el olvido"</span>
-            </div>
-            <div class="term-card">
-                <span class="term-word">Metonimia</span>
-                <p class="term-def">Designar una cosa con el nombre de otra con la que tiene relación (causa-efecto, materia-objeto).</p>
-                <span class="term-example">"Respetó sus canas" (por la vejez)</span>
-            </div>
+    <div class="game-panel">
+        <div class="instructions-panel">
+            📖 <strong>¿Cómo estudiar?</strong> Lee cada ficha. Encontrarás la definición del concepto, un ejemplo y un consejo clave. Todo lo que necesitas para los 20 juegos está aquí.
         </div>
 
-        <!-- SECCIÓN 2 -->
-        <h2 class="section-title">📖 Géneros Literarios</h2>
-        <div class="terms-grid">
-            <div class="term-card">
-                <span class="term-word">Lírica</span>
-                <p class="term-def">Género que expresa sentimientos, emociones e ideas del autor. Suele estar escrito en verso.</p>
-                <span class="term-example">Poemas, odas, elegías.</span>
-            </div>
-            <div class="term-card">
-                <span class="term-word">Épica o Narrativa</span>
-                <p class="term-def">Género que cuenta una historia, con personajes y un narrador. Puede ser en verso o prosa.</p>
-                <span class="term-example">Novelas, cuentos, epopeyas.</span>
-            </div>
-            <div class="term-card">
-                <span class="term-word">Dramática</span>
-                <p class="term-def">Género escrito para ser representado en un escenario. Los personajes dialogan directamente.</p>
-                <span class="term-example">Tragedias, comedias, dramas.</span>
-            </div>
-        </div>
+        <div class="glosario-grid">
+            
+            <!-- ================= MÓDULO 1: FIGURAS LITERARIAS Y RECURSOS (Juegos 1-10) ================= -->
+            <div class="module-title">Módulo 1 · Figuras y Recursos Literarios</div>
 
-        <!-- SECCIÓN 3 -->
-        <h2 class="section-title">✒️ Corrientes Literarias</h2>
-        <div class="terms-grid">
-            <div class="term-card">
-                <span class="term-word">Romanticismo</span>
-                <p class="term-def">Movimiento que exalta los sentimientos, la libertad y el yo individual frente a las reglas.</p>
-                <span class="term-example">Siglo XIX, énfasis en el amor y la muerte.</span>
+            <div class="ficha">
+                <div class="ficha-title">🌿 Metáfora</div>
+                <div class="ficha-def">Identificación de un término real con uno imaginario, sin usar un nexo comparativo.</div>
+                <div class="ficha-example">Ejemplo: "Sus cabellos son oro".</div>
+                <div class="ficha-tip">🤖 Consejo: Crea imágenes poderosas; evita usar la palabra "como".</div>
             </div>
-            <div class="term-card">
-                <span class="term-word">Modernismo</span>
-                <p class="term-def">Movimiento hispanoamericano que busca la belleza, la musicalidad y el refinamiento estético.</p>
-                <span class="term-example">Rubén Darío y José Martí.</span>
-            </div>
-            <div class="term-card">
-                <span class="term-word">Vanguardismo</span>
-                <p class="term-def">Conjunto de movimientos del siglo XX que rompen con la tradición y experimentan con nuevas formas.</p>
-                <span class="term-example">Surrealismo, Dadaísmo.</span>
-            </div>
-        </div>
 
-        <!-- BOTÓN VOLVER -->
-        <div class="btn-group">
-            <a href="index.html" class="btn">🏠 Volver al Inicio</a>
-        </div>
-    </main>
+            <div class="ficha">
+                <div class="ficha-title">⚖️ Símil o comparación</div>
+                <div class="ficha-def">Comparación explícita entre dos elementos usando nexos como "como", "cual", "parece".</div>
+                <div class="ficha-example">Ejemplo: "Brillaba como el sol".</div>
+                <div class="ficha-tip">🤖 Consejo: Es fácil de identificar por el nexo comparativo.</div>
+            </div>
 
-    <!-- MENÚ DE NAVEGACIÓN INFERIOR -->
-    <nav class="nav-bar" aria-label="Navegación secundaria" style="margin-top: 0; margin-bottom: 0;">
-        <a href="index.html" class="nav-link">🏠 Inicio</a>
-        <a href="glosario.html" class="nav-link active">📚 Glosario</a>
-        <a href="acerca-de.html" class="nav-link">ℹ️ Acerca de</a>
-        <a href="contacto.html" class="nav-link">✉️ Contacto</a>
-    </nav>
+            <div class="ficha">
+                <div class="ficha-title">🌬️ Personificación</div>
+                <div class="ficha-def">Atribuir cualidades humanas a objetos, animales o ideas abstractas.</div>
+                <div class="ficha-example">Ejemplo: "El viento susurraba".</div>
+                <div class="ficha-tip">🤖 Consejo: Da vida a lo inanimado.</div>
+            </div>
+
+            <div class="ficha">
+                <div class="ficha-title">🔍 Hipérbole</div>
+                <div class="ficha-def">Exageración desmesurada de una característica o situación.</div>
+                <div class="ficha-example">Ejemplo: "Te he llamado mil veces".</div>
+                <div class="ficha-tip">🤖 Consejo: Úsala para enfatizar sentimientos o acciones.</div>
+            </div>
+
+            <div class="ficha">
+                <div class="ficha-title">🔁 Anáfora</div>
+                <div class="ficha-def">Repetición de una o varias palabras al inicio de versos u oraciones.</div>
+                <div class="ficha-example">Ejemplo: "¡Oh noche que guiaste! ¡Oh noche amable!".</div>
+                <div class="ficha-tip">🤖 Consejo: Genera ritmo y énfasis.</div>
+            </div>
+
+            <div class="ficha">
+                <div class="ficha-title">🎵 Aliteración</div>
+                <div class="ficha-def">Repetición de sonidos similares (generalmente consonánticos) en una frase.</div>
+                <div class="ficha-example">Ejemplo: "El susurro del viento".</div>
+                <div class="ficha-tip">🤖 Consejo: Crea musicalidad y ritmo.</div>
+            </div>
+
+            <div class="ficha">
+                <div class="ficha-title">📖 Epíteto</div>
+                <div class="ficha-def">Adjetivo que resalta una cualidad inherente al sustantivo.</div>
+                <div class="ficha-example">Ejemplo: "Blanca nieve", "verde campo".</div>
+                <div class="ficha-tip">🤖 Consejo: Añade belleza sin información nueva.</div>
+            </div>
+
+            <div class="ficha">
+                <div class="ficha-title">🔄 Hipérbaton</div>
+                <div class="ficha-def">Alteración del orden lógico o gramatical de las palabras.</div>
+                <div class="ficha-example">Ejemplo: "Del salón en el ángulo oscuro".</div>
+                <div class="ficha-tip">🤖 Consejo: Busca un efecto poético o rítmico.</div>
+            </div>
+
+            <div class="ficha">
+                <div class="ficha-title">🎭 Paradoja</div>
+                <div class="ficha-def">Unión de ideas opuestas que aparentemente se contradicen.</div>
+                <div class="ficha-example">Ejemplo: "Vivo sin vivir en mí".</div>
+                <div class="ficha-tip">🤖 Consejo: Invita a la reflexión profunda.</div>
+            </div>
+
+            <div class="ficha">
+                <div class="ficha-title">⚡ Sinestesia</div>
+                <div class="ficha-def">Mezcla de sensaciones percibidas por diferentes sentidos.</div>
+                <div class="ficha-example">Ejemplo: "Sabor amargo del adiós".</div>
+                <div class="ficha-tip">🤖 Consejo: Une lo auditivo, visual, gustativo, etc.</div>
+            </div>
+
+            <div class="ficha">
+                <div class="ficha-title">🧩 Metonimia</div>
+                <div class="ficha-def">Designar algo con el nombre de otra cosa con relación de causa, procedencia o cercanía.</div>
+                <div class="ficha-example">Ejemplo: "Leer a Cervantes" (leer sus obras).</div>
+                <div class="ficha-tip">🤖 Consejo: Relación de contigüidad.</div>
+            </div>
+
+            <div class="ficha">
+                <div class="ficha-title">🏛️ Sinécdoque</div>
+                <div class="ficha-def">Designar el todo por la parte o la parte por el todo.</div>
+                <div class="ficha-example">Ejemplo: "La ciudad entera lo supo".</div>
+                <div class="ficha-tip">🤖 Consejo: Es un tipo especial de metonimia.</div>
+            </div>
+
+            <div class="ficha">
+                <div class="ficha-title">🎭 Oxímoron</div>
+                <div class="ficha-def">Unión de dos conceptos contradictorios en una misma expresión.</div>
+                <div class="ficha-example">Ejemplo: "Oscura claridad", "dulce amargura".</div>
+                <div class="ficha-tip">🤖 Consejo: Similar a la paradoja, pero condensado en dos palabras.</div>
+            </div>
+
+            <div class="ficha">
+                <div class="ficha-title">📜 Enumeración</div>
+                <div class="ficha-def">Acumulación de elementos similares en una frase.</div>
+                <div class="ficha-example">Ejemplo: "Corrió, saltó, gritó, ganó".</div>
+                <div class="ficha-tip">🤖 Consejo: Da dinamismo a la acción.</div>
+            </div>
+
+            <div class="ficha">
+                <div class="ficha-title">⏩ Asíndeton</div>
+                <div class="ficha-def">Omisión de conjunciones en una enumeración.</div>
+                <div class="ficha-example">Ejemplo: "Llegué, vi, vencí".</div>
+                <div class="ficha-tip">🤖 Consejo: Acelera el ritmo del texto.</div>
+            </div>
+
+            <div class="ficha">
+                <div class="ficha-title">🔁 Polisíndeton</div>
+                <div class="ficha-def">Repetición innecesaria de conjunciones.</div>
+                <div class="ficha-example">Ejemplo: "¡Y corre, y vuela, y grita!".</div>
+                <div class="ficha-tip">🤖 Consejo: Da lentitud y énfasis.</div>
+            </div>
+
+            <!-- ================= MÓDULO 2: MOVIMIENTOS LITERARIOS (Juego 2) ================= -->
+            <div class="module-title">Módulo 2 · Movimientos Literarios</div>
+
+            <div class="ficha">
+                <div class="ficha-title">🏛️ Barroco</div>
+                <div class="ficha-def">Movimiento artístico y literario caracterizado por la ornamentación excesiva, el contraste y la complejidad.</div>
+                <div class="ficha-tip">🤖 Consejo: Piensa en "recargado", "complejo" y "oscuro".</div>
+            </div>
+
+            <div class="ficha">
+                <div class="ficha-title">📖 Realismo</div>
+                <div class="ficha-def">Movimiento que busca representar la realidad de forma objetiva, detallada y verosímil.</div>
+                <div class="ficha-tip">🤖 Consejo: Muestra la vida tal cual es, sin idealizarla.</div>
+            </div>
+
+            <div class="ficha">
+                <div class="ficha-title">🎨 Romanticismo</div>
+                <div class="ficha-def">Movimiento que exalta los sentimientos, la libertad, el yo y la naturaleza.</div>
+                <div class="ficha-tip">🤖 Consejo: Prioriza la emoción sobre la razón.</div>
+            </div>
+
+            <div class="ficha">
+                <div class="ficha-title">✨ Modernismo</div>
+                <div class="ficha-def">Movimiento literario hispanoamericano que busca la belleza, la musicalidad y el refinamiento estético.</div>
+                <div class="ficha-tip">🤖 Consejo: Máximo exponente: Rubén Darío. En Cuba: José Martí.</div>
+            </div>
+
+            <!-- ================= MÓDULO 3: ORTOGRAFÍA Y GRAMÁTICA (Juegos 3 y 6) ================= -->
+            <div class="module-title">Módulo 3 · Ortografía y Gramática</div>
+
+            <div class="ficha">
+                <div class="ficha-title">✍️ Acento Diacrítico</div>
+                <div class="ficha-def">Tilde que se usa para diferenciar palabras que se escriben igual pero tienen distinto significado o función.</div>
+                <div class="ficha-example">Ejemplo: "Él" (pronombre) y "el" (artículo); "sé" (verbo) y "se" (pronombre).</div>
+                <div class="ficha-tip">🤖 Consejo: Fíjate en la función de la palabra en la oración.</div>
+            </div>
+
+            <div class="ficha">
+                <div class="ficha-title">✍️ Uso de la Coma</div>
+                <div class="ficha-def">Signo de puntuación que indica una pausa breve dentro de una oración.</div>
+                <div class="ficha-example">Ejemplo: "Los niños, los ancianos y las mujeres esperan."</div>
+                <div class="ficha-tip">🤖 Consejo: Úsala para separar elementos de una lista o frases explicativas.</div>
+            </div>
+
+            <div class="ficha">
+                <div class="ficha-title">✍️ Palabras Agudas</div>
+                <div class="ficha-def">Palabras cuya sílaba tónica es la última. Llevan tilde si terminan en vocal, -n o -s.</div>
+                <div class="ficha-example">Ejemplo: "Martí", "canción", "compás".</div>
+                <div class="ficha-tip">🤖 Consejo: Identifica la fuerza de voz al final de la palabra.</div>
+            </div>
+
+            <div class="ficha">
+                <div class="ficha-title">✍️ Palabras Llanas o Graves</div>
+                <div class="ficha-def">Palabras cuya sílaba tónica es la penúltima. Llevan tilde si NO terminan en vocal, -n o -s.</div>
+                <div class="ficha-example">Ejemplo: "Árbol", "lápiz", "eterno" (sin tilde).</div>
+                <div class="ficha-tip">🤖 Consejo: Revisa la terminación de la palabra.</div>
+            </div>
+
+            <div class="ficha">
+                <div class="ficha-title">✍️ Uso de la "B" y "V"</div>
+                <div class="ficha-def">Reglas ortográficas que rigen el uso correcto de estas letras según su origen o contexto.</div>
+                <div class="ficha-example">Ejemplo: Se escribe "b" en los verbos terminados en "-aba" (cantaba) y "v" en los adjetivos terminados en "-ava" (octava).</div>
+            </div>
+
+            <!-- ================= MÓDULO 4: HISTORIA Y LITERATURA CUBANA (Juegos 11-14) ================= -->
+            <div class="module-title">Módulo 4 · Historia y Literatura Cubana</div>
+
+            <div class="ficha">
+                <div class="ficha-title">🇨🇺 Grito de Yara (1868)</div>
+                <div class="ficha-def">Inicio de la Guerra de los Diez Años. Carlos Manuel de Céspedes libera a sus esclavos y se alza en armas.</div>
+                <div class="ficha-tip">🤖 Dato clave: 1868 marca el inicio de la primera gran guerra independentista.</div>
+            </div>
+
+            <div class="ficha">
+                <div class="ficha-title">📜 Pacto del Zanjón (1878)</div>
+                <div class="ficha-def">Tratado que puso fin a la Guerra de los Diez Años sin lograr la independencia de Cuba.</div>
+                <div class="ficha-tip">🤖 Dato clave: Generó la Protesta de Baraguá, liderada por Antonio Maceo.</div>
+            </div>
+
+            <div class="ficha">
+                <div class="ficha-title">⚔️ Guerra Necesaria (1895)</div>
+                <div class="ficha-def">Reinicio de la lucha independentista liderada por José Martí, Máximo Gómez y Antonio Maceo.</div>
+                <div class="ficha-tip">🤖 Dato clave: Aquí muere José Martí en Dos Ríos.</div>
+            </div>
+
+            <div class="ficha">
+                <div class="ficha-title">👤 José Martí (1853-1895)</div>
+                <div class="ficha-def">Héroe nacional, escritor, poeta y organizador de la Guerra del 95. Autor de "Versos Sencillos".</div>
+                <div class="ficha-example">Frase célebre: "Ser cultos es ser libres".</div>
+            </div>
+
+            <div class="ficha">
+                <div class="ficha-title">👤 Carlos Manuel de Céspedes (1819-1874)</div>
+                <div class="ficha-def">Padre de la Patria e iniciador de la Guerra de los Diez Años.</div>
+                <div class="ficha-example">Frase célebre: "La independencia o la muerte".</div>
+            </div>
+
+            <div class="ficha">
+                <div class="ficha-title">👤 Antonio Maceo (1845-1896)</div>
+                <div class="ficha-def">Conocido como el "Titán de Bronce". Lugarteniente general del Ejército Libertador.</div>
+                <div class="ficha-example">Frase célebre: "¡No queremos la independencia de España!".</div>
+            </div>
+
+            <div class="ficha">
+                <div class="ficha-title">👤 Mariana Grajales (1815-1893)</div>
+                <div class="ficha-def">Madre de la Patria. Formó a sus hijos para la lucha independentista.</div>
+                <div class="ficha-example">Frase célebre: "¿Dónde están mis hijos? Que cumplan con su deber".</div>
+            </div>
+
+            <div class="ficha">
+                <div class="ficha-title">📜 "Espejo de paciencia" (1608)</div>
+                <div class="ficha-def">Primer poema épico cubano, escrito por Silvestre de Balboa.</div>
+            </div>
+
+            <div class="ficha">
+                <div class="ficha-title">📜 "Motivos de son" (1930)</div>
+                <div class="ficha-def">Libro fundacional de la poesía negra hispanoamericana, escrito por Nicolás Guillén.</div>
+            </div>
+
+            <!-- ================= MÓDULO 5: NARRATIVA Y DEBATE (Juegos 9 y 10) ================= -->
+            <div class="module-title">Módulo 5 · Análisis y Creación Literaria</div>
+
+            <div class="ficha">
+                <div class="ficha-title">📖 Identidad Nacional</div>
+                <div class="ficha-def">Conjunto de rasgos culturales, históricos y sociales que definen a un pueblo.</div>
+                <div class="ficha-example">Ejemplo: El mestizaje, la música, la literatura y la lucha por la libertad definen la cubanía.</div>
+            </div>
+
+            <div class="ficha">
+                <div class="ficha-title">🤖 Análisis de Recursos</div>
+                <div class="ficha-def">Proceso de identificar figuras literarias (metáforas, símiles, personificaciones) en un texto.</div>
+                <div class="ficha-tip">🤖 Consejo: Lee detenidamente y busca comparaciones o exageraciones.</div>
+            </div>
+
+            <div class="ficha">
+                <div class="ficha-title">📝 Creación Literaria</div>
+                <div class="ficha-def">El arte de escribir textos originales aplicando técnicas narrativas y recursos expresivos.</div>
+                <div class="ficha-tip">🤖 Consejo: Usa la imaginación y aplica lo aprendido en los juegos.</div>
+            </div>
+
+        </div>
+    </div>
 
     <footer>
-        <p>Juegos Didácticos como apoyo al sistema de enseñanza y aprendizaje. Derechos reservados.</p>
-        <p>MSc. Claudia Peña Hechavarría · <a href="https://www.facebook.com/sosasoftcuba.cu" target="_blank" rel="noopener">Foros en Línea</a></p>
+        <p>🇨🇺 Proyecto Sectorial · Simulación de Inteligencia Artificial como apoyo al aprendizaje</p>
+        <p>MSc. Claudia María de los Santos · <a href="https://www.facebook.com/sosasoftcuba.cu" target="_blank" rel="noopener" style="color: var(--sky-300); text-decoration: none; font-weight: 600;">Foros en Línea</a></p>
     </footer>
 </div>
 </body>
