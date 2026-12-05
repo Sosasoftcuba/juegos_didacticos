@@ -4,363 +4,850 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, viewport-fit=cover">
     <meta name="theme-color" content="#08182a">
-    <title>Glosario Global · Juegos Didácticos</title>
+    <title>Glosario académico · Literatura, historia y gramática de Cuba</title>
 
-    <link rel="icon" type="image/png" href="../imagen/favicon.png">
-    <link rel="apple-touch-icon" href="../imagen/logo.png">
+    <link rel="icon" type="image/png" href="imagen/favicon.png">
+    <link rel="apple-touch-icon" href="imagen/logo.png">
 
     <style>
-        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+        /* ========== RESET Y VARIABLES (idénticas al index) ========== */
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
         :root {
-            --sky-50: #f0f9ff; --sky-100: #e0f2fe; --sky-200: #bae6fd; --sky-300: #7dd3fc;
-            --sky-400: #38bdf8; --sky-500: #0ea5e9; --sky-600: #0284c7; --sky-700: #0369a1;
-            --ink-900: #0f172a; --ink-700: #334155; --ink-500: #64748b; --ink-300: #cbd5e1;
-            --ink-100: #f1f5f9; --white: #ffffff;
-            --navy-900: #040d18; --navy-800: #08182a;
+            --sky-50:  #f0f9ff;
+            --sky-100: #e0f2fe;
+            --sky-200: #bae6fd;
+            --sky-300: #7dd3fc;
+            --sky-400: #38bdf8;
+            --sky-500: #0ea5e9;
+            --sky-600: #0284c7;
+            --sky-700: #0369a1;
+            --ink-900: #0f172a;
+            --ink-700: #334155;
+            --ink-500: #64748b;
+            --ink-300: #cbd5e1;
+            --ink-100: #f1f5f9;
+            --white:   #ffffff;
+            --navy-900: #040d18;
+            --navy-800: #08182a;
+            --navy-700: #0e2b47;
+            --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.25);
             --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.35);
             --shadow-lg: 0 18px 40px -12px rgba(0, 0, 0, 0.65);
             --shadow-sky: 0 12px 28px -8px rgba(14, 165, 233, 0.55);
+            --radius: 1.25rem;
         }
+
+        html { scroll-behavior: smooth; }
+
         body {
-            background: radial-gradient(circle at 15% 0%, #0e2b47 0%, transparent 45%),
-                        radial-gradient(circle at 85% 100%, #082238 0%, transparent 40%),
-                        linear-gradient(180deg, var(--navy-800) 0%, var(--navy-900) 100%);
-            background-attachment: fixed; color: var(--ink-100); font-family: 'Inter', 'Segoe UI', Roboto, sans-serif;
-            padding: clamp(0.75rem, 3vw, 1.5rem); min-height: 100vh; display: flex; flex-direction: column;
+            background:
+                radial-gradient(circle at 15% 0%, #0e2b47 0%, transparent 45%),
+                radial-gradient(circle at 85% 100%, #082238 0%, transparent 40%),
+                linear-gradient(180deg, var(--navy-800) 0%, var(--navy-900) 100%);
+            background-attachment: fixed;
+            color: var(--ink-100);
+            font-family: 'Inter', 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            padding: clamp(0.75rem, 3vw, 1.5rem);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
         }
-        .master-container { max-width: 1000px; margin: 0 auto; width: 100%; flex: 1; display: flex; flex-direction: column; }
 
-        /* HEADER */
-        .header { border-radius: 2rem; overflow: hidden; box-shadow: var(--shadow-lg); border: 1px solid var(--sky-200); margin-bottom: 1.5rem; text-align: center; }
-        .header-head { background: linear-gradient(135deg, var(--sky-100) 0%, var(--sky-50) 100%); padding: clamp(1.5rem, 4vw, 2.4rem) clamp(1.25rem, 5vw, 3rem) clamp(1.1rem, 3vw, 1.6rem); position: relative; overflow: hidden; }
-        .header-head h1 { font-size: clamp(1.6rem, 5.5vw, 2.6rem); font-weight: 800; color: var(--ink-900); margin: 0; position: relative; z-index: 1; line-height: 1.15; }
-        .header-head h1 .subtitulo { display: block; font-size: 0.55em; font-weight: 700; color: var(--sky-600); margin-top: 0.25rem; }
-        .header-body { background: var(--white); padding: clamp(0.9rem, 2.5vw, 1.3rem); text-align: center; }
-        .header-body p { font-size: clamp(0.92rem, 3vw, 1.05rem); color: var(--ink-500); margin: 0; }
+        .master-container {
+            max-width: 1320px;
+            margin: 0 auto;
+        }
 
-        /* NAV BAR */
-        .nav-bar { background: var(--white); border-radius: 999px; padding: 0.4rem; box-shadow: var(--shadow-md); margin-bottom: 1.5rem; display: flex; justify-content: center; flex-wrap: wrap; gap: 0.25rem; border: 2px solid #000; }
-        .nav-link { color: var(--ink-700); text-decoration: none; font-weight: 600; font-size: 0.9rem; padding: 0.55rem 1.2rem; border-radius: 999px; transition: 0.2s; display: inline-flex; align-items: center; gap: 0.4rem; white-space: nowrap; }
-        .nav-link:hover { background: var(--sky-50); color: var(--sky-700); }
-        .nav-link.active { background: var(--sky-500); color: var(--white); box-shadow: var(--shadow-sky); border: 2px solid #000; }
+        /* ========== CABECERA DEL SITIO (idéntica al index) ========== */
+        .header {
+            position: relative;
+            border-radius: 2rem;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--sky-200);
+            margin-bottom: 1.5rem;
+        }
 
-        /* PANEL PRINCIPAL */
-        .game-panel { background: var(--white); border-radius: 2rem; padding: clamp(1.5rem, 4vw, 2.5rem); box-shadow: var(--shadow-lg); border: 2px solid #000; color: var(--ink-900); }
+        .header-head {
+            position: relative;
+            background: linear-gradient(135deg, var(--sky-100) 0%, var(--sky-50) 100%);
+            border-bottom: 1px solid var(--sky-200);
+            padding: clamp(1.5rem, 4vw, 2.4rem) clamp(1.25rem, 5vw, 3rem) clamp(1.1rem, 3vw, 1.6rem);
+            text-align: center;
+            overflow: hidden;
+        }
 
-        /* INSTRUCCIONES */
-        .instructions-panel { background: #e9f0fa; border: 2px solid #000; border-radius: 1rem; padding: 1rem; margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--ink-700); line-height: 1.5; text-align: center; font-weight: 500; }
-        .instructions-panel strong { color: var(--sky-700); }
+        .header-head::before {
+            content: '';
+            position: absolute;
+            top: -80px; right: -80px;
+            width: 260px; height: 260px;
+            background: radial-gradient(circle, var(--sky-200) 0%, transparent 70%);
+            opacity: 0.7;
+            pointer-events: none;
+        }
 
-        /* TÍTULOS DE MÓDULOS */
-        .module-title { font-size: 1.3rem; font-weight: 800; color: var(--sky-700); margin: 2rem 0 1rem 0; padding-bottom: 0.5rem; border-bottom: 3px solid var(--sky-300); text-align: center; text-transform: uppercase; letter-spacing: 1px; }
-        .module-title:first-child { margin-top: 0; }
+        .header-head::after {
+            content: '';
+            position: absolute;
+            bottom: -100px; left: -60px;
+            width: 300px; height: 300px;
+            background: radial-gradient(circle, var(--sky-100) 0%, transparent 70%);
+            opacity: 0.85;
+            pointer-events: none;
+        }
 
-        /* FICHAS DEL GLOSARIO */
-        .glosario-grid { display: flex; flex-direction: column; gap: 1.2rem; }
-        .ficha { background: #f8fafc; border: 2px solid #000; border-radius: 1.2rem; padding: 1.2rem; border-left: 6px solid var(--sky-500); display: flex; flex-direction: column; gap: 0.6rem; }
-        .ficha-title { font-size: 1.1rem; font-weight: 800; color: var(--sky-700); border-bottom: 2px dashed var(--sky-200); padding-bottom: 0.4rem; margin-bottom: 0.2rem; display: flex; align-items: center; gap: 0.5rem; }
-        .ficha-def { font-size: 0.95rem; color: var(--ink-900); font-weight: 600; }
-        .ficha-example { font-size: 0.85rem; color: var(--ink-700); font-style: italic; background: white; padding: 0.6rem; border-radius: 0.5rem; border: 1px solid #ddd; }
-        .ficha-tip { font-size: 0.85rem; color: #166534; background: #dcfce7; padding: 0.6rem; border-radius: 0.5rem; border: 1px solid #2b6e3c; font-weight: 600; }
+        .header-head .header-content { position: relative; z-index: 1; }
 
-        /* FOOTER */
-        footer { margin-top: auto; padding: 1.5rem 1rem; text-align: center; color: var(--sky-200); font-size: clamp(0.75rem, 2.8vw, 0.85rem); border-top: 1px solid rgba(125, 211, 252, 0.2); line-height: 1.7; }
-        footer p + p { margin-top: 0.35rem; color: var(--sky-300); font-weight: 600; }
+        .header-body {
+            background: var(--white);
+            padding: clamp(0.9rem, 2.5vw, 1.3rem) clamp(1.25rem, 5vw, 3rem) clamp(1.4rem, 3.5vw, 2rem);
+            text-align: center;
+        }
 
-        @media (max-width: 600px) {
-            .nav-link { flex: 1 1 auto; justify-content: center; font-size: 0.82rem; padding: 0.5rem; }
+        .brand-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--sky-500);
+            color: var(--white);
+            padding: 0.35rem 1rem;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow-sky);
+            border: 2px solid #000;
+        }
+
+        .brand-badge .dot {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            background: var(--white);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50%      { opacity: 0.5; transform: scale(0.85); }
+        }
+
+        .header h1 {
+            font-size: clamp(1.6rem, 5.5vw, 2.6rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            color: var(--ink-900);
+            margin: 0;
+        }
+
+        .header h1 .highlight {
+            color: var(--sky-600);
+            position: relative;
+            display: inline-block;
+        }
+
+        .header h1 .highlight::after {
+            content: '';
+            position: absolute;
+            left: 0; right: 0; bottom: 0.05em;
+            height: 0.28em;
+            background: var(--sky-200);
+            z-index: -1;
+            border-radius: 4px;
+        }
+
+        .header-body p {
+            font-size: clamp(0.92rem, 3vw, 1.05rem);
+            color: var(--ink-500);
+            max-width: 720px;
+            margin: 0 auto;
+            line-height: 1.55;
+        }
+
+        /* ========== MENÚ DE NAVEGACIÓN (idéntico al index) ========== */
+        .nav-bar {
+            background: var(--white);
+            border-radius: 999px;
+            padding: 0.4rem;
+            box-shadow: var(--shadow-md);
+            margin-bottom: 1.5rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 0.25rem;
+            border: 2px solid #000;
+        }
+
+        .nav-link {
+            color: var(--ink-700);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 0.55rem 1.2rem;
+            border-radius: 999px;
+            transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover {
+            background: var(--sky-50);
+            color: var(--sky-700);
+        }
+
+        .nav-link.active {
+            background: var(--sky-500);
+            color: var(--white);
+            box-shadow: var(--shadow-sky);
+            border: 2px solid #000;
+        }
+
+        .nav-link.active:hover {
+            background: var(--sky-600);
+            color: var(--white);
+        }
+
+        /* ========== TOOLBAR ========== */
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .toolbar-left {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem 1.25rem;
+        }
+
+        .toolbar-info {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: var(--sky-200);
+        }
+
+        .toolbar-info strong {
+            color: var(--sky-300);
+            font-weight: 700;
+        }
+
+        .toolbar-time {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.82rem;
+            color: var(--sky-200);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+
+        .toolbar-time .time-icon {
+            font-size: 0.9rem;
+            opacity: 0.85;
+        }
+
+        .btn {
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.85rem;
+            border: 2px solid #000;
+            border-radius: 999px;
+            padding: 0.6rem 1.2rem;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s, background 0.15s, border-color 0.15s, color 0.15s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            touch-action: manipulation;
+        }
+
+        .btn:active { transform: scale(0.96); }
+
+        .btn-ghost {
+            background: rgba(255, 255, 255, 0.08);
+            color: var(--sky-100);
+            backdrop-filter: blur(6px);
+        }
+        .btn-ghost:hover {
+            border-color: var(--sky-400);
+            color: var(--white);
+            background: rgba(14, 165, 233, 0.18);
+        }
+
+        /* ========== GLOSARIO: CONTROLES ========== */
+        .glossary-panel {
+            background: var(--white);
+            border-radius: var(--radius);
+            border: 2px solid #000;
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+
+        .controls {
+            background: var(--sky-50);
+            padding: 1.2rem clamp(1rem, 4vw, 2rem);
+            border-bottom: 2px solid #000;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            border-radius: 2rem;
+            border: 2px solid #000;
+            font-size: 1rem;
+            margin-bottom: 1rem;
+            font-family: inherit;
+            background: var(--white);
+            color: var(--ink-900);
+        }
+        .search-box:focus {
+            outline: none;
+            border-color: var(--sky-500);
+            box-shadow: 0 0 0 3px var(--sky-200);
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            justify-content: center;
+        }
+
+        .filter-btn {
+            background: var(--sky-100);
+            color: var(--ink-700);
+            border: 2px solid #000;
+            padding: 0.4rem 1rem;
+            border-radius: 2rem;
+            font-weight: bold;
+            font-size: clamp(0.7rem, 3.5vw, 0.85rem);
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+
+        .filter-btn.active {
+            background: var(--sky-500);
+            color: var(--white);
+            box-shadow: var(--shadow-sky);
+        }
+
+        .stats {
+            text-align: center;
+            margin-top: 0.8rem;
+            font-size: 0.85rem;
+            color: var(--sky-700);
+            font-weight: 600;
+        }
+
+        /* ========== GLOSARIO: ÁREA Y TARJETAS ========== */
+        .glossary-area {
+            padding: 1.5rem clamp(1rem, 4vw, 2rem);
+            min-height: 500px;
+        }
+
+        .term-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 1.2rem;
+        }
+
+        .term-card {
+            background: var(--sky-50);
+            border-radius: 1.2rem;
+            border: 2px solid #000;
+            border-left: 6px solid var(--sky-600);
+            padding: 1rem;
+            transition: 0.15s;
+            box-shadow: var(--shadow-sm);
+        }
+        .term-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+            border-left-color: var(--sky-400);
+        }
+
+        .term-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--ink-900);
+            margin-bottom: 0.4rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+
+        .category-badge {
+            background: var(--sky-600);
+            color: var(--white);
+            padding: 0.2rem 0.6rem;
+            border-radius: 2rem;
+            font-size: 0.65rem;
+            font-weight: normal;
+            border: 1px solid #000;
+        }
+
+        .definition {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: var(--ink-700);
+            margin: 0.5rem 0;
+            text-align: justify;
+        }
+
+        .example {
+            background: var(--sky-100);
+            padding: 0.5rem 0.8rem;
+            border-radius: 1rem;
+            font-size: 0.8rem;
+            color: var(--sky-700);
+            font-style: italic;
+            margin-top: 0.5rem;
+            border: 1px solid #000;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 2rem;
+            background: var(--sky-50);
+            border-radius: 1.5rem;
+            color: var(--ink-500);
+            border: 2px dashed var(--sky-300);
+        }
+
+        /* ========== FOOTER (idéntico al index) ========== */
+        footer {
+            margin-top: 2.5rem;
+            padding: 1.5rem 1rem;
+            text-align: center;
+            color: var(--sky-200);
+            font-size: clamp(0.75rem, 2.8vw, 0.85rem);
+            border-top: 1px solid rgba(125, 211, 252, 0.2);
+            line-height: 1.7;
+        }
+
+        footer a {
+            color: var(--sky-300);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        footer a:hover { color: var(--white); text-decoration: underline; }
+
+        /* ========== RESPONSIVE ========== */
+        @media (max-width: 640px) {
+            .term-grid {
+                grid-template-columns: 1fr;
+            }
+            .toolbar { justify-content: center; }
+            .toolbar-left { justify-content: center; width: 100%; }
+            .nav-bar { border-radius: var(--radius); padding: 0.6rem; }
+            .nav-link { flex: 1 1 auto; justify-content: center; padding: 0.5rem; font-size: 0.82rem; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
         }
     </style>
 </head>
 <body>
 <div class="master-container">
+
+    <!-- CABECERA -->
     <header class="header">
         <div class="header-head">
-            <h1>📚 Glosario Global de Estudio
-                <span class="subtitulo">Conceptos de los 20 Juegos</span>
-            </h1>
+            <div class="header-content">
+                <span class="brand-badge">
+                    <span class="dot"></span> Plataforma Educativa
+                </span>
+                <h1>Glosario de estudio <span class="highlight">académico</span></h1>
+            </div>
         </div>
         <div class="header-body">
-            <p>🎓 Consulta, repasa y prepárate para superar todos los desafíos.</p>
+            <p>📚 Literatura · Gramática · Historia de Cuba · Más de 180 conceptos extraídos de los juegos educativos. Filtra por categoría o busca palabras clave.</p>
         </div>
     </header>
 
-    <nav class="nav-bar">
-        <a href="../index.html" class="nav-link">🏠 Inicio Portal</a>
-        <a href="../glosario.html" class="nav-link active">📚 Glosario</a>
-        <a href="../acerca-de.html" class="nav-link">ℹ️ Acerca de</a>
-        <a href="../contacto.html" class="nav-link">✉️ Contacto</a>
+    <!-- MENÚ DE NAVEGACIÓN SUPERIOR -->
+    <nav class="nav-bar" aria-label="Navegación principal">
+        <a href="index.html" class="nav-link">🏠 Inicio</a>
+        <a href="glosario.html" class="nav-link active">📚 Glosario</a>
+        <a href="acerca-de.html" class="nav-link">ℹ️ Acerca de</a>
+        <a href="contacto.html" class="nav-link">✉️ Contacto</a>
     </nav>
 
-    <div class="game-panel">
-        <div class="instructions-panel">
-            📖 <strong>¿Cómo estudiar?</strong> Lee cada ficha. Encontrarás la definición del concepto, un ejemplo y un consejo clave. Todo lo que necesitas para los 20 juegos está aquí.
+    <!-- TOOLBAR -->
+    <div class="toolbar">
+        <div class="toolbar-left">
+            <div class="toolbar-info">
+                📖 <strong id="toolbarCount">Cargando...</strong> términos académicos
+            </div>
+            <div class="toolbar-time" id="toolbarTime" title="Hora de Caracas">
+                <span class="time-icon">🕐</span>
+                <span id="timeText">Cargando hora...</span>
+            </div>
         </div>
-
-        <div class="glosario-grid">
-            
-            <!-- ================= MÓDULO 1: FIGURAS LITERARIAS Y RECURSOS (Juegos 1-10) ================= -->
-            <div class="module-title">Módulo 1 · Figuras y Recursos Literarios</div>
-
-            <div class="ficha">
-                <div class="ficha-title">🌿 Metáfora</div>
-                <div class="ficha-def">Identificación de un término real con uno imaginario, sin usar un nexo comparativo.</div>
-                <div class="ficha-example">Ejemplo: "Sus cabellos son oro".</div>
-                <div class="ficha-tip">🤖 Consejo: Crea imágenes poderosas; evita usar la palabra "como".</div>
-            </div>
-
-            <div class="ficha">
-                <div class="ficha-title">⚖️ Símil o comparación</div>
-                <div class="ficha-def">Comparación explícita entre dos elementos usando nexos como "como", "cual", "parece".</div>
-                <div class="ficha-example">Ejemplo: "Brillaba como el sol".</div>
-                <div class="ficha-tip">🤖 Consejo: Es fácil de identificar por el nexo comparativo.</div>
-            </div>
-
-            <div class="ficha">
-                <div class="ficha-title">🌬️ Personificación</div>
-                <div class="ficha-def">Atribuir cualidades humanas a objetos, animales o ideas abstractas.</div>
-                <div class="ficha-example">Ejemplo: "El viento susurraba".</div>
-                <div class="ficha-tip">🤖 Consejo: Da vida a lo inanimado.</div>
-            </div>
-
-            <div class="ficha">
-                <div class="ficha-title">🔍 Hipérbole</div>
-                <div class="ficha-def">Exageración desmesurada de una característica o situación.</div>
-                <div class="ficha-example">Ejemplo: "Te he llamado mil veces".</div>
-                <div class="ficha-tip">🤖 Consejo: Úsala para enfatizar sentimientos o acciones.</div>
-            </div>
-
-            <div class="ficha">
-                <div class="ficha-title">🔁 Anáfora</div>
-                <div class="ficha-def">Repetición de una o varias palabras al inicio de versos u oraciones.</div>
-                <div class="ficha-example">Ejemplo: "¡Oh noche que guiaste! ¡Oh noche amable!".</div>
-                <div class="ficha-tip">🤖 Consejo: Genera ritmo y énfasis.</div>
-            </div>
-
-            <div class="ficha">
-                <div class="ficha-title">🎵 Aliteración</div>
-                <div class="ficha-def">Repetición de sonidos similares (generalmente consonánticos) en una frase.</div>
-                <div class="ficha-example">Ejemplo: "El susurro del viento".</div>
-                <div class="ficha-tip">🤖 Consejo: Crea musicalidad y ritmo.</div>
-            </div>
-
-            <div class="ficha">
-                <div class="ficha-title">📖 Epíteto</div>
-                <div class="ficha-def">Adjetivo que resalta una cualidad inherente al sustantivo.</div>
-                <div class="ficha-example">Ejemplo: "Blanca nieve", "verde campo".</div>
-                <div class="ficha-tip">🤖 Consejo: Añade belleza sin información nueva.</div>
-            </div>
-
-            <div class="ficha">
-                <div class="ficha-title">🔄 Hipérbaton</div>
-                <div class="ficha-def">Alteración del orden lógico o gramatical de las palabras.</div>
-                <div class="ficha-example">Ejemplo: "Del salón en el ángulo oscuro".</div>
-                <div class="ficha-tip">🤖 Consejo: Busca un efecto poético o rítmico.</div>
-            </div>
-
-            <div class="ficha">
-                <div class="ficha-title">🎭 Paradoja</div>
-                <div class="ficha-def">Unión de ideas opuestas que aparentemente se contradicen.</div>
-                <div class="ficha-example">Ejemplo: "Vivo sin vivir en mí".</div>
-                <div class="ficha-tip">🤖 Consejo: Invita a la reflexión profunda.</div>
-            </div>
-
-            <div class="ficha">
-                <div class="ficha-title">⚡ Sinestesia</div>
-                <div class="ficha-def">Mezcla de sensaciones percibidas por diferentes sentidos.</div>
-                <div class="ficha-example">Ejemplo: "Sabor amargo del adiós".</div>
-                <div class="ficha-tip">🤖 Consejo: Une lo auditivo, visual, gustativo, etc.</div>
-            </div>
-
-            <div class="ficha">
-                <div class="ficha-title">🧩 Metonimia</div>
-                <div class="ficha-def">Designar algo con el nombre de otra cosa con relación de causa, procedencia o cercanía.</div>
-                <div class="ficha-example">Ejemplo: "Leer a Cervantes" (leer sus obras).</div>
-                <div class="ficha-tip">🤖 Consejo: Relación de contigüidad.</div>
-            </div>
-
-            <div class="ficha">
-                <div class="ficha-title">🏛️ Sinécdoque</div>
-                <div class="ficha-def">Designar el todo por la parte o la parte por el todo.</div>
-                <div class="ficha-example">Ejemplo: "La ciudad entera lo supo".</div>
-                <div class="ficha-tip">🤖 Consejo: Es un tipo especial de metonimia.</div>
-            </div>
-
-            <div class="ficha">
-                <div class="ficha-title">🎭 Oxímoron</div>
-                <div class="ficha-def">Unión de dos conceptos contradictorios en una misma expresión.</div>
-                <div class="ficha-example">Ejemplo: "Oscura claridad", "dulce amargura".</div>
-                <div class="ficha-tip">🤖 Consejo: Similar a la paradoja, pero condensado en dos palabras.</div>
-            </div>
-
-            <div class="ficha">
-                <div class="ficha-title">📜 Enumeración</div>
-                <div class="ficha-def">Acumulación de elementos similares en una frase.</div>
-                <div class="ficha-example">Ejemplo: "Corrió, saltó, gritó, ganó".</div>
-                <div class="ficha-tip">🤖 Consejo: Da dinamismo a la acción.</div>
-            </div>
-
-            <div class="ficha">
-                <div class="ficha-title">⏩ Asíndeton</div>
-                <div class="ficha-def">Omisión de conjunciones en una enumeración.</div>
-                <div class="ficha-example">Ejemplo: "Llegué, vi, vencí".</div>
-                <div class="ficha-tip">🤖 Consejo: Acelera el ritmo del texto.</div>
-            </div>
-
-            <div class="ficha">
-                <div class="ficha-title">🔁 Polisíndeton</div>
-                <div class="ficha-def">Repetición innecesaria de conjunciones.</div>
-                <div class="ficha-example">Ejemplo: "¡Y corre, y vuela, y grita!".</div>
-                <div class="ficha-tip">🤖 Consejo: Da lentitud y énfasis.</div>
-            </div>
-
-            <!-- ================= MÓDULO 2: MOVIMIENTOS LITERARIOS (Juego 2) ================= -->
-            <div class="module-title">Módulo 2 · Movimientos Literarios</div>
-
-            <div class="ficha">
-                <div class="ficha-title">🏛️ Barroco</div>
-                <div class="ficha-def">Movimiento artístico y literario caracterizado por la ornamentación excesiva, el contraste y la complejidad.</div>
-                <div class="ficha-tip">🤖 Consejo: Piensa en "recargado", "complejo" y "oscuro".</div>
-            </div>
-
-            <div class="ficha">
-                <div class="ficha-title">📖 Realismo</div>
-                <div class="ficha-def">Movimiento que busca representar la realidad de forma objetiva, detallada y verosímil.</div>
-                <div class="ficha-tip">🤖 Consejo: Muestra la vida tal cual es, sin idealizarla.</div>
-            </div>
-
-            <div class="ficha">
-                <div class="ficha-title">🎨 Romanticismo</div>
-                <div class="ficha-def">Movimiento que exalta los sentimientos, la libertad, el yo y la naturaleza.</div>
-                <div class="ficha-tip">🤖 Consejo: Prioriza la emoción sobre la razón.</div>
-            </div>
-
-            <div class="ficha">
-                <div class="ficha-title">✨ Modernismo</div>
-                <div class="ficha-def">Movimiento literario hispanoamericano que busca la belleza, la musicalidad y el refinamiento estético.</div>
-                <div class="ficha-tip">🤖 Consejo: Máximo exponente: Rubén Darío. En Cuba: José Martí.</div>
-            </div>
-
-            <!-- ================= MÓDULO 3: ORTOGRAFÍA Y GRAMÁTICA (Juegos 3 y 6) ================= -->
-            <div class="module-title">Módulo 3 · Ortografía y Gramática</div>
-
-            <div class="ficha">
-                <div class="ficha-title">✍️ Acento Diacrítico</div>
-                <div class="ficha-def">Tilde que se usa para diferenciar palabras que se escriben igual pero tienen distinto significado o función.</div>
-                <div class="ficha-example">Ejemplo: "Él" (pronombre) y "el" (artículo); "sé" (verbo) y "se" (pronombre).</div>
-                <div class="ficha-tip">🤖 Consejo: Fíjate en la función de la palabra en la oración.</div>
-            </div>
-
-            <div class="ficha">
-                <div class="ficha-title">✍️ Uso de la Coma</div>
-                <div class="ficha-def">Signo de puntuación que indica una pausa breve dentro de una oración.</div>
-                <div class="ficha-example">Ejemplo: "Los niños, los ancianos y las mujeres esperan."</div>
-                <div class="ficha-tip">🤖 Consejo: Úsala para separar elementos de una lista o frases explicativas.</div>
-            </div>
-
-            <div class="ficha">
-                <div class="ficha-title">✍️ Palabras Agudas</div>
-                <div class="ficha-def">Palabras cuya sílaba tónica es la última. Llevan tilde si terminan en vocal, -n o -s.</div>
-                <div class="ficha-example">Ejemplo: "Martí", "canción", "compás".</div>
-                <div class="ficha-tip">🤖 Consejo: Identifica la fuerza de voz al final de la palabra.</div>
-            </div>
-
-            <div class="ficha">
-                <div class="ficha-title">✍️ Palabras Llanas o Graves</div>
-                <div class="ficha-def">Palabras cuya sílaba tónica es la penúltima. Llevan tilde si NO terminan en vocal, -n o -s.</div>
-                <div class="ficha-example">Ejemplo: "Árbol", "lápiz", "eterno" (sin tilde).</div>
-                <div class="ficha-tip">🤖 Consejo: Revisa la terminación de la palabra.</div>
-            </div>
-
-            <div class="ficha">
-                <div class="ficha-title">✍️ Uso de la "B" y "V"</div>
-                <div class="ficha-def">Reglas ortográficas que rigen el uso correcto de estas letras según su origen o contexto.</div>
-                <div class="ficha-example">Ejemplo: Se escribe "b" en los verbos terminados en "-aba" (cantaba) y "v" en los adjetivos terminados en "-ava" (octava).</div>
-            </div>
-
-            <!-- ================= MÓDULO 4: HISTORIA Y LITERATURA CUBANA (Juegos 11-14) ================= -->
-            <div class="module-title">Módulo 4 · Historia y Literatura Cubana</div>
-
-            <div class="ficha">
-                <div class="ficha-title">🇨🇺 Grito de Yara (1868)</div>
-                <div class="ficha-def">Inicio de la Guerra de los Diez Años. Carlos Manuel de Céspedes libera a sus esclavos y se alza en armas.</div>
-                <div class="ficha-tip">🤖 Dato clave: 1868 marca el inicio de la primera gran guerra independentista.</div>
-            </div>
-
-            <div class="ficha">
-                <div class="ficha-title">📜 Pacto del Zanjón (1878)</div>
-                <div class="ficha-def">Tratado que puso fin a la Guerra de los Diez Años sin lograr la independencia de Cuba.</div>
-                <div class="ficha-tip">🤖 Dato clave: Generó la Protesta de Baraguá, liderada por Antonio Maceo.</div>
-            </div>
-
-            <div class="ficha">
-                <div class="ficha-title">⚔️ Guerra Necesaria (1895)</div>
-                <div class="ficha-def">Reinicio de la lucha independentista liderada por José Martí, Máximo Gómez y Antonio Maceo.</div>
-                <div class="ficha-tip">🤖 Dato clave: Aquí muere José Martí en Dos Ríos.</div>
-            </div>
-
-            <div class="ficha">
-                <div class="ficha-title">👤 José Martí (1853-1895)</div>
-                <div class="ficha-def">Héroe nacional, escritor, poeta y organizador de la Guerra del 95. Autor de "Versos Sencillos".</div>
-                <div class="ficha-example">Frase célebre: "Ser cultos es ser libres".</div>
-            </div>
-
-            <div class="ficha">
-                <div class="ficha-title">👤 Carlos Manuel de Céspedes (1819-1874)</div>
-                <div class="ficha-def">Padre de la Patria e iniciador de la Guerra de los Diez Años.</div>
-                <div class="ficha-example">Frase célebre: "La independencia o la muerte".</div>
-            </div>
-
-            <div class="ficha">
-                <div class="ficha-title">👤 Antonio Maceo (1845-1896)</div>
-                <div class="ficha-def">Conocido como el "Titán de Bronce". Lugarteniente general del Ejército Libertador.</div>
-                <div class="ficha-example">Frase célebre: "¡No queremos la independencia de España!".</div>
-            </div>
-
-            <div class="ficha">
-                <div class="ficha-title">👤 Mariana Grajales (1815-1893)</div>
-                <div class="ficha-def">Madre de la Patria. Formó a sus hijos para la lucha independentista.</div>
-                <div class="ficha-example">Frase célebre: "¿Dónde están mis hijos? Que cumplan con su deber".</div>
-            </div>
-
-            <div class="ficha">
-                <div class="ficha-title">📜 "Espejo de paciencia" (1608)</div>
-                <div class="ficha-def">Primer poema épico cubano, escrito por Silvestre de Balboa.</div>
-            </div>
-
-            <div class="ficha">
-                <div class="ficha-title">📜 "Motivos de son" (1930)</div>
-                <div class="ficha-def">Libro fundacional de la poesía negra hispanoamericana, escrito por Nicolás Guillén.</div>
-            </div>
-
-            <!-- ================= MÓDULO 5: NARRATIVA Y DEBATE (Juegos 9 y 10) ================= -->
-            <div class="module-title">Módulo 5 · Análisis y Creación Literaria</div>
-
-            <div class="ficha">
-                <div class="ficha-title">📖 Identidad Nacional</div>
-                <div class="ficha-def">Conjunto de rasgos culturales, históricos y sociales que definen a un pueblo.</div>
-                <div class="ficha-example">Ejemplo: El mestizaje, la música, la literatura y la lucha por la libertad definen la cubanía.</div>
-            </div>
-
-            <div class="ficha">
-                <div class="ficha-title">🤖 Análisis de Recursos</div>
-                <div class="ficha-def">Proceso de identificar figuras literarias (metáforas, símiles, personificaciones) en un texto.</div>
-                <div class="ficha-tip">🤖 Consejo: Lee detenidamente y busca comparaciones o exageraciones.</div>
-            </div>
-
-            <div class="ficha">
-                <div class="ficha-title">📝 Creación Literaria</div>
-                <div class="ficha-def">El arte de escribir textos originales aplicando técnicas narrativas y recursos expresivos.</div>
-                <div class="ficha-tip">🤖 Consejo: Usa la imaginación y aplica lo aprendido en los juegos.</div>
-            </div>
-
-        </div>
+        <button id="resetGlossaryBtn" class="btn btn-ghost" type="button">
+            🔄 Limpiar filtros
+        </button>
     </div>
 
+    <!-- CONTENEDOR DEL GLOSARIO -->
+    <main class="glossary-panel">
+        <div class="controls">
+            <input type="text" id="searchInput" class="search-box" placeholder="🔍 Buscar término, autor o definición...">
+            <div class="filter-buttons" id="filterContainer">
+                <button class="filter-btn active" data-cat="all">📌 Todos</button>
+                <button class="filter-btn" data-cat="Figuras literarias">🎭 Figuras literarias</button>
+                <button class="filter-btn" data-cat="Movimientos literarios">📖 Movimientos</button>
+                <button class="filter-btn" data-cat="Gramática y ortografía">✍️ Gramática</button>
+                <button class="filter-btn" data-cat="Autores cubanos">🖋️ Autores cubanos</button>
+                <button class="filter-btn" data-cat="Personajes históricos">🏛️ Personajes históricos</button>
+                <button class="filter-btn" data-cat="Eventos históricos">📅 Eventos históricos</button>
+                <button class="filter-btn" data-cat="Conceptos históricos">🇨🇺 Conceptos históricos</button>
+                <button class="filter-btn" data-cat="Documentos históricos">📜 Documentos</button>
+                <button class="filter-btn" data-cat="Símbolos patrios">⭐ Símbolos patrios</button>
+                <button class="filter-btn" data-cat="Debates y posturas">🗣️ Debates / posturas</button>
+            </div>
+            <div class="stats" id="stats">Cargando glosario...</div>
+        </div>
+        <div class="glossary-area" id="glossaryArea">
+            <div class="term-grid" id="termGrid"></div>
+        </div>
+    </main>
+
+    <!-- MENÚ DE NAVEGACIÓN INFERIOR -->
+    <nav class="nav-bar" aria-label="Navegación secundaria" style="margin-top: 2.5rem; margin-bottom: 0;">
+        <a href="index.html" class="nav-link">🏠 Inicio</a>
+        <a href="glosario.html" class="nav-link active">📚 Glosario</a>
+        <a href="acerca-de.html" class="nav-link">ℹ️ Acerca de</a>
+        <a href="contacto.html" class="nav-link">✉️ Contacto</a>
+    </nav>
+
+    <!-- FOOTER -->
     <footer>
-        <p>🇨🇺 Proyecto Sectorial · Simulación de Inteligencia Artificial como apoyo al aprendizaje</p>
-        <p>MSc. Claudia María de los Santos · <a href="https://www.facebook.com/sosasoftcuba.cu" target="_blank" rel="noopener" style="color: var(--sky-300); text-decoration: none; font-weight: 600;">Foros en Línea</a></p>
+        <p>Juegos Didácticos como apoyo al sistema de enseñanza y aprendizaje. Derechos reservados.</p>
+        <p>MSc. Claudia Peña Hechavarría · <a href="glosario.html">Glosario</a> · <a href="https://www.facebook.com/sosasoftcuba.cu" target="_blank" rel="noopener">Foros en Línea</a></p>
     </footer>
 </div>
+
+<script>
+    // --------------------------------------------------------------
+    //  GLOSARIO ARGUMENTADO Y COMPLETO (contenido intacto)
+    // --------------------------------------------------------------
+    const terminos = [
+        // ---------- FIGURAS LITERARIAS ----------
+        { term: "Metáfora", category: "Figuras literarias", definition: "Identificación directa entre dos términos (uno real y otro imaginario) que comparten una cualidad. Es la figura más poderosa de la poesía porque crea realidades nuevas.", example: "Sus cabellos son oro. (El color o brillo del cabello se equipara al metal precioso)" },
+        { term: "Personificación", category: "Figuras literarias", definition: "Otorgar rasgos humanos (acciones, sentimientos o lenguaje) a entes inanimados, animales o ideas abstractas. Humaniza la naturaleza y da fuerza expresiva.", example: "El viento susurraba secretos al oído de los pinos." },
+        { term: "Símil / Comparación", category: "Figuras literarias", definition: "Establece una relación de semejanza explícita mediante nexos como 'como', 'cual' o 'parece'. Permite visualizar lo abstracto a través de lo cotidiano.", example: "Brillaba como el sol en el horizonte matutino." },
+        { term: "Hipérbole", category: "Figuras literarias", definition: "Exageración intencional que busca un efecto emocional, humorístico o patético. Refuerza una idea al llevarla a extremos irreales.", example: "Te he llamado mil veces y nunca contestaste." },
+        { term: "Ironía", category: "Figuras literarias", definition: "Expresar lo contrario de lo que realmente se piensa, con un tono burlón o crítico. Provoca un desdoblamiento entre el sentido literal y el real.", example: "¡Qué bonito día! (dicho durante un diluvio)" },
+        { term: "Anáfora", category: "Figuras literarias", definition: "Repetición deliberada de una o varias palabras al inicio de versos o frases para crear ritmo, énfasis y cohesión emocional.", example: "¡Oh noche que guiaste! ¡Oh noche amable! (San Juan de la Cruz)" },
+        { term: "Retruécano", category: "Figuras literarias", definition: "Juego de palabras que invierte el orden de los términos en una misma oración, produciendo un efecto ingenioso o reflexivo.", example: "No hay camino, se hace camino al andar. (Antonio Machado)" },
+        { term: "Aliteración", category: "Figuras literarias", definition: "Repetición de sonidos consonánticos (o vocálicos) para sugerir sensaciones acústicas y reforzar el significado.", example: "El susurro del viento entre las ramas secas." },
+        { term: "Epíteto", category: "Figuras literarias", definition: "Adjetivo ornamental que resalta una cualidad inherente al sustantivo, a menudo innecesaria pero bellamente expresiva.", example: "blanca nieve, verde campo, dulce miel." },
+        { term: "Hipérbaton", category: "Figuras literarias", definition: "Alteración del orden gramatical estándar de las palabras para darle mayor musicalidad, suspense o énfasis.", example: "Del salón en el ángulo oscuro, de su dueña tal vez olvidada. (Gustavo Adolfo Bécquer)" },
+        { term: "Paradoja", category: "Figuras literarias", definition: "Unión de ideas opuestas que en apariencia se contradicen pero encierran una verdad profunda o sorprendente.", example: "Vivo sin vivir en mí, y tan alta vida espero que muero porque no muero. (Santa Teresa)" },
+        { term: "Onomatopeya", category: "Figuras literarias", definition: "Palabra cuya forma fónica imita el sonido natural que designa. Aporta realismo sensorial al texto.", example: "tic tac, guau, crac, pío-pío." },
+        { term: "Apóstrofe", category: "Figuras literarias", definition: "Interpelación vehemente a un ser presente, ausente, imaginario o a una idea abstracta, como si pudiera responder.", example: "¡Oh, muerte, ven silenciosa, que no quiero ver más luz!" },
+        { term: "Eufemismo", category: "Figuras literarias", definition: "Sustitución de una palabra o expresión tabú, violenta o desagradable por otra más suave o tolerable socialmente.", example: "pasar a mejor vida (en lugar de morrir)." },
+        { term: "Sínestesia", category: "Figuras literarias", definition: "Atribución de una sensación propia de un sentido a otro (oír colores, ver sonidos). Enriquece la percepción poética.", example: "sabor amargo del adiós, un grito verde." },
+        { term: "Metonimia", category: "Figuras literarias", definition: "Designar una cosa con el nombre de otra con la que mantiene una relación de causa-efecto, continente-contenido o autor-obra.", example: "Leer a Cervantes (sus obras)." },
+        { term: "Sinécdoque", category: "Figuras literarias", definition: "Tipo de metonimia que designa el todo por la parte, la parte por el todo, o la especie por el género.", example: "La ciudad entera lo supo (los habitantes)." },
+        { term: "Antítesis", category: "Figuras literarias", definition: "Contraposición de dos palabras, frases o ideas de significado opuesto para realzar el conflicto o la complejidad.", example: "El amor es tan corto y el olvido tan largo. (Pablo Neruda)" },
+        { term: "Asíndeton", category: "Figuras literarias", definition: "Omisión intencional de conjunciones para dar dinamismo, rapidez y sensación de acumulación desbordante.", example: "Llegué, vi, vencí. (Julio César)" },
+        { term: "Polisíndeton", category: "Figuras literarias", definition: "Repetición excesiva de conjunciones para crear una sensación de lentitud, abundancia o énfasis emocional.", example: "¡Y corre, y vuela, y grita, y arde de furia!" },
+
+        // ---------- MOVIMIENTOS LITERARIOS ----------
+        { term: "Romanticismo", category: "Movimientos literarios", definition: "Movimiento cultural del siglo XIX que exalta la libertad individual, la subjetividad, la naturaleza salvaje y los sentimientos intensos frente a la razón ilustrada.", example: "Poesía de José María Heredia: 'En medio del océano'." },
+        { term: "Modernismo", category: "Movimientos literarios", definition: "Renovación estética hispanoamericana que buscaba la belleza absoluta, el exotismo y la independencia del verso; Rubén Darío y José Martí son sus máximos exponentes.", example: "Azul... de Rubén Darío y 'Versos sencillos' de Martí." },
+        { term: "Barroco", category: "Movimientos literarios", definition: "Estilo recargado del siglo XVII que utiliza metáforas complejas, hipérbaton y contrastes extremos (desengaño, fugacidad de la vida).", example: "Soledades de Góngora, conceptismo de Quevedo." },
+        { term: "Vanguardismo", category: "Movimientos literarios", definition: "Conjunto de movimientos rupturistas del siglo XX (surrealismo, dadaísmo, futurismo) que rechazan la tradición y exploran lo irracional.", example: "El ultraísmo en España con Guillermo de Torre." },
+        { term: "Realismo", category: "Movimientos literarios", definition: "Corriente que busca representar la realidad de manera objetiva, con personajes comunes y crítica social, especialmente en la novela del siglo XIX.", example: "Benito Pérez Galdós: 'Fortunata y Jacinta'." },
+        { term: "Naturalismo", category: "Movimientos literarios", definition: "Extensión radical del realismo que aplica el determinismo biológico y social: el entorno y la herencia condicionan al individuo.", example: "Émile Zola: 'Germinal'." },
+        { term: "Simbolismo", category: "Movimientos literarios", definition: "Estilo poético que sugiere realidades profundas a través de símbolos, colores, musicalidad y misterio; prefiere la evocación a la descripción.", example: "Baudelaire: 'Las flores del mal'." },
+        { term: "Existencialismo", category: "Movimientos literarios", definition: "Corriente que aborda la angustia, la libertad y la responsabilidad humanas en un mundo sin sentido trascendente.", example: "Jean-Paul Sartre: 'La náusea', Albert Camus: 'El extranjero'." },
+        { term: "Surrealismo", category: "Movimientos literarios", definition: "Movimiento que busca expresar el funcionamiento del pensamiento sin control de la razón, mediante la escritura automática y lo onírico.", example: "André Breton: 'Manifiesto surrealista'." },
+        { term: "Neobarroco", category: "Movimientos literarios", definition: "Relectura del barroco en el siglo XX, con lenguaje exuberante, hipérbaton y referencias cultas; muy presente en la literatura cubana.", example: "José Lezama Lima: 'Paradiso'." },
+
+        // ---------- GRAMÁTICA Y ORTOGRAFÍA ----------
+        { term: "Sustantivo común", category: "Gramática y ortografía", definition: "Designa personas, animales u objetos de forma genérica, sin individualizarlos; es la base del léxico cotidiano.", example: "libro, ciudad, perro, esperanza." },
+        { term: "Sustantivo propio", category: "Gramática y ortografía", definition: "Identifica de manera única a un ser, lugar o entidad; se escribe con mayúscula inicial y no suele llevar determinantes.", example: "José, La Habana, Everest, Amazonía." },
+        { term: "Sustantivo abstracto", category: "Gramática y ortografía", definition: "Nombra conceptos, ideas, sentimientos o cualidades que no pueden percibirse por los sentidos, esenciales para el pensamiento.", example: "libertad, justicia, melancolía, esperanza." },
+        { term: "Sustantivo colectivo", category: "Gramática y ortografía", definition: "En singular designa un conjunto homogéneo de seres u objetos, lo que permite economía lingüística.", example: "bosque (árboles), rebaño (ovejas), ejército (soldados)." },
+        { term: "Adjetivo calificativo", category: "Gramática y ortografía", definition: "Expresa una cualidad o propiedad del sustantivo, ya sea concreta o abstracta; admite grados comparativo y superlativo.", example: "alto, rojo, inteligente, dulce." },
+        { term: "Adjetivo posesivo", category: "Gramática y ortografía", definition: "Indica pertenencia o posesión con respecto a las personas gramaticales; concuerda en número con el objeto poseído.", example: "mi, tu, su, nuestro, vuestro, su." },
+        { term: "Verbo regular", category: "Gramática y ortografía", definition: "Mantiene la raíz invariable y sigue las desinencias del modelo de conjugación (amar, temer, partir).", example: "amar (amo, amas, amó); saltar." },
+        { term: "Verbo irregular", category: "Gramática y ortografía", definition: "Al conjugarse modifica su raíz o sus desinencias, no se ajusta a los paradigmas regulares.", example: "ser (soy, eres, fui), ir, tener, poner." },
+        { term: "Modo indicativo", category: "Gramática y ortografía", definition: "Expresa hechos reales, objetivos o seguros; sitúa la acción en el tiempo (presente, pasado, futuro).", example: "Yo estudio todas las mañanas." },
+        { term: "Modo subjuntivo", category: "Gramática y ortografía", definition: "Expresa deseos, dudas, probabilidades o acciones hipotéticas; casi siempre va subordinado a otro verbo.", example: "Espero que estudies para el examen." },
+        { term: "Modo imperativo", category: "Gramática y ortografía", definition: "Expresa mandato, ruego o consejo directo; carece de primera persona del singular.", example: "¡Estudia con dedicación!" },
+        { term: "Palabra aguda", category: "Gramática y ortografía", definition: "Lleva el acento prosódico en la última sílaba; se tildan cuando terminan en -n, -s o vocal.", example: "café, reloj, canción, estrés." },
+        { term: "Palabra grave (llana)", category: "Gramática y ortografía", definition: "La sílaba tónica es la penúltima; llevan tilde si no terminan en -n, -s o vocal.", example: "árbol, fácil, lápiz, almíbar." },
+        { term: "Palabra esdrújula", category: "Gramática y ortografía", definition: "El acento recae en la antepenúltima sílaba; todas llevan tilde sin excepción.", example: "pájaro, médico, teléfono, esdrújula." },
+        { term: "Uso de la coma", category: "Gramática y ortografía", definition: "Signo de puntuación que indica una pausa breve; separa elementos de una enumeración, vocativos, incisos y evita ambigüedades.", example: "Los niños, los ancianos y los jóvenes esperan." },
+
+        // ---------- AUTORES CUBANOS ----------
+        { term: "José Martí", category: "Autores cubanos", definition: "Poeta, ensayista, periodista y héroe nacional. Fundador del Partido Revolucionario Cubano y autor intelectual de la Guerra del 95. Su obra fusiona modernismo y compromiso ético.", example: "Cultivo una rosa blanca / en enero como en mayo. (Versos sencillos)" },
+        { term: "Nicolás Guillén", category: "Autores cubanos", definition: "Poeta de la negritud y la reivindicación afrocubana; incorporó ritmos del son, la rumba y el lenguaje popular para denunciar el racismo.", example: "Motivos de son, Sóngoro cosongo, El son entero." },
+        { term: "Dulce María Loynaz", category: "Autores cubanos", definition: "Poetisa intimista de verso lírico y hondo simbolismo; Premio Cervantes 1992, su obra maestra 'Jardín' explora el amor y la soledad.", example: "Jardín (novela poemática)." },
+        { term: "Alejo Carpentier", category: "Autores cubanos", definition: "Novelista, musicólogo y ensayista. Acuñó el concepto de 'lo real maravilloso' y renovó la narrativa histórica latinoamericana.", example: "El reino de este mundo (sobre la Revolución haitiana)." },
+        { term: "José Lezama Lima", category: "Autores cubanos", definition: "Poeta y novelista neobarroco, creador de un sistema poético personal (la 'sucesiva heredad'). Su novela 'Paradiso' es cumbre de la literatura cubana.", example: "Paradiso, La expresión americana." },
+        { term: "Nancy Morejón", category: "Autores cubanos", definition: "Poeta afrocubana contemporánea; su obra 'Mujer negra' se ha convertido en un ícono de la identidad y la resistencia femenina.", example: "Mujer negra / resucito en la esperanza." },
+        { term: "Gertrudis Gómez de Avellaneda", category: "Autores cubanos", definition: "Escritora romántica, precursora del feminismo literario. Abordó la pasión, la libertad y el dolor del exilio.", example: "Al partir (soneto emblemático)." },
+
+        // ---------- PERSONAJES HISTÓRICOS ----------
+        { term: "Carlos Manuel de Céspedes", category: "Personajes históricos", definition: "Padre de la Patria, iniciador del Grito de Yara (1868) y primer presidente de la República en Armas. Simboliza la decisión ética de liberar a sus esclavos para luchar por la independencia.", example: "El 10 de octubre de 1868 dio la libertad a sus esclavos y los convocó a la guerra." },
+        { term: "Antonio Maceo", category: "Personajes históricos", definition: "Titán de Bronce, lugarteniente general del Ejército Libertador. Férreo opositor al Pacto del Zanjón (Protesta de Baraguá). Murió combatiendo sin claudicar.", example: "Protesta de Baraguá: 'No aceptamos la paz sin independencia'." },
+        { term: "Máximo Gómez", category: "Personajes históricos", definition: "Generalísimo del Ejército Libertador, estratega dominicano-cubano. Diseñó la Invasión de Oriente a Occidente (1895), campaña decisiva para la independencia.", example: "La Invasión: 1500 hombres cruzaron la trocha de Júcaro a Morón." },
+        { term: "Mariana Grajales", category: "Personajes históricos", definition: "Madre de la Patria, mujer de extraordinaria abnegación que formó a sus hijos (Maceo entre ellos) en el ideario independentista. Símbolo del sacrificio maternal.", example: "Atendió heridos en campaña y alentó la resistencia." },
+        { term: "Camilo Cienfuegos", category: "Personajes históricos", definition: "Comandante rebelde, héroe de la Revolución Cubana. Conocido como 'El Señor de la Vanguardia' por su audacia militar y lealtad a Fidel Castro.", example: "Vas bien, Fidel (frase pronunciada durante la entrada a La Habana)." },
+        { term: "Frank País", category: "Personajes históricos", definition: "Líder del Movimiento 26 de Julio en Santiago de Cuba. Organizó el alzamiento del 30 de noviembre de 1956. Asesinado a los 22 años, se convirtió en mártir.", example: "Morir por la patria es vivir (epígrafe de su legado)." },
+        { term: "Félix Varela", category: "Personajes históricos", definition: "Filósofo, sacerdote y educador, precursor intelectual de la independencia cubana. Enseñó la libertad desde la cátedra y el periodismo.", example: "La educación es el arte de hacer humanos." },
+
+        // ---------- EVENTOS HISTÓRICOS ----------
+        { term: "Grito de Yara", category: "Eventos históricos", definition: "Inicio de la Guerra de los Diez Años (1868). Carlos Manuel de Céspedes se levantó en La Demajagua y lanzó el manifiesto revolucionario. Primer intento sostenido de independencia.", example: "El 10 de octubre de 1868 se alzó contra España." },
+        { term: "Pacto del Zanjón", category: "Eventos históricos", definition: "Tratado que puso fin a la Guerra de los Diez Años sin lograr la independencia ni la abolición de la esclavitud (1878). Generó enorme descontento.", example: "Antonio Maceo lo rechazó con la Protesta de Baraguá." },
+        { term: "Protesta de Baraguá", category: "Eventos históricos", definition: "Rechazo público de Antonio Maceo al Pacto del Zanjón el 15 de marzo de 1878. Afirmó que la guerra continuaría hasta la independencia total.", example: "Maceo rompió su sable contra un árbol en señal de protesta." },
+        { term: "Guerra Chiquita", category: "Eventos históricos", definition: "Segundo conflicto independentista (1879-1880), liderado por Calixto García. Breve y reprimido, pero mantuvo viva la llama revolucionaria.", example: "Calvario (poema de José Martí inspirado en esta guerra)." },
+        { term: "Grito de Baire", category: "Eventos históricos", definition: "Reinicio de la guerra independentista el 24 de febrero de 1895, organizado por José Martí, Máximo Gómez y Antonio Maceo. Inicio de la Guerra Necesaria.", example: "Martí escribió: 'Nueva y revolucionaria es la guerra que hoy comienza'." },
+        { term: "Muerte de José Martí", category: "Eventos históricos", definition: "El Apóstol cae en combate en Dos Ríos, el 19 de mayo de 1895. Su muerte fue un golpe moral pero fortaleció la determinación independentista.", example: "Golpe al independentismo que unificó más la lucha." },
+        { term: "Muerte de Antonio Maceo", category: "Eventos históricos", definition: "El Titán de Bronce muere en San Pedro (provincia de La Habana) el 7 de diciembre de 1896, junto a su ayudante Panchito Gómez Toro.", example: "Pérdida irreparable para el Ejército Libertador." },
+        { term: "Intervención norteamericana", category: "Eventos históricos", definition: "EE. UU. interviene en Cuba en 1898 tras la explosión del acorazado Maine. Impide la entrada del Ejército Libertador a Santiago y establece un gobierno militar.", example: "Fin del dominio español pero inicio del neocolonialismo y la Enmienda Platt." },
+        { term: "Constitución de 1940", category: "Eventos históricos", definition: "Carta Magna progresista, considerada una de las más avanzadas del mundo: estableció el sufragio femenino, la educación gratuita, derechos laborales y la función social de la propiedad.", example: "Voto femenino, derecho a la huelga, límite a la propiedad latifundista." },
+        { term: "Triunfo de la Revolución", category: "Eventos históricos", definition: "Entrada de las tropas rebeldes del Ejército Rebelde a La Habana el 1 de enero de 1959, tras la huida de Fulgencio Batista. Fin de la dictadura e inicio de una nueva etapa política.", example: "Camilo Cienfuegos y Fidel Castro lideraron la llegada a la capital." },
+
+        // ---------- CONCEPTOS HISTÓRICOS ----------
+        { term: "Independencia", category: "Conceptos históricos", definition: "Separación política y jurídica del dominio español, alcanzada tras tres guerras independentistas (1868-1898). No fue plena debido a la intervención estadounidense.", example: "Guerras de independencia: Diez Años, Guerra Chiquita, Guerra del 95." },
+        { term: "República", category: "Conceptos históricos", definition: "Forma de gobierno sin monarquía, proclamada el 20 de mayo de 1902 bajo la tutela de la Enmienda Platt. Soberanía limitada por EE. UU.", example: "Primera intervención estadounidense (1898-1902) y gobierno de Tomás Estrada Palma." },
+        { term: "Soberanía", category: "Conceptos históricos", definition: "Poder supremo de un Estado para gobernarse sin injerencia externa. Los independentistas cubanos lucharon por ella, pero fue recortada por la Enmienda Platt y el Tratado de Relaciones.", example: "Autodeterminación como principio martiano." },
+        { term: "Abolición", category: "Conceptos históricos", definition: "Fin de la esclavitud en Cuba. Se decretó en 1886 mediante la Ley de Patronato (1880) y la abolición final. Fue un proceso gradual presionado por los independentistas.", example: "Ley de Patronato: ocho años de 'patronato' antes de la libertad plena." },
+        { term: "Colonia", category: "Conceptos históricos", definition: "Período de dominio español desde 1492 hasta 1898. Se caracterizó por una economía de plantación esclavista, estructura social rígida y marginación del criollo.", example: "Régimen colonial con capitanes generales y monopolio comercial." },
+        { term: "Mambí", category: "Conceptos históricos", definition: "Soldado cubano del Ejército Libertador que luchó por la independencia. El término proviene de un líder independentista dominicano y fue adoptado con orgullo.", example: "Ejército Libertador: 'mambises' eran sinónimo de valentía." },
+        { term: "Bloqueo", category: "Conceptos históricos", definition: "Embargo económico, comercial y financiero impuesto por Estados Unidos a Cuba desde 1960 (vigente aún). Considerado un acto de guerra económica.", example: "Crisis de los misiles (1962) endureció el bloqueo." },
+        { term: "Alfabetización", category: "Conceptos históricos", definition: "Campaña Nacional de Alfabetización (1961) que logró reducir el analfabetismo del 23,6% a 3,9% en un año. Movilizó a más de 100.000 brigadistas.", example: "Conrado Benítez (primer alfabetizador caído)." },
+
+        // ---------- DOCUMENTOS HISTÓRICOS ----------
+        { term: "Constitución de Guáimaro", category: "Documentos históricos", definition: "Primera Constitución de la República en Armas (10 de abril de 1869). Estableció la separación de poderes, la abolición de la esclavitud (no aplicada) y la anexión de Camagüey y Oriente.", example: "Gobierno cubano durante la Guerra de los Diez Años." },
+        { term: "Manifiesto de Montecristi", category: "Documentos históricos", definition: "Programa político de la Guerra Necesaria, redactado por José Martí y Máximo Gómez el 25 de marzo de 1895. Proclamaba la guerra sin odio y la independencia total.", example: "Bases de la independencia: 'No es guerra contra el español, sino contra el sistema colonial'." },
+        { term: "Enmienda Platt", category: "Documentos históricos", definition: "Enmienda impuesta por EE. UU. a la Constitución cubana de 1901. Permitía la intervención militar estadounidense, el arrendamiento de bases (Guantánamo) y vetaba tratados con otras potencias.", example: "Limitación de soberanía que rigió hasta 1934 (abrogada parcialmente)." },
+        { term: "Programa del Moncada", category: "Documentos históricos", definition: "Plataforma política presentada por Fidel Castro en su defensa 'La historia me absolverá' (1953). Basada en la Constitución de 1940: reforma agraria, participación obrera, nacionalización de servicios públicos.", example: "Reforma agraria y derechos sociales como ejes." },
+
+        // ---------- SÍMBOLOS PATRIOS ----------
+        { term: "Bandera de Cuba", category: "Símbolos patrios", definition: "La Estrella Solitaria diseñada por Narciso López y Miguel Teurbe Tolón (1850). Las tres franjas azules representan los tres departamentos coloniales; las dos blancas la pureza; el triángulo rojo la sangre y la igualdad; la estrella la libertad.", example: "Tres franjas azules, dos blancas, triángulo rojo y estrella blanca." },
+        { term: "Escudo de Cuba", category: "Símbolos patrios", definition: "Diseñado por Miguel Teurbe Tolón (1849). Presenta un castillo (fortaleza), una llave (posición geográfica) y un sol naciente (el nuevo Estado).", example: "Castillo, llave y sol naciente sobre fondo de palma real." },
+        { term: "Himno Nacional", category: "Símbolos patrios", definition: "La Bayamesa, compuesto por Pedro 'Perucho' Figueredo (1868). Nació en medio de la toma de Bayamo. Sus versos incitan al combate por la independencia.", example: "¡Al combate, corred, bayameses, que la patria os contempla orgullosa!" },
+        { term: "Palma real", category: "Símbolos patrios", definition: "Árbol nacional (Roystonea regia). Simboliza la resistencia, la elegancia y la identidad del paisaje cubano. Aparece en el escudo nacional.", example: "Presente en el escudo y en la vegetación típica de Cuba." },
+        { term: "Tocororo", category: "Símbolos patrios", definition: "Ave nacional endémica (Priotelus temnurus). Sus plumas presentan los colores de la bandera: rojo, azul y blanco. Representa la libertad insular.", example: "Colores rojo, azul y blanco en su plumaje." },
+        { term: "Mariposa", category: "Símbolos patrios", definition: "Flor nacional (Hedychium coronarium), blanca, fragante y silvestre. Simboliza la pureza, la paz y la belleza de la mujer cubana.", example: "Símbolo de pureza y resistencia silvestre." },
+        { term: "Guayabera", category: "Símbolos patrios", definition: "Prenda tradicional cubana, de origen campesino, usada como símbolo de elegancia tropical. Refleja la identidad y la cultura popular.", example: "Elegancia tropical en eventos formales e informales." },
+
+        // ---------- DEBATES Y POSTURAS ----------
+        { term: "Independencia inmediata", category: "Debates y posturas", definition: "Postura independentista radical que rechazaba cualquier pacto o autonomía con España. Fue defendida por Carlos Manuel de Céspedes y especialmente por Antonio Maceo.", example: "Carlos Manuel de Céspedes y la Protesta de Baraguá como emblema." },
+        { term: "Autonomía pactada", category: "Debates y posturas", definition: "Propuesta de algunos sectores criollos de conformarse con autonomía política dentro del imperio español, sin separación total. Defendida por el Partido Liberal Autonomista.", example: "Partido Liberal Autonomista (Rafael Montoro)." },
+        { term: "Educación patriótica", category: "Debates y posturas", definition: "Idea martiana de formar ciudadanos libres, cultos y comprometidos con la patria. La educación es la base de la independencia real y la justicia social.", example: "Ser cultos es ser libres (José Martí)." },
+        { term: "Educación en valores", category: "Debates y posturas", definition: "Enseñar ética, responsabilidad, solidaridad y amor a la patria como eje del sistema educativo. Mariana Grajales personifica ese ideal con su ejemplo familiar.", example: "Mariana Grajales: forjó el carácter de sus hijos mambises." }
+    ];
+
+    // ---------- DOM Elements ----------
+    const searchInput = document.getElementById('searchInput');
+    const filterContainer = document.getElementById('filterContainer');
+    const termGrid = document.getElementById('termGrid');
+    const statsSpan = document.getElementById('stats');
+    const toolbarCount = document.getElementById('toolbarCount');
+
+    let activeCategory = "all";
+    let searchTerm = "";
+
+    function renderGlossary() {
+        const filtered = terminos.filter(item => {
+            const matchCat = activeCategory === "all" || item.category === activeCategory;
+            const matchSearch = searchTerm === "" || 
+                item.term.toLowerCase().includes(searchTerm) || 
+                item.definition.toLowerCase().includes(searchTerm) ||
+                (item.example && item.example.toLowerCase().includes(searchTerm)) ||
+                (item.category && item.category.toLowerCase().includes(searchTerm));
+            return matchCat && matchSearch;
+        });
+
+        statsSpan.innerHTML = `📚 ${filtered.length} términos encontrados de ${terminos.length}`;
+        if (toolbarCount) toolbarCount.textContent = terminos.length;
+
+        if (filtered.length === 0) {
+            termGrid.innerHTML = `<div class="empty-message">✨ No hay coincidencias. Prueba con otra palabra o categoría.</div>`;
+            return;
+        }
+
+        termGrid.innerHTML = filtered.map(item => `
+            <div class="term-card">
+                <div class="term-title">
+                    <span>${escapeHtml(item.term)}</span>
+                    <span class="category-badge">${escapeHtml(item.category)}</span>
+                </div>
+                <div class="definition">📖 ${escapeHtml(item.definition)}</div>
+                ${item.example ? `<div class="example">✍️ Ejemplo: ${escapeHtml(item.example)}</div>` : ''}
+            </div>
+        `).join('');
+    }
+
+    function escapeHtml(str) {
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+            return c;
+        });
+    }
+
+    function initFilters() {
+        const btns = document.querySelectorAll('.filter-btn');
+        btns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const cat = btn.getAttribute('data-cat');
+                activeCategory = cat;
+                btns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderGlossary();
+            });
+        });
+    }
+
+    searchInput.addEventListener('input', (e) => {
+        searchTerm = e.target.value.trim().toLowerCase();
+        renderGlossary();
+    });
+
+    // Limpiar filtros con el botón toolbar
+    document.getElementById('resetGlossaryBtn')?.addEventListener('click', () => {
+        searchInput.value = '';
+        searchTerm = '';
+        activeCategory = 'all';
+        document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+        document.querySelector('.filter-btn[data-cat="all"]')?.classList.add('active');
+        renderGlossary();
+    });
+
+    function init() {
+        initFilters();
+        renderGlossary();
+    }
+
+    init();
+
+    // ========== RELOJ (idéntico al index) ==========
+    (function initClock() {
+        const timeTextEl = document.getElementById('timeText');
+        if (!timeTextEl) return;
+
+        let offsetMs = 0;
+        let isSynced = false;
+        let hasFailed = false;
+
+        function formatCaracas(date) {
+            try {
+                const f = new Intl.DateTimeFormat('es-VE', {
+                    timeZone: 'America/Caracas',
+                    weekday: 'long',
+                    day: '2-digit',
+                    month: 'long',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                    hour12: true
+                });
+                const formatted = f.format(date);
+                return 'Hoy es: ' + formatted.charAt(0).toUpperCase() + formatted.slice(1);
+            } catch (e) {
+                return 'Hoy es: ' + date.toLocaleString();
+            }
+        }
+
+        function updateDisplay() {
+            const now = new Date(Date.now() + offsetMs);
+            timeTextEl.innerHTML = formatCaracas(now);
+        }
+
+        updateDisplay();
+        setInterval(updateDisplay, 1000);
+
+        async function fetchTime(url, parseFn) {
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 5000);
+            try {
+                const res = await fetch(url, { signal: controller.signal, headers: { 'Accept': 'application/json' } });
+                clearTimeout(timeoutId);
+                if (!res.ok) throw new Error(`HTTP ${res.status}`);
+                const data = await res.json();
+                const date = parseFn(data);
+                if (isNaN(date.getTime())) throw new Error('Invalid date');
+                return date;
+            } catch (err) {
+                clearTimeout(timeoutId);
+                throw err;
+            }
+        }
+
+        const servers = [
+            { url: 'https://timeapi.io/api/Time/current/zone?timeZone=America/Caracas', parse: d => new Date(d.dateTime) },
+            { url: 'https://time.now/developer/api/time?timezone=America/Caracas', parse: d => new Date(d.datetime) },
+            { url: 'https://timeapi.io/api/v1/time/current/zone?timezone=America/Caracas', parse: d => new Date(d.dateTime || d.currentLocalTime) }
+        ];
+
+        async function syncClock() {
+            if (isSynced || hasFailed) return;
+            try {
+                const serverDate = await Promise.any(servers.map(s => fetchTime(s.url, s.parse)));
+                offsetMs = serverDate.getTime() - Date.now();
+                isSynced = true;
+                updateDisplay();
+            } catch (err) {
+                hasFailed = true;
+                updateDisplay();
+            }
+        }
+
+        syncClock();
+
+        window.addEventListener('online', () => {
+            if (hasFailed && !isSynced) {
+                hasFailed = false;
+                syncClock();
+            }
+        });
+    })();
+
+    // ========== AJUSTES RESPONSIVOS ==========
+    function adaptativeScreen() {
+        const w = window.innerWidth;
+        document.body.style.padding =
+            w < 480 ? '0.6rem' : w < 768 ? '1rem' : '1.5rem';
+    }
+    window.addEventListener('resize', adaptativeScreen, { passive: true });
+    window.addEventListener('orientationchange', () => setTimeout(adaptativeScreen, 30));
+    adaptativeScreen();
+</script>
 </body>
 </html>
